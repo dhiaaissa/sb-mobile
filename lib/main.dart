@@ -1,12 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:sabeel/consts/colors.dart';
+import 'package:sabeel/routes/route_manager.dart';
+import 'package:sabeel/view_models/auth_view_model.dart';
 
-import 'features/home_page/views/home_view.dart';
-
-
-
-Future<void> main() async {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const MyApp());
+  runApp(
+    MultiProvider(
+      providers: [
+    ChangeNotifierProvider<AuthViewModel>(
+    create: (_) => AuthViewModel(),
+                ),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -19,25 +28,9 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       navigatorKey: navigatorKey,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-          primarySwatch: Colors.blue,
-          colorScheme: ColorScheme.light(
-            primary: Colors.blue,
-            primaryContainer: Colors.blue[100]!,
-            secondary: Colors.green,
-            onPrimary: Colors.white,
-            onSecondary: Colors.white,
-          ),
-          appBarTheme: const AppBarTheme(
-            backgroundColor: Colors.blue,
-            foregroundColor: Colors.white,
-          ),
-          floatingActionButtonTheme: const FloatingActionButtonThemeData(
-            backgroundColor: Colors.blue,
-            foregroundColor: Colors.white,
-          ),
-),
-      home: const HomePage(),
+      theme: appTheme,
+      initialRoute: AppRouter.splash,
+      onGenerateRoute: AppRouter.generateRoute,
     );
   }
 }

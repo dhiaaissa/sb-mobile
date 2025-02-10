@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:sabeel/utils/size_utils.dart';
 
@@ -16,10 +15,9 @@ class _HomeViewState extends State<HomePage> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Center(child: Text("Hello World!")),
+        children:[
+          const Center(child: Text("Hello World!")),
           SizedBox(height: 12.v,)
-
         ],
       )
     );
