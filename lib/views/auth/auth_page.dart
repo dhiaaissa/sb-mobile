@@ -17,7 +17,7 @@ class _LoginScreenState extends State<LoginScreen> {
   // Configuration constants
   static const _clientId = 'sabeel_mobile';
   static const _redirectUri = 'com.sample.flutter:/oauth2redirect';
-  static const _host = '192.168.1.12'; // adjust if needed
+  static const _host = '192.168.1.248'; // adjust if needed
 
   late final AuthorizationServiceConfiguration _serviceConfig;
   late final String _authUrl;
@@ -99,7 +99,7 @@ class _LoginScreenState extends State<LoginScreen> {
         _redirectUri,
         authorizationCode: code,
         serviceConfiguration: _serviceConfig,
-        allowInsecureConnections: true, // for HTTP dev environment
+        allowInsecureConnections: true,
       ),
     );
 
@@ -127,14 +127,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // We remove the ability to go back by:
-    // 1) Using pushReplacement from QRScanner
-    // 2) Hiding the back arrow in the AppBar
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false, // hides the back arrow
-        title: const Text('Login'),
-      ),
       body: Center(
         child: _isLoading
             ? const CircularProgressIndicator()

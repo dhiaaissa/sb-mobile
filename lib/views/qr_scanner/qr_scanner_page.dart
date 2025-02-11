@@ -95,7 +95,14 @@ class _QRScannerState extends State<QRScanner> {
     // Otherwise, show the scanner interface
     return Scaffold(
       appBar: AppBar(
-        title: const Text('QR Scanner'),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading : IconButton(
+          icon: const Icon(Icons.arrow_back , color: Colors.black),
+          onPressed: (){
+
+          },
+        ),
         actions: [
           IconButton(
             icon: Icon(isFlashOn ? Icons.flash_on : Icons.flash_off),

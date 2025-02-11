@@ -59,7 +59,7 @@ class OnboardingPage extends StatelessWidget {
                             ),
                           ),
                           onPressed: () {
-                            Navigator.pushNamed(context, AppRouter.qrcode);
+                            Navigator.pushNamed(context, AppRouter.login);
 
                           },
                           child: Text(
@@ -74,8 +74,6 @@ class OnboardingPage extends StatelessWidget {
                       ),
 
                       const SizedBox(height: 20),
-
-                      // Manual Code Button
                       SizedBox(
                         width: double.infinity,
                         child: OutlinedButton(

@@ -6,6 +6,7 @@ const baseUrl = "";
 // KEYS
 
 /// Primary Colors
+const Color primary40 = Color(0xFFFFFFFF);
 const Color primary50 = Color(0xFFE2E3FF);
 const Color primary100 = Color(0xFFC3C4FF);
 const Color primary200 = Color(0xFFA5A6FF);
