@@ -4,47 +4,48 @@ import 'package:flutter/material.dart';
 const baseUrl = "";
 
 // KEYS
-
-/// Primary Colors
+///white color
 const Color primary40 = Color(0xFFFFFFFF);
-const Color primary50 = Color(0xFFE2E3FF);
-const Color primary100 = Color(0xFFC3C4FF);
-const Color primary200 = Color(0xFFA5A6FF);
-const Color primary300 = Color(0xFF8586FF);
-const Color primary400 = Color(0xFF6768FF);
-const Color primary500 = Color(0xFF4C4DF4);
-const Color primary600 = Color(0xFF2E30F0);
-const Color primary700 = Color(0xFF0F13EA);
-const Color primary800 = Color(0xFF0000D4);
-const Color primary900 = Color(0xFF0000A6);
 
-/// Secondary Colors
-const Color secondary50 = Color(0xFFFFF7E2);
-const Color secondary100 = Color(0xFFFFECCC);
-const Color secondary200 = Color(0xFFFFD9AA);
-const Color secondary300 = Color(0xFFFFC488);
-const Color secondary400 = Color(0xFFFFB065);
-const Color secondary500 = Color(0xFFFF9B42);
-const Color secondary600 = Color(0xFFFF8622);
-const Color secondary700 = Color(0xFFEA7400);
-const Color secondary800 = Color(0xFFB55C00);
-const Color secondary900 = Color(0xFF7A3F00);
+/// Primary Colors (Purple)
+const Color primary50 = Color(0xFFCFCEF5);
+const Color primary100 = Color(0xFFB3B1EB);
+const Color primary200 = Color(0xFF9695E2);
+const Color primary300 = Color(0xFF7A79D7);
+const Color primary400 = Color(0xFF5E5DCC);
+const Color primary500 = Color(0xFF2F2E7C);
+const Color primary600 = Color(0xFF2E2E99);
+const Color primary700 = Color(0xFF1F1F73);
+const Color primary800 = Color(0xFF131349);
+const Color primary900 = Color(0xFF0B0B2F);
 
-/// Tertiary Colors
-const Color tertiary50 = Color(0xFFFDEAF1);
-const Color tertiary100 = Color(0xFFFBD4E3);
-const Color tertiary200 = Color(0xFFF9BFD5);
-const Color tertiary300 = Color(0xFFF7AAC7);
-const Color tertiary400 = Color(0xFFF496B9);
-const Color tertiary500 = Color(0xFFF182AA);
-const Color tertiary600 = Color(0xFFEF6C9C);
-const Color tertiary700 = Color(0xFFE94D85);
-const Color tertiary800 = Color(0xFFBF3870);
-const Color tertiary900 = Color(0xFF8A2954);
+/// Secondary Colors (Green/Teal)
+const Color secondary50 = Color(0xFFDEF3EF);
+const Color secondary100 = Color(0xFFBEE5DB);
+const Color secondary200 = Color(0xFF9ED7C7);
+const Color secondary300 = Color(0xFF7DC9B2);
+const Color secondary400 = Color(0xFF5CBB9E);
+const Color secondary500 = Color(0xFF3AAB87);
+const Color secondary600 = Color(0xFF298A6E);
+const Color secondary700 = Color(0xFF1E6A56);
+const Color secondary800 = Color(0xFF134B3E);
+const Color secondary900 = Color(0xFF082D26);
 
-/// Neutral Colors
-const Color neutral50 = Color(0xFFF5F5F5);
-const Color neutral100 = Color(0xFFE1E1E1);
+/// Tertiary Colors (Orange)
+const Color tertiary50 = Color(0xFFFFF4E5);
+const Color tertiary100 = Color(0xFFFFE3BF);
+const Color tertiary200 = Color(0xFFFFD29A);
+const Color tertiary300 = Color(0xFFFFC275);
+const Color tertiary400 = Color(0xFFFFB151);
+const Color tertiary500 = Color(0xFFFFA12C);
+const Color tertiary600 = Color(0xFFCC811F);
+const Color tertiary700 = Color(0xFF995F15);
+const Color tertiary800 = Color(0xFF663E0C);
+const Color tertiary900 = Color(0xFF332106);
+
+/// Neutral Colors (Grayscale)
+const Color neutral50 = Color(0xFFF7F7F7);
+const Color neutral100 = Color(0xFFE3E3E3);
 const Color neutral200 = Color(0xFFC7C7C7);
 const Color neutral300 = Color(0xFFABABAB);
 const Color neutral400 = Color(0xFF8F8F8F);
@@ -52,96 +53,102 @@ const Color neutral500 = Color(0xFF737373);
 const Color neutral600 = Color(0xFF595959);
 const Color neutral700 = Color(0xFF404040);
 const Color neutral800 = Color(0xFF262626);
-const Color neutral900 = Color(0xFF000000);
+const Color neutral900 = Color(0xFF121212);
 
 /// Other Colors
-const Color dangerColor = tertiary500; // Aligned with tertiary for red tones
+const Color dangerColor = tertiary500; // Aligned with tertiary for error tones
 const Color successColor = secondary300; // Green tones for success
 const Color dividerColor = neutral300;
 
 /// Box Shadows
-final BoxShadow shadow = BoxShadow(
+const BoxShadow shadow = BoxShadow(
   color: Color(0x40000000), // 25% black
   offset: Offset(0, 4),
   blurRadius: 10,
 );
 
-final BoxShadow shadowSoft = BoxShadow(
+const BoxShadow shadowSoft = BoxShadow(
   color: Color(0x20000000), // 12.5% black
   offset: Offset(0, 2),
   blurRadius: 6,
 );
 
-final BoxShadow shadowDark = BoxShadow(
+const BoxShadow shadowDark = BoxShadow(
   color: Color(0x80000000), // 50% black
   offset: Offset(0, 6),
   blurRadius: 12,
 );
 
-final BoxShadow shadow1 = BoxShadow(
+const BoxShadow shadow1 = BoxShadow(
   color: Color(0x1A000000), // 10% black
   offset: Offset(0, 2),
   blurRadius: 8,
 );
 
-final BoxShadow shadow2 = BoxShadow(
+const BoxShadow shadow2 = BoxShadow(
   color: Color(0x26000000), // 15% black
   offset: Offset(0, 4),
   blurRadius: 10,
 );
 
-final BoxShadow shadow3 = BoxShadow(
+const BoxShadow shadow3 = BoxShadow(
   color: Color(0x33000000), // 20% black
   offset: Offset(0, 6),
   blurRadius: 14,
 );
 
 /// Text Theme
-final TextTheme appTextTheme = TextTheme(
+const TextTheme appTextTheme = TextTheme(
   displayLarge: TextStyle(
     fontSize: 40,
     fontWeight: FontWeight.w600, // Semi-Bold
     letterSpacing: 0.0,
     fontFamily: 'Roboto',
+    color: primary900,
   ),
   displayMedium: TextStyle(
     fontSize: 30,
     fontWeight: FontWeight.w700, // Bold
-    letterSpacing: 0.05, // 5% spacing
+    letterSpacing: 0.05,
     fontFamily: 'Roboto',
+    color: primary700,
   ),
   displaySmall: TextStyle(
     fontSize: 22,
     fontWeight: FontWeight.w600, // Semi-Bold
-    letterSpacing: 0.05, // 5% spacing
+    letterSpacing: 0.05,
     fontFamily: 'Roboto',
+    color: primary600,
   ),
   headlineMedium: TextStyle(
     fontSize: 18,
     fontWeight: FontWeight.w600, // Semi-Bold
     letterSpacing: 0.0,
     fontFamily: 'Roboto',
+    color: neutral800,
   ),
   bodyLarge: TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.w600, // Semi-Bold
     letterSpacing: 0.0,
     fontFamily: 'Roboto',
+    color: neutral700,
   ),
   bodyMedium: TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.w400, // Regular
     letterSpacing: 0.0,
     fontFamily: 'Roboto',
+    color: neutral600,
   ),
   labelSmall: TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.w500, // Medium
     letterSpacing: 0.0,
     fontFamily: 'Roboto',
+    color: neutral500,
   ),
 );
-
 
 /// Input Decoration for OTP Fields
 InputDecoration otpInputDecoration = InputDecoration(
@@ -157,7 +164,7 @@ InputDecoration otpInputDecoration = InputDecoration(
 final ThemeData appTheme = ThemeData(
   primaryColor: primary500,
   scaffoldBackgroundColor: neutral50,
-  appBarTheme: AppBarTheme(
+  appBarTheme: const AppBarTheme(
     backgroundColor: primary500,
     titleTextStyle: TextStyle(
       color: neutral50,
@@ -169,7 +176,7 @@ final ThemeData appTheme = ThemeData(
     ),
   ),
   textTheme: appTextTheme,
-  buttonTheme: ButtonThemeData(
+  buttonTheme: const ButtonThemeData(
     buttonColor: primary500,
     textTheme: ButtonTextTheme.primary,
   ),
@@ -186,14 +193,14 @@ final ThemeData appTheme = ThemeData(
     filled: true,
     fillColor: neutral100,
     enabledBorder: OutlineInputBorder(
-      borderSide: BorderSide(color: neutral300),
+      borderSide: const BorderSide(color: neutral300),
       borderRadius: BorderRadius.circular(8),
     ),
     focusedBorder: OutlineInputBorder(
-      borderSide: BorderSide(color: primary500),
+      borderSide: const BorderSide(color: primary500),
       borderRadius: BorderRadius.circular(8),
     ),
-    labelStyle: TextStyle(
+    labelStyle: const TextStyle(
       color: neutral700,
       fontSize: 14,
     ),

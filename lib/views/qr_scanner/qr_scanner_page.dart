@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:provider/provider.dart';
+import 'package:sabeel/data/remote/Status.dart';
+import 'package:sabeel/utils/toast_utils.dart';
+import 'package:sabeel/view_models/code_pin/code_pin_view_model.dart';
 import 'package:sabeel/views/auth/auth_page.dart';
 
 class QRScanner extends StatefulWidget {
@@ -14,7 +17,6 @@ class QRScanner extends StatefulWidget {
 class _QRScannerState extends State<QRScanner> {
   bool hasPermission = false;
   bool isFlashOn = false;
-
   late MobileScannerController scannerController;
 
   @override
@@ -37,41 +39,48 @@ class _QRScannerState extends State<QRScanner> {
     });
   }
 
-  // This method is called when data is scanned.
-  // If data == "hello", navigate to HelloScreen.
-  // Otherwise, show a bottom sheet with the scanned data.
   Future<void> _processScannedData(String? data) async {
-    if (data == null) return;
+    if (data == null || data.isEmpty) return;
 
-    // Stop the scanner so it doesn't keep firing
-    scannerController.stop();
+    scannerController.stop(); // Stop scanning after detecting a QR code
 
-    // Check if data is "hello"
-    if (data == "hello") {
-      // Navigate to another widget or screen
-      if (mounted) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) =>  LoginScreen(),
-          ),
-        );
-      }
-    } else {
-      // Show a "toast" that the QR code is invalid, then go back
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Invalid QR code!'),
-          ),
+    final viewModel = Provider.of<CodePinViewModel>(context, listen: false);
+
+    ToastUtils.showToast(
+      context: context,
+      message: "🔄 Verifying QR Code...",
+      status: "info",
+    );
+
+    try {
+      await viewModel.verifyPincode(data);
+      debugPrint(" data qr code : $data");
+      if (viewModel.response.status == Status.completed) {
+        ToastUtils.showToast(
+          context: context,
+          message: " QR Code Verified!",
+          status: "success",
         );
 
-        // Pop back to the previous screen
-        Navigator.pop(context);
+
+        Future.delayed(const Duration(seconds: 2), () {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (_) => const LoginScreen()),
+          );
+        });
+      } else {
+        throw Exception("Invalid QR Code");
       }
+    } catch (e) {
+      ToastUtils.showToast(
+        context: context,
+        message: "Invalid QR Code",
+        status: "failure",
+      );
+      scannerController.start();
     }
   }
-
 
   Future<void> _toggleFlash() async {
     setState(() {
@@ -82,7 +91,6 @@ class _QRScannerState extends State<QRScanner> {
 
   @override
   Widget build(BuildContext context) {
-    // If camera permission is not granted, show a message
     if (!hasPermission) {
       return Scaffold(
         appBar: AppBar(title: const Text('QR Scanner')),
@@ -92,16 +100,13 @@ class _QRScannerState extends State<QRScanner> {
       );
     }
 
-    // Otherwise, show the scanner interface
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        leading : IconButton(
-          icon: const Icon(Icons.arrow_back , color: Colors.black),
-          onPressed: (){
-
-          },
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () => Navigator.pop(context),
         ),
         actions: [
           IconButton(
@@ -112,25 +117,16 @@ class _QRScannerState extends State<QRScanner> {
       ),
       body: Stack(
         children: [
-          // Camera preview
           MobileScanner(
             controller: scannerController,
-            // This fires every time a QR code is detected
             onDetect: (capture) {
-              final List<Barcode> barcodes = capture.barcodes;
-              for (final barcode in barcodes) {
-                final String? rawValue = barcode.rawValue;
-                // Process the scanned data
-                _processScannedData(rawValue);
+              for (final barcode in capture.barcodes) {
+                _processScannedData(barcode.rawValue);
               }
             },
           ),
-
-
         ],
       ),
     );
   }
 }
-
-

@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
+import 'package:sabeel/repositories/code_pin/code_pin_repository_impl.dart';
 import 'package:sabeel/routes/route_manager.dart';
-import 'package:sabeel/view_models/auth_view_model.dart';
+import 'package:sabeel/view_models/code_pin/code_pin_view_model.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(
     MultiProvider(
       providers: [
-    ChangeNotifierProvider<AuthViewModel>(
-    create: (_) => AuthViewModel(),
-                ),
+        ChangeNotifierProvider(create: (_) => CodePinViewModel(CodePinRepositoryImpl())),
       ],
       child: const MyApp(),
     ),

@@ -31,28 +31,28 @@ class ToastUtils {
     _currentToast = OverlayEntry(
       builder: (context) {
         Color backgroundColor;
-        String iconPath;
+        ///String iconPath;
         Color lineColor;
 
         switch (status) {
           case "success":
             backgroundColor = secondary100; // Light green for success
-            iconPath = "assets/svg_icons/green_success_toast.svg";
+            ///iconPath = "assets/svg_icons/green_success_toast.svg";
             lineColor = secondary500; // Green tone for line color
             break;
           case "failure":
             backgroundColor = tertiary100; // Light pink for failure
-            iconPath = "assets/svg_icons/error_toast.svg";
+            ///iconPath = "assets/svg_icons/error_toast.svg";
             lineColor = tertiary500; // Red tone for line color
             break;
           case "info":
             backgroundColor = primary50; // Light blue for info
-            iconPath = "assets/svg_icons/info_toast.svg";
+            ///iconPath = "assets/svg_icons/info_toast.svg";
             lineColor = primary400; // Blue tone for line color
             break;
           default:
             backgroundColor = neutral300; // Default gray background
-            iconPath = "";
+            ///iconPath = "";
             lineColor = neutral700; // Default dark gray line color
             break;
         }
@@ -69,7 +69,7 @@ class ToastUtils {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -80,14 +80,14 @@ class ToastUtils {
                           height: 50,
                           color: lineColor,
                         ),
-                        SizedBox(width: 10),
-                        if (iconPath.isNotEmpty)
-                          SvgPicture.asset(
-                            iconPath,
-                            height: 25,
-                            width: 25,
-                          ),
-                        SizedBox(width: 10),
+                        const SizedBox(width: 10),
+                        ///if (iconPath.isNotEmpty)
+                          ///SvgPicture.asset(
+                            ///iconPath,
+                            ///height: 25,
+                            ///width: 25,
+                          ///),
+                        const SizedBox(width: 10),
                         Expanded(
                           child: Text(
                             message,
@@ -96,7 +96,7 @@ class ToastUtils {
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        Align(
+                        const Align(
                             alignment: Alignment.topRight,
                             child: IconButton(
                               onPressed: _dismissToast,
@@ -113,9 +113,9 @@ class ToastUtils {
       },
     );
 
-    Overlay.of(context)!.insert(_currentToast!);
+    Overlay.of(context).insert(_currentToast!);
 
     // Automatically dismiss the toast after 4 seconds
-    Future.delayed(Duration(seconds: 4), _dismissToast);
+    Future.delayed(const Duration(seconds: 4), _dismissToast);
   }
 }

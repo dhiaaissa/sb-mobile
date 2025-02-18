@@ -25,14 +25,14 @@ class OnboardingPage extends StatelessWidget {
 
           // Foreground Content
           Directionality(
-            textDirection: TextDirection.rtl, // Add RTL directionality
+            textDirection: TextDirection.rtl,
             child: Column(
               children: [
                 // Top Section
-                Expanded(
+                const Expanded(
                   flex: 5,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(
+                    padding: EdgeInsets.symmetric(
                         horizontal: 32.0, vertical: 24.0),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center
@@ -79,26 +79,25 @@ class OnboardingPage extends StatelessWidget {
                         child: OutlinedButton(
                           style: OutlinedButton.styleFrom(
                             side: const BorderSide(color: primary500),
-                            backgroundColor: primary500,
+                            backgroundColor: Colors.transparent,
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(15),
                             ),
                           ),
                           onPressed: () {
-                              Navigator.pushNamed(context, AppRouter.qrcode);
+                              Navigator.pushNamed(context, AppRouter.pin);
                           },
                           child: Text(
                             'اكتب الكود متاعك',
                             style: GoogleFonts.roboto(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
-                              color: primary50,
+                              color: primary500,
                             ),
                           ),
                         ),
                       ),
-
                     ],
                   ),
                 ),

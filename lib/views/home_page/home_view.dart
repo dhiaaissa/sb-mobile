@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter/services.dart';
 import 'package:sabeel/consts/colors.dart';
-import 'package:sabeel/routes/route_manager.dart';
 import 'package:sabeel/shared_widget/bottom_bar.dart';
-import 'package:sabeel/utils/size_utils.dart';
+import 'package:sabeel/views/daily_check_in/daily_check_in_screen.dart';
+import 'package:sabeel/views/profiling/profiling_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -13,37 +13,145 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  int _selectedIndex = 0; // To track selected tab
+  int _currentIndex = 0;
 
   final List<Widget> _pages = [
-    const Center(child: Text("صفحة الاستقبال")),
-    const Center(child: Text("صفحة البرنامج")),
-    const Center(child: Text("صفحة المهمة")),
-    const Center(child: Text("الملف الشخصي")),
+    const HomeContent(),
+    const HomeContent(),
+    const HomeContent(),
+    const MultiFormPage(),
   ];
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: primary500,
+        statusBarIconBrightness: Brightness.light,
+      ),
+    );
+
     return Scaffold(
-      body: _pages[_selectedIndex], // Display selected tab content
-      bottomNavigationBar: CustomBottomNavBar(
-        currentIndex: _selectedIndex,
-        onTap: _onItemTapped,
+      backgroundColor:primary500,
+      body: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.only(top: 50, left: 20, right: 20),
+            color: primary500,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Stack(
+                  children: [
+                    const Icon(Icons.notifications, color: Colors.white, size: 28),
+                    Positioned(
+                      right: 0,
+                      top: 0,
+                      child: Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: const BoxDecoration(
+                          color: Colors.orange,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Text(
+                          '3',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const CircleAvatar(
+                  radius: 22,
+                  backgroundColor: Colors.orange,
+                  child: CircleAvatar(
+                    radius: 20,
+                    backgroundImage: NetworkImage(
+                      'https://images.ctfassets.net/h6goo9gw1hh6/2sNZtFAWOdP1lmQ33VwRN3/24e953b920a9cd0ff2e1d587742a2472/1-intro-photo-final.jpg',
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: ' hello ',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.normal,
+                      ),
+                    ),
+                    TextSpan(
+                      text: ' user',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+                textAlign: TextAlign.right,
+              ),
+            ),
+          ),
+
+          Expanded(
+            child: ClipRRect(
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
+              child: Container(
+                color: primary40,
+                child: _pages[_currentIndex],
+              ),
+            ),
+          ),
+        ],
       ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: Colors.teal, // Customize as needed
-        onPressed: () {
-          _onItemTapped(2); // Navigate to the "Task" page
+      bottomNavigationBar: BottomNavBar(
+        currentIndex: _currentIndex,
+        onTap: (index) {
+          if (_currentIndex == index) return;
+          setState(() {
+            _currentIndex = index;
+          });
         },
-        child: const Icon(Icons.gpp_good, size: 30, color: Colors.white), // Middle floating button icon
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+    );
+  }
+}
+
+class HomeContent extends StatelessWidget {
+  const HomeContent({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.all(1.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(height: 16.0),
+            DailyCheckInCard(),
+            SizedBox(height: 16.0),
+            // Add more cards here
+          ],
+        ),
+      ),
     );
   }
 }

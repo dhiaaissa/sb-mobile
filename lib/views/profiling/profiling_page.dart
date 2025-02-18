@@ -155,8 +155,8 @@ class _MultiFormPageState extends State<MultiFormPage> {
           ],
         ),
         _buildDropdown("الحالة الاجتماعية", [
-          const DropdownMenuItem(child: Text("أعزب") , value: "Single"),
-          const DropdownMenuItem(child: Text("أعزب") , value: "Single"),
+          const DropdownMenuItem(value: "Single", child: Text("أعزب")),
+          const DropdownMenuItem(value: "Single", child: Text("أعزب")),
 
         ], (value){
           setState(() {
@@ -185,8 +185,8 @@ class _MultiFormPageState extends State<MultiFormPage> {
         _buildTextField("الشهادات أو الديبلومات",certificatesordiplomas),
         _buildTextField("اللغات اللي تحكيهم",language),
         _buildDropdown("قدرات التعلم", [
-    const DropdownMenuItem(child: Text("أعزب") , value: "Single"),
-    const DropdownMenuItem(child: Text("أعزب") , value: "Single"),
+    const DropdownMenuItem(value: "Single", child: Text("أعزب")),
+    const DropdownMenuItem(value: "Single", child: Text("أعزب")),
 
     ], (value){
     setState(() {
@@ -194,8 +194,8 @@ class _MultiFormPageState extends State<MultiFormPage> {
     });
     }),
         _buildDropdown("الحالة الاجتماعية", [
-    const DropdownMenuItem(child: Text("أعزب") , value: "Single"),
-    const DropdownMenuItem(child: Text("أعزب") , value: "Single"),
+    const DropdownMenuItem(value: "Single", child: Text("أعزب")),
+    const DropdownMenuItem(value: "Single", child: Text("أعزب")),
 
     ], (value){
     setState(() {
@@ -220,8 +220,8 @@ class _MultiFormPageState extends State<MultiFormPage> {
         _buildTextField("خاصة في الحبس", prisonexperience),
 
         _buildDropdown("الحالة الاجتماعية", [
-          const DropdownMenuItem(child: Text("أعزب") , value: "Single"),
-          const DropdownMenuItem(child: Text("أعزب") , value: "Single"),
+          const DropdownMenuItem(value: "Single", child: Text("أعزب")),
+          const DropdownMenuItem(value: "Single", child: Text("أعزب")),
         ], (value){
           setState(() {
 /// save it in a variable if need it
@@ -246,8 +246,8 @@ class _MultiFormPageState extends State<MultiFormPage> {
         SizedBox(height: 16.v,),
 
         _buildDropdown("الصعوبات اللي ممكن تواجهها", [
-          const DropdownMenuItem(child: Text("أعزب") , value: "Single"),
-          const DropdownMenuItem(child: Text("أعزب") , value: "Single"),
+          const DropdownMenuItem(value: "Single", child: Text("أعزب")),
+          const DropdownMenuItem(value: "Single", child: Text("أعزب")),
         ], (value){
           setState(() {
             /// save it in a variable if need it
