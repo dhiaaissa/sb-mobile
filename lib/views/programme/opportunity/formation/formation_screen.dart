@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/utils/size_utils.dart';
 
 class TrainingsScreen extends StatelessWidget {
@@ -12,7 +13,7 @@ class TrainingsScreen extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: MainAxisSize.min, // Ensure it only takes needed space
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
@@ -20,45 +21,46 @@ class TrainingsScreen extends StatelessWidget {
               children: [
                 const Text(
                   'Formations recommandées',
-                  style: TextStyle(
-                    fontSize: 18.0,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold),
                 ),
                 GestureDetector(
                   onTap: () {},
                   child: const Text(
                     'Voir tout',
-                    style: TextStyle(
-                      color: Colors.blue,
-                      fontSize: 16.0,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(color: Colors.blue, fontSize: 16.0, fontWeight: FontWeight.bold),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 8.0),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  _buildTrainingCard(
-                    title: 'Le langage du corps',
-                    duration: '2h / à municipalité de tunisie',
-                    points: '500',
+            SizedBox(
+              height: 200,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 12.0),
+                  child: Row(
+                    children: [
+                      _buildTrainingCard(
+                        title: 'Le langage du corps',
+                        duration: '2h / à municipalité de tunisie',
+                        points: '500',
+                      ),
+                      const SizedBox(width: 12.0),
+                      _buildTrainingCard(
+                        title: 'Le langage du corps',
+                        duration: '2h / à municipalité de tunisie',
+                        points: '500',
+                      ),
+                      const SizedBox(width: 12.0),
+                      _buildTrainingCard(
+                        title: 'Le langage du corps',
+                        duration: '2h / à municipalité de tunisie',
+                        points: '500',
+                      ),
+                    ],
                   ),
-                  _buildTrainingCard(
-                    title: 'Le langage du corps',
-                    duration: '2h / à municipalité de tunisie',
-                    points: '500',
-                  ),
-                  _buildTrainingCard(
-                    title: 'Le langage du corps',
-                    duration: '2h / à municipalité de tunisie',
-                    points: '500',
-                  ),
-                ],
+                ),
               ),
             ),
           ],
@@ -73,9 +75,9 @@ class TrainingsScreen extends StatelessWidget {
     required String points,
   }) {
     return Padding(
-      padding: const EdgeInsets.only(right: 12.0),
+      padding: const EdgeInsets.only(right: 10.0),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 180, maxHeight: 200),
+        constraints: const BoxConstraints(maxWidth: 170, maxHeight: 180),
         // Constrain size
         child: Container(
           decoration: BoxDecoration(
@@ -83,10 +85,10 @@ class TrainingsScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xff667085),
+                color: neutral200,
                 spreadRadius: 2,
                 blurRadius: 2,
-                offset: const Offset(0, 3),
+                offset: const Offset(0, 1),
               ),
             ],
           ),
