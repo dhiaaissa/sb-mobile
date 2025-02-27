@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sabeel/utils/size_utils.dart';
+import 'package:sabeel/views/profiling/fifth_step_screen.dart';
+import 'package:sabeel/views/profiling/fourth_step_screen.dart';
+import 'package:sabeel/views/profiling/second_step_screen.dart';
+import 'package:sabeel/views/profiling/third_step_screen.dart';
 
 const Color primaryColor = Color(0xFF4D3EAE);
 const Color textFieldColor = Color(0xFFF3F3F3);
@@ -40,15 +44,18 @@ class _MultiFormPageState extends State<MultiFormPage> {
   /// fourth step input text
   final TextEditingController autre = TextEditingController();
 
-
   bool get isFirstStep => currentStep == 0;
   bool get isLastStep => currentStep == steps.length - 1;
 
+
+
+
   List<Widget> get steps => [
     _buildStep1(),
-    _buildStep2(),
-    _buildStep3(),
-    _buildStep4(),
+    const SecondStep(),
+    const ThirdStep(),
+    const FourthStep(),
+    const FifthStep(),
   ];
 
   @override
@@ -80,7 +87,7 @@ class _MultiFormPageState extends State<MultiFormPage> {
               SizedBox(height: 16.v),
               Text(
                 "بدايتك الجديدة تبدأ من هنا.",
-                style: GoogleFonts.almarai(fontSize: 16.fSize, color: primaryColor),
+                style: GoogleFonts.roboto(fontSize: 16.fSize, color: primaryColor),
               ),
               SizedBox(height: 24.v),
               Expanded(
@@ -126,7 +133,7 @@ class _MultiFormPageState extends State<MultiFormPage> {
         _buildTextField("العمر", ageController),
         _buildTextField("الإيميل", emailController),
         SizedBox(height: 16.v),
-        Text("الجنس", style: GoogleFonts.almarai(fontSize: 16.fSize)),
+        Text("الجنس", style: GoogleFonts.roboto(fontSize: 16.fSize)),
         Row(
           children: [
             Radio(
@@ -139,7 +146,7 @@ class _MultiFormPageState extends State<MultiFormPage> {
               },
               activeColor: primaryColor,
             ),
-            Text("رجل", style: GoogleFonts.almarai(fontSize: 16.fSize)),
+            Text("رجل", style: GoogleFonts.roboto(fontSize: 16.fSize)),
             SizedBox(width: 20.h),
             Radio(
               value: 'female',
@@ -151,7 +158,7 @@ class _MultiFormPageState extends State<MultiFormPage> {
               },
               activeColor: primaryColor,
             ),
-            Text("مرأ", style: GoogleFonts.almarai(fontSize: 16.fSize)),
+            Text("مرأ", style: GoogleFonts.roboto(fontSize: 16.fSize)),
           ],
         ),
         _buildDropdown("الحالة الاجتماعية", [
@@ -169,97 +176,12 @@ class _MultiFormPageState extends State<MultiFormPage> {
   }
 
 
-  Widget _buildStep2 (){
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text("المهارات والمؤهلات",
-          style: GoogleFonts.roboto(
-                  fontSize: 18.fSize,
-                  fontWeight: FontWeight.bold,
-        ),),
-        SizedBox(height: 16.v,),
-
-        _buildTextField("المهارات التقنية",technicalskills),
-        _buildTextField("المهارات العامة",generalskills),
-        _buildTextField("الشهادات أو الديبلومات",certificatesordiplomas),
-        _buildTextField("اللغات اللي تحكيهم",language),
-        _buildDropdown("قدرات التعلم", [
-    const DropdownMenuItem(value: "Single", child: Text("أعزب")),
-    const DropdownMenuItem(value: "Single", child: Text("أعزب")),
-
-    ], (value){
-    setState(() {
-
-    });
-    }),
-        _buildDropdown("الحالة الاجتماعية", [
-    const DropdownMenuItem(value: "Single", child: Text("أعزب")),
-    const DropdownMenuItem(value: "Single", child: Text("أعزب")),
-
-    ], (value){
-    setState(() {
-
-    });
-    }),
-        _buildTextField("الموقع الجغرافي",locationController2),
-      ],
-    );
-  }
-
-  Widget _buildStep3(){
-    return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text("الحاجات اللي خدمتها قبل",
-        style: GoogleFonts.roboto(
-          fontSize: 18.fSize,
-          fontWeight: FontWeight.bold
-        ),),
-        SizedBox(height: 16.v,),
-        _buildTextField("خاصة في الحبس", prisonexperience),
-
-        _buildDropdown("الحالة الاجتماعية", [
-          const DropdownMenuItem(value: "Single", child: Text("أعزب")),
-          const DropdownMenuItem(value: "Single", child: Text("أعزب")),
-        ], (value){
-          setState(() {
-/// save it in a variable if need it
-          });
-        }),
-        _buildTextField("الخبرات المهنية", workexperience),
-      ],
-    );
-  }
 
 
-  Widget _buildStep4 (){
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text("العواقب والمشاكل",
-          style: GoogleFonts.roboto(
-            fontSize: 18.fSize,
-            fontWeight: FontWeight.bold
-          ) ,),
-
-        SizedBox(height: 16.v,),
-
-        _buildDropdown("الصعوبات اللي ممكن تواجهها", [
-          const DropdownMenuItem(value: "Single", child: Text("أعزب")),
-          const DropdownMenuItem(value: "Single", child: Text("أعزب")),
-        ], (value){
-          setState(() {
-            /// save it in a variable if need it
-          });
-        }),
-
-        _buildTextField("خاصة في الحبس", autre),
 
 
-      ],
-    );
-  }
+
+
 
 
 
@@ -311,6 +233,10 @@ class _MultiFormPageState extends State<MultiFormPage> {
       ),
     );
   }
+
+
+
+
 
 
   Widget _buildContinueButton() {
@@ -368,6 +294,10 @@ class _MultiFormPageState extends State<MultiFormPage> {
       ],
     );
   }
+
+
+
+
 
 
 

@@ -17,20 +17,20 @@ class CodePinViewModel extends ChangeNotifier {
     try {
       debugPrint("Sending PIN: $pincode");
 
-      _response = ApiResponse.loading();
+      _response = ApiResponse.idle();
       notifyListeners();
 
       final result = await _repository.verifyPincode(pincode);
 
-      debugPrint("✅ Server Response: $result");
+      debugPrint(" Server Response: $result");
       _response = ApiResponse.completed(result);
 
       // Store the verified PIN code
       _verifiedPinCode = pincode;
-      debugPrint("🔹 Stored Verified PIN: $_verifiedPinCode");
+      debugPrint(" Stored Verified PIN: $_verifiedPinCode");
 
     } catch (e) {
-      debugPrint("❌ ViewModel Error: ${e.toString()}");
+      debugPrint(" ViewModel Error: ${e.toString()}");
       _response = ApiResponse.error("Wrong PIN, please try again");
     }
     notifyListeners();

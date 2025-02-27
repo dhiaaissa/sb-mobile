@@ -4,6 +4,8 @@ import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/shared_widget/bottom_bar.dart';
 import 'package:sabeel/views/daily_check_in/daily_check_in_screen.dart';
 import 'package:sabeel/views/profiling/profiling_page.dart';
+import 'package:sabeel/views/programme/opportunity/formation/formation_screen.dart';
+import 'package:sabeel/views/programme/programme_screen.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -17,7 +19,7 @@ class _HomePageState extends State<HomePage> {
 
   final List<Widget> _pages = [
     const HomeContent(),
-    const HomeContent(),
+    const ProgrammeScreen(),
     const HomeContent(),
     const MultiFormPage(),
   ];
@@ -88,7 +90,7 @@ class _HomePageState extends State<HomePage> {
                 TextSpan(
                   children: [
                     TextSpan(
-                      text: ' hello ',
+                      text: ' صباح الخير ',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 24,
@@ -96,7 +98,7 @@ class _HomePageState extends State<HomePage> {
                       ),
                     ),
                     TextSpan(
-                      text: ' user',
+                      text: ' مريم عيسى',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 24,
@@ -148,6 +150,14 @@ class HomeContent extends StatelessWidget {
             SizedBox(height: 16.0),
             DailyCheckInCard(),
             SizedBox(height: 16.0),
+            TrainingsScreen(),
+            SizedBox(height: 16.0),
+            TrainingsScreen(),
+            SizedBox(height: 16.0),
+            TrainingsScreen(),
+            SizedBox(height: 16.0),
+            TrainingsScreen(),
+
             // Add more cards here
           ],
         ),

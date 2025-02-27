@@ -22,33 +22,47 @@ class DailyCheckInCard extends StatelessWidget {
         ],
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.center, // Align items to center
         children: [
-          const Text(
-            'daily',
-            style: TextStyle(
-              color: Color(0xFF2D2E83),
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
+          // Centering the Texts
+          Center(
+            child: Column(
+              children: [
+                const Text(
+                  'التسجيل اليومي',
+                  style: TextStyle(
+                    color: primary500,
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'باش تاخذ نقاط زايدة كلما تسجل للمرة السابعة كل أسبوع.',
+                  style: TextStyle(
+                    color: Color(0xFF2D2E83),
+                    fontSize: 14,
+                    fontWeight: FontWeight.normal,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 20),
 
-          // Emoji Row
+          const SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               _emojiWidget('happy', Icons.sentiment_very_satisfied, Colors.pink),
-              _emojiWidget('sad', Icons.sentiment_satisfied, Colors.purple),
+              _emojiWidget('satisfied', Icons.sentiment_satisfied, Colors.purple),
               _emojiWidget('neutral', Icons.sentiment_neutral, Colors.teal),
-              _emojiWidget('angry', Icons.sentiment_dissatisfied, Colors.orange),
-              _emojiWidget('sad', Icons.sentiment_very_dissatisfied, Colors.blue),
             ],
           ),
 
           const SizedBox(height: 20),
 
-          // Main Button
           SizedBox(
             width: double.infinity,
             height: 50,
@@ -73,9 +87,9 @@ class DailyCheckInCard extends StatelessWidget {
 
           const SizedBox(height: 10),
 
-          // "Gain More Points" Button
+
           Align(
-            alignment: Alignment.bottomRight,
+            alignment: Alignment.center,
             child: TextButton(
               onPressed: () {},
               child: const Text(
@@ -93,6 +107,8 @@ class DailyCheckInCard extends StatelessWidget {
     );
   }
 }
+
+// Emoji Widget Function
 Widget _emojiWidget(String label, IconData icon, Color color) {
   return Column(
     children: [
@@ -114,4 +130,3 @@ Widget _emojiWidget(String label, IconData icon, Color color) {
     ],
   );
 }
-
