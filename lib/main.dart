@@ -66,7 +66,7 @@ class MyAppState extends State<MyApp> {
       theme: appTheme,
       supportedLocales: const [
         Locale('en', ''), // English
-        Locale('fr', ''), // French
+        Locale('fr', ''),  // French
         Locale("ar"), //arabic
       ],
       localizationsDelegates: const [
