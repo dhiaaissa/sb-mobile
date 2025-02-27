@@ -6,16 +6,28 @@ class ApiEndPoints {
   ///code pin/qr code
   static String verifyPincode(String code) => "$baseUrl/codes/verify/$code";
 
-  /// profiling
-  static String uploadUserTraining (String userid) => "$baseUrl/upload/training/$userid";
+  /// profiling put
+  static String uploadUserTraining (String userId) => "$baseUrl/upload/training/=$userId";
 
 
-  static String uploadUserWorkexperience (String userid) => "$baseUrl/upload/workexperience/$userid";
+  static String uploadUserWorkexperience (String userId) => "$baseUrl/upload/workexperience/=$userId";
 
 
-  static String uploadUserConstraints (String userid) => "$baseUrl/upload/training/$userid";
+  static String uploadUserConstraints (String userId) => "$baseUrl/upload/training/=$userId";
 
 
   static String uploadEducationLevel(String userId) => "$baseUrl/users/profile/education?userId=$userId";
+
+  /// profiling get
+  static String getUserTraining (String userId) => "$baseUrl/upload/training/$userId";
+
+
+  static String getUserWorkexperience (String userId) => "$baseUrl/upload/workexperience/$userId";
+
+
+  static String getUserConstraints (String userId) => "$baseUrl/upload/training/=$userId";
+
+
+  static String getEducationLevel(String userId) => "$baseUrl/users/profile/education?userId=$userId";
 
 }

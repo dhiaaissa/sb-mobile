@@ -11,7 +11,7 @@ class ProfilingImpl implements ProfilingRepository {
   Future<dynamic> UserTraining(String userid, List<Map<String, dynamic>> trainingData) async {
   final String url = ApiEndPoints.uploadUserTraining(userid);
   try{
-    final response = await _apiService.post(
+    final response = await _apiService.put(
         url,
         trainingData,
         headers: {"Content-Type" :"application/json"}
@@ -28,7 +28,7 @@ class ProfilingImpl implements ProfilingRepository {
   Future <dynamic> UserConstraints(String userid, List<Map<String, dynamic>> userconstraintData) async {
     final String url = ApiEndPoints.uploadUserConstraints(userid);
     try{
-      final response = await _apiService.post(
+      final response = await _apiService.put(
           url,
           userconstraintData,
           headers: {"Content-Type":"application/json"}
@@ -45,7 +45,7 @@ class ProfilingImpl implements ProfilingRepository {
   Future <dynamic> Workexperience(String userid, List<Map<String, dynamic>> workexperienceData) async {
     final String url = ApiEndPoints.uploadUserWorkexperience(userid);
     try {
-      final response = await _apiService.post(
+      final response = await _apiService.put(
           url,
           workexperienceData,
           headers: {"Content-Type":"application/json"}
@@ -57,12 +57,11 @@ class ProfilingImpl implements ProfilingRepository {
       rethrow;
     }
   }
-
   @override
   Future EducationLevel(String userid, List<Map<String, dynamic>> EducationData) async {
     final String url = ApiEndPoints.uploadEducationLevel(userid);
     try {
-      final response = await _apiService.post(
+      final response = await _apiService.put(
           url,
           EducationData,
           headers: {"Content-Type":"application/json"}
