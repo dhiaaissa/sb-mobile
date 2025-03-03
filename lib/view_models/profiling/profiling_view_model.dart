@@ -8,7 +8,7 @@ class ProfilingViewModel extends ChangeNotifier {
   ApiResponse<dynamic> _response = ApiResponse.loading();
   ApiResponse<dynamic> get response => _response;
 
-  Future <void> uploadUserTraining (String userId , List<Map<String, dynamic>> trainingData) async{
+  Future <void> uploadUserTraining (String userId , Map<String, dynamic> trainingData) async{
     try {
       debugPrint("Sending user id: $userId");
 
@@ -29,7 +29,7 @@ class ProfilingViewModel extends ChangeNotifier {
 
   }
 
-  Future<void> uploadWorkexperience (String userId , List<Map<String, dynamic>> workexperienceData) async {
+  Future<void> uploadWorkexperience (String userId , Map<String, dynamic> workexperienceData) async {
     try{
     debugPrint("Sending user id: $userId");
 
@@ -50,7 +50,7 @@ class ProfilingViewModel extends ChangeNotifier {
   }
 
 
-  Future<void> uploadUserConstraints (String userId , List<Map<String, dynamic>> userconstraintData) async {
+  Future<void> uploadUserConstraints (String userId , Map<String, dynamic> userconstraintData) async {
     try{
       debugPrint("Sending user id: $userId");
 
@@ -70,8 +70,8 @@ class ProfilingViewModel extends ChangeNotifier {
   }
 
 
-
-  Future<void> uploadEducationLevel (String userId , List<Map<String, dynamic>> EducationData) async {
+//done
+  Future<void> uploadEducationLevel (String userId , Map<String, dynamic> EducationData) async {
     try{
       debugPrint("Sending user id: $userId");
 
@@ -89,5 +89,77 @@ class ProfilingViewModel extends ChangeNotifier {
     }
     notifyListeners();
   }
+
+//done
+  Future<void> fetchEducationData(String userId) async {
+    try {
+      debugPrint("Fetching  data for user: $userId");
+
+      _response = ApiResponse.loading();
+      notifyListeners();
+
+      final result = await repository.GetEducationLevel(userId);
+      debugPrint("Fetched data: $result");
+
+      _response = ApiResponse.completed(result);
+    } catch (e) {
+      debugPrint("fetchEducationData Error: ${e.toString()}");
+      _response = ApiResponse.error("Failed to fetch data Education");
+    }
+    notifyListeners();
+  }
+
+  Future<void> fetchUserConstraints(String userId) async {
+    try {
+      debugPrint("Fetching education data for user: $userId");
+
+      _response = ApiResponse.loading();
+      notifyListeners();
+
+      final result = await repository.GetUserConstraints(userId);
+      debugPrint("Fetched data: $result");
+
+      _response = ApiResponse.completed(result);
+    } catch (e) {
+      debugPrint("fetchEducationData Error: ${e.toString()}");
+      _response = ApiResponse.error("Failed to fetch data User Constraint");
+    }
+    notifyListeners();
+  }
+
+  Future<void> fetchWorkexperience(String userId) async {
+    try {
+      debugPrint("Fetching  data for user: $userId");
+      _response = ApiResponse.loading();
+      notifyListeners();
+
+      final result = await repository.GetWorkexperience(userId);
+      debugPrint("Fetched data: $result");
+
+      _response = ApiResponse.completed(result);
+    } catch (e) {
+      debugPrint("fetchEducationData Error: ${e.toString()}");
+      _response = ApiResponse.error("Failed to fetch data Work experience");
+    }
+    notifyListeners();
+  }
+
+
+  Future <void> fetchUserTraining (String userId) async {
+    try{
+      debugPrint("Fetching  data for user: $userId");
+      _response = ApiResponse.loading();
+      notifyListeners();
+      final result = await repository.GetUserTraining(userId);
+      _response = ApiResponse.completed(result);
+      debugPrint("Fetched data: $result");
+    }catch(e)
+    {
+      debugPrint("fetchEducationData Error: ${e.toString()}");
+      _response = ApiResponse.error("Failed to fetch user trainnig");
+    }
+  }
+
+
 
 }

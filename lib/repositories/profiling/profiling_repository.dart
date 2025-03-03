@@ -1,7 +1,17 @@
 abstract class ProfilingRepository {
-  Future <dynamic> UserTraining (String userid , List<Map<String,dynamic>> trainingData);
-  Future <dynamic> Workexperience (String userid, List<Map<String,dynamic>> workexperienceData);
-  Future <dynamic> UserConstraints (String userid , List<Map<String,dynamic>> userconstraintData);
-  Future <dynamic> EducationLevel (String userid , List<Map<String,dynamic>> EducationData);
+
+  /// put methods
+  Future <dynamic> UserTraining (String userid , Map<String,dynamic> trainingData);
+  Future <dynamic> Workexperience (String userid, Map<String,dynamic> workexperienceData);
+  Future <dynamic> UserConstraints (String userid , Map<String,dynamic> userconstraintData);
+  Future <dynamic> EducationLevel (String userid , Map<String,dynamic> EducationData);
+
+
+  /// get methods
+  Future <dynamic> GetEducationLevel (String userid);
+  Future <dynamic> GetUserTraining (String userid );
+  Future <dynamic> GetWorkexperience (String userid);
+  Future <dynamic> GetUserConstraints (String userid);
+
 
 }

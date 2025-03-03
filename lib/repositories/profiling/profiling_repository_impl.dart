@@ -8,7 +8,7 @@ class ProfilingImpl implements ProfilingRepository {
   final NetworkApiService _apiService = NetworkApiService();
 
   @override
-  Future<dynamic> UserTraining(String userid, List<Map<String, dynamic>> trainingData) async {
+  Future<dynamic> UserTraining(String userid, Map<String, dynamic> trainingData) async {
   final String url = ApiEndPoints.uploadUserTraining(userid);
   try{
     final response = await _apiService.put(
@@ -25,7 +25,7 @@ class ProfilingImpl implements ProfilingRepository {
   }
 
   @override
-  Future <dynamic> UserConstraints(String userid, List<Map<String, dynamic>> userconstraintData) async {
+  Future <dynamic> UserConstraints(String userid, Map<String, dynamic> userconstraintData) async {
     final String url = ApiEndPoints.uploadUserConstraints(userid);
     try{
       final response = await _apiService.put(
@@ -42,7 +42,7 @@ class ProfilingImpl implements ProfilingRepository {
   }
 
   @override
-  Future <dynamic> Workexperience(String userid, List<Map<String, dynamic>> workexperienceData) async {
+  Future <dynamic> Workexperience(String userid, Map<String, dynamic> workexperienceData) async {
     final String url = ApiEndPoints.uploadUserWorkexperience(userid);
     try {
       final response = await _apiService.put(
@@ -58,7 +58,7 @@ class ProfilingImpl implements ProfilingRepository {
     }
   }
   @override
-  Future EducationLevel(String userid, List<Map<String, dynamic>> EducationData) async {
+  Future <dynamic> EducationLevel(String userid, Map<String, dynamic> EducationData) async {
     final String url = ApiEndPoints.uploadEducationLevel(userid);
     try {
       final response = await _apiService.put(
@@ -72,6 +72,61 @@ class ProfilingImpl implements ProfilingRepository {
       debugPrint("Work Experience  Repository Error:  ${e.toString()} ");
       rethrow;
     }
+  }
+
+  @override
+  Future <dynamic> GetEducationLevel(String userid) async {
+    final String url = ApiEndPoints.getEducationLevel(userid);
+
+    try{
+      final response = await _apiService.get(url);
+      return response;
+    }
+    catch(e){
+      debugPrint("Get Education Repository Error: ${e.toString()}");
+      rethrow;
+    }
+
+  }
+
+  @override
+  Future <dynamic> GetUserConstraints(String userid) async {
+    final String url = ApiEndPoints.getUserConstraints(userid);
+
+    try{
+      final response = await _apiService.get(url);
+      return response;
+    }
+    catch(e){
+      debugPrint("Get User Contraint Repository Error: ${e.toString()}");
+      rethrow;
+    }
+  }
+
+  @override
+  Future <dynamic> GetUserTraining(String userid) async {
+    final String url = ApiEndPoints.getUserTraining(userid);
+
+    try{
+      final response = await _apiService.get(url);
+      return response;
+    }
+    catch(e){
+      debugPrint("Get Education Repository Error: ${e.toString()}");
+      rethrow;
+    }
+  }
+  @override
+  Future <dynamic> GetWorkexperience(String userid) async {
+   final String url = ApiEndPoints.getUserWorkexperience(userid);
+
+   try{
+     final response =  await _apiService.get(url);
+     return response;
+   }
+   catch(e){
+     rethrow;
+   }
   }
 
 

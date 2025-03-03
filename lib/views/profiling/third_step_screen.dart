@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
+import 'package:sabeel/data/local/auth_service.dart';
+import 'package:sabeel/data/remote/Status.dart';
+import 'package:sabeel/languages/language.dart';
 import 'package:sabeel/utils/size_utils.dart';
-import 'package:sabeel/utils/size_utils.dart';
+import 'package:sabeel/view_models/profiling/profiling_view_model.dart';
 
 class ThirdStep extends StatefulWidget {
   const ThirdStep({super.key});
@@ -11,50 +15,95 @@ class ThirdStep extends StatefulWidget {
   State<ThirdStep> createState() => _ThirdStepState();
 }
 
-
-
 class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMixin {
   String? _selectedField;
+  Map<String, dynamic>? _existingTrainingData;
 
-  bool selectedValue1 = true;
-  bool selectedValue2 = true;
+  bool _hasTraining = true;
+  bool _hasDesiredTraining = true;
 
-
-  bool _isYesSelectedOutdoor = false;
-  bool _isYesDesiredTraining = false;
-
-
-
-  TextEditingController _inputFieldController = TextEditingController();
-
-
+  TextEditingController _trainingNameController = TextEditingController();
 
   late AnimationController _controller;
   late Animation<double> _animation;
 
-
-  final List<String> _Fields = [
-    "Niveau secondaire (7ème, baccalauréat...)",
-    "Formation technique ou professionnelle",
-    "Université (Licence, Master...)",
+  final List<String> _fields = [
+    "Informatique",
+    "Éducation",
+    "Santé",
+    "Ingénierie",
+    "Commerce",
   ];
-
-
 
   @override
   void initState() {
     super.initState();
-    _isYesSelectedOutdoor = true;
-    _isYesDesiredTraining = true;
     _controller = AnimationController(
       duration: const Duration(milliseconds: 500),
       vsync: this,
     );
     _animation = Tween<double>(begin: 0, end: 1).animate(_controller);
     _controller.forward();
+    _fetchExistingData();
   }
 
+  void  _fetchExistingData() async {
+    String? userId = await AuthService.getUserId();
+    if (userId != null) {
+      final viewModel = Provider.of<ProfilingViewModel>(context, listen: false);
+      await viewModel.fetchUserTraining(userId);
 
+      if (viewModel.response.status == Status.completed) {
+        setState(() {
+          _existingTrainingData = viewModel.response.data;
+          _hasTraining = _existingTrainingData?['hasTraining'] ?? false;
+          _trainingNameController.text = _existingTrainingData?['trainingName'] ?? '';
+          _hasDesiredTraining = _existingTrainingData?['hasDesiredTraining'] ?? false;
+          _selectedField = _existingTrainingData?['desiredTrainingName'];
+        });
+      }
+    }
+  }
+
+  void _submitTrainingData() async {
+    if (_hasDesiredTraining && _selectedField == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text("الرجاء اختيار مجال التدريب"),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
+    String? userId = await AuthService.getUserId();
+    if (userId == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text("حدث خطأ في جلب معرف المستخدم"),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
+    Map<String, dynamic> trainingData = {
+      "hasTraining": _hasTraining,
+      "trainingName": _hasTraining ? _trainingNameController.text : "",
+      "hasDesiredTraining": _hasDesiredTraining,
+      "desiredTrainingName": _hasDesiredTraining ? _selectedField : "",
+    };
+
+    await Provider.of<ProfilingViewModel>(context, listen: false)
+        .uploadUserTraining(userId, trainingData);
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text("تم تحديث البيانات بنجاح"),
+        backgroundColor: Colors.green,
+      ),
+    );
+  }
 
   void _showFields() {
     showModalBottomSheet(
@@ -66,9 +115,9 @@ class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMix
       builder: (context) {
         return Container(
           padding: EdgeInsets.all(16.h),
-          height: 400.v, // Responsive height
+          height: 400.v,
           child: ListView(
-            children: _Fields.map((field) {
+            children: _fields.map((field) {
               return ListTile(
                 title: Text(
                   field,
@@ -89,7 +138,6 @@ class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMix
     );
   }
 
-
   @override
   Widget build(BuildContext context) {
     return FadeTransition(
@@ -101,130 +149,117 @@ class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMix
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Titile",
+                Languages.of(context)!.TrainingtitleText1,
                 style: GoogleFonts.roboto(
-                  fontSize: 18.fSize,fontWeight: FontWeight.bold
+                  fontSize: 18.fSize,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 24),
-              Text("Titile", style: GoogleFonts.roboto(fontSize: 16)),
-
+              Text( Languages.of(context)!.TrainingtitleText2, style: GoogleFonts.roboto(fontSize: 16)),
               Row(
-                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Radio<bool>(
-                    value: false, // Represents "No"
-                    groupValue: selectedValue1,
+                    value: false,
+                    groupValue: _hasTraining,
                     onChanged: (value) {
-                      setState(() {
-                        selectedValue1 = value!;
-                        _isYesSelectedOutdoor = false;// Update the selected value
-                      });
+                      setState(() => _hasTraining = value!);
                     },
                     activeColor: neutral900,
                   ),
-                  Text("لا", style: GoogleFonts.roboto(fontSize: 16.fSize)),
+                  Text(Languages.of(context)!.No, style: GoogleFonts.roboto(fontSize: 16.fSize)),
                   SizedBox(width: 20.h),
                   Radio<bool>(
                     value: true,
-                    groupValue: selectedValue1,
+                    groupValue: _hasTraining,
                     onChanged: (value) {
-                      setState(() {
-                        selectedValue1 = value!;
-                        _isYesSelectedOutdoor = true;
-
-                      });
+                      setState(() => _hasTraining = value!);
                     },
                     activeColor: neutral900,
                   ),
-                  Text("نعم", style: GoogleFonts.roboto(fontSize: 16.fSize)),
+                  Text( Languages.of(context)!.Yes, style: GoogleFonts.roboto(fontSize: 16.fSize)),
                 ],
               ),
 
-              if (_isYesSelectedOutdoor)
+              if (_hasTraining)
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 8.h),
                   child: TextField(
-                    controller: _inputFieldController,
+                    controller: _trainingNameController,
                     decoration: InputDecoration(
-                      filled: true, // Enable filling the background
+                      filled: true,
                       border: OutlineInputBorder(),
-                      hintText: "أدخل التفاصيل",
+                      hintText: Languages.of(context)!.TraininghintText1,
                       hintStyle: TextStyle(color: neutral300),
-                      fillColor: primary40, // Set your desired background color
-
+                      fillColor: primary40,
                     ),
                   ),
                 ),
 
+
+              Text(Languages.of(context)!.TrainingtitleText3, style: GoogleFonts.roboto(fontSize: 16)),
               Row(
-                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Radio<bool>(
-                    value: false, // Represents "No"
-                    groupValue: selectedValue2,
+                    value: false,
+                    groupValue: _hasDesiredTraining,
                     onChanged: (value) {
-                      setState(() {
-                        selectedValue2 = value!;
-                        _isYesDesiredTraining = false;// Update the selected value
-                      });
+                      setState(() => _hasDesiredTraining = value!);
                     },
                     activeColor: neutral900,
                   ),
-                  Text("لا", style: GoogleFonts.roboto(fontSize: 16.fSize)),
+                  Text(Languages.of(context)!.No, style: GoogleFonts.roboto(fontSize: 16.fSize)),
                   SizedBox(width: 20.h),
                   Radio<bool>(
                     value: true,
-                    groupValue: selectedValue2,
+                    groupValue: _hasDesiredTraining,
                     onChanged: (value) {
-                      setState(() {
-                        selectedValue2 = value!;
-                        _isYesDesiredTraining = true;
-
-                      });
+                      setState(() => _hasDesiredTraining = value!);
                     },
                     activeColor: neutral900,
                   ),
-                  Text("نعم", style: GoogleFonts.roboto(fontSize: 16.fSize)),
+                  Text(Languages.of(context)!.Yes, style: GoogleFonts.roboto(fontSize: 16.fSize)),
                 ],
               ),
 
-              if (_isYesDesiredTraining)
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8.h),
-                  child:  GestureDetector(
-                    onTap: _showFields,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 12.h, vertical: 16.v),
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey),
-                        borderRadius: BorderRadius.circular(8.h),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          // **Selected Text / Default Placeholder**
-                          Expanded(
-                            child: Text(
-                              _selectedField ?? "اختر المستوى التعليمي",
-                              style: GoogleFonts.roboto(
-                                fontSize: 16.fSize,
-                                color: _selectedField == null ? Colors.grey : Colors.black,
-                              ),
-                              overflow: TextOverflow.ellipsis,
+              if (_hasDesiredTraining)
+                GestureDetector(
+                  onTap: _showFields,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 12.h, vertical: 16.v),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.grey),
+                      borderRadius: BorderRadius.circular(8.h),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _selectedField ?? Languages.of(context)!.TraininghintText2,
+                            style: GoogleFonts.roboto(
+                              fontSize: 16.fSize,
+                              color: _selectedField == null ? Colors.grey : Colors.black,
                             ),
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          Icon(Icons.arrow_drop_down, size: 24.h),
-                        ],
-                      ),
+                        ),
+                        Icon(Icons.arrow_drop_down, size: 24.h),
+                      ],
                     ),
                   ),
                 ),
 
+              const SizedBox(height: 24),
 
+              // Submit button
+              ElevatedButton(
+                onPressed: _submitTrainingData,
+                child: Text("Mettre à jour", style: GoogleFonts.roboto(fontSize: 16)),
+              ),
             ],
           ),
-        ) ,
+        ),
       ),
     );
   }

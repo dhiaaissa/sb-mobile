@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/data/local/auth_service.dart';
+import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/profiling/profiling_view_model.dart';
 
@@ -15,6 +16,8 @@ class SecondStep extends StatefulWidget {
 class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateMixin {
   String? _selectedLevel;
   String? _selectedType;
+
+  Map<String, dynamic>? _existingEducationData;
 
   late AnimationController _controller;
   late Animation<double> _animation;
@@ -43,7 +46,31 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
     );
     _animation = Tween<double>(begin: 0, end: 1).animate(_controller);
     _controller.forward();
+    _fetchExistingData();
+
   }
+
+  void _fetchExistingData() async {
+    String? userId = await AuthService.getUserId();
+    if (userId != null) {
+      final viewModel = Provider.of<ProfilingViewModel>(context, listen: false);
+      await viewModel.fetchEducationData(userId);
+
+      if (viewModel.response.status == Status.completed) {
+        print("Fetched Data: ${viewModel.response.data}");
+
+        setState(() {
+          _existingEducationData = viewModel.response.data;
+          _selectedLevel = _existingEducationData?['levelOfEducation'];
+          _selectedType = _existingEducationData?['typeOfEducation'];
+        });
+      } else {
+        print("Failed to fetch data. Status: ${viewModel.response.status}");
+      }
+    }
+  }
+
+
 
   @override
   void dispose() {
@@ -75,26 +102,24 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
       return;
     }
 
-    List<Map<String, dynamic>> educationData = [
-      {
-        "levelOfEducation": _selectedLevel,
-        "typeOfEducation": _selectedType,
-      }
-    ];
+    Map<String, dynamic> educationData = {
+      "levelOfEducation": _selectedLevel,
+      "typeOfEducation": _selectedType,
+    };
 
-    // Call the ViewModel method
-    Provider.of<ProfilingViewModel>(context, listen: false)
+
+    await Provider.of<ProfilingViewModel>(context, listen: false)
         .uploadEducationLevel(userId, educationData);
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text("تم إرسال البيانات بنجاح"),
+        content: Text("تم تحديث البيانات بنجاح"),
         backgroundColor: Colors.green,
       ),
     );
   }
 
-  // Replace the dropdowns with BottomSheet Picker for level
+
   void _showLevelPicker() {
     showModalBottomSheet(
       context: context,
@@ -128,7 +153,6 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
     );
   }
 
-  // Replace the dropdowns with BottomSheet Picker for type
   void _showEducationPicker() {
     showModalBottomSheet(
       context: context,
@@ -192,7 +216,6 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // **Selected Text / Default Placeholder**
                       Expanded(
                         child: Text(
                           _selectedLevel ?? "اختر المستوى التعليمي",
@@ -224,7 +247,6 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // **Selected Text / Default Placeholder**
                       Expanded(
                         child: Text(
                           _selectedType ?? "اختر نوع التعليم",
@@ -251,7 +273,7 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
                   ),
                 ),
                 onPressed: _submitEducationData,
-                child: Text("متابعة", style: GoogleFonts.roboto(fontSize: 16)),
+                child: Text("تحديث البيانات", style: GoogleFonts.roboto(fontSize: 16)),
               ),
             ],
           ),

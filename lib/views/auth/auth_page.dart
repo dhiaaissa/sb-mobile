@@ -21,8 +21,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   static const _clientId = 'sabeel-mobile-app';
   static const _redirectUri = 'com.sample.flutter:/oauth2redirect';
-  static const _host = '192.168.1.241';
-
+  static const _host = '192.168.1.15';
   late final AuthorizationServiceConfiguration _serviceConfig;
   late final String _authUrl;
   late final String _tokenUrl;
