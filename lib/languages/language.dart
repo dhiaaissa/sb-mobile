@@ -5,10 +5,17 @@ abstract class Languages {
     return Localizations.of<Languages>(context, Languages);
   }
 
-  //TODO variable names here
 
-// example :@override
-//   String get emptyFieldText => "Empty Field";
+  String get pointsText;
+  String get registerDailyText;
+  String get getPointsText;
+  String get happyText;
+  String get sadText;
+  String get neutralText;
+  String get markdayText;
+  String get finishMissionsText;
+  String get finishOneMissionText;
+
 
 
 

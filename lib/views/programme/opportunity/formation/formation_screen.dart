@@ -1,152 +1,67 @@
 import 'package:flutter/material.dart';
+import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
+import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/shared_widget/jobCard.dart';
 import 'package:sabeel/utils/size_utils.dart';
 
-class TrainingsScreen extends StatelessWidget {
-  const TrainingsScreen({super.key});
+import '../../../../shared_widget/formationCard.dart';
+import '../../../../shared_widget/trainingCard.dart';
+class TrainingsScreen extends StatefulWidget {
+
+  final String? label;
+  final bool? isJobs;
+  const TrainingsScreen({super.key, this.label, this.isJobs});
+
+  @override
+  State<TrainingsScreen> createState() => _TrainingsScreenState();
+}
+
+class _TrainingsScreenState extends State<TrainingsScreen> {
 
   @override
   Widget build(BuildContext context) {
     return Card(
       color: Colors.transparent,
       elevation: 0,
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min, // Ensure it only takes needed space
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min, // Ensure it only takes needed space
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Formations recommandées',
-                  style: TextStyle(fontSize: 18.0, fontWeight: FontWeight.bold),
-                ),
                 GestureDetector(
                   onTap: () {},
-                  child: const Text(
-                    'Voir tout',
-                    style: TextStyle(color: Colors.blue, fontSize: 16.0, fontWeight: FontWeight.bold),
+                  child:  Text(
+                    'شوف الكل',
+                    style:AppStyles.label_style_w5_13(light_green),
                   ),
+                ),
+                Text(
+                  widget.label!
+                  ,style: AppStyles.label_style_w6_16(neutral900),
                 ),
               ],
             ),
-            const SizedBox(height: 8.0),
-            SizedBox(
-              height: 200,
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 12.0),
-                  child: Row(
-                    children: [
-                      _buildTrainingCard(
-                        title: 'Le langage du corps',
-                        duration: '2h / à municipalité de tunisie',
-                        points: '500',
-                      ),
-                      const SizedBox(width: 12.0),
-                      _buildTrainingCard(
-                        title: 'Le langage du corps',
-                        duration: '2h / à municipalité de tunisie',
-                        points: '500',
-                      ),
-                      const SizedBox(width: 12.0),
-                      _buildTrainingCard(
-                        title: 'Le langage du corps',
-                        duration: '2h / à municipalité de tunisie',
-                        points: '500',
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 8.0),
+          HorizontalList(
+              itemCount: 5,
+              spacing: 12.h,
+              reverse: true,
+              itemBuilder: (context, index) {
+                return Stack(children: [
+                  widget.isJobs != null ? Jobcard(title: "نجار", points:"500",description: "3 سنوات خبرة ",):
+                  FormationCard(title: "استبيان رضا الحرفاء", address: 'نابل',sessionTime:"10:00AM - 12:00AM" ,).onTap(() async {}),
+                ]);
+              }),
+        ],
       ),
     );
   }
 
-  Widget _buildTrainingCard({
-    required String title,
-    required String duration,
-    required String points,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.only(right: 10.0),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 170, maxHeight: 180),
-        // Constrain size
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: neutral200,
-                spreadRadius: 2,
-                blurRadius: 2,
-                offset: const Offset(0, 1),
-              ),
-            ],
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(12.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                      vertical: 4.0, horizontal: 8.0),
-                  decoration: BoxDecoration(
-                    color: Colors.orange[100],
-                    borderRadius: BorderRadius.circular(8.0),
-                  ),
-                  child: Text(
-                    'Get $points points',
-                    style: const TextStyle(
-                        color: Colors.orange, fontWeight: FontWeight.bold),
-                  ),
-                ),
-                const SizedBox(height: 8.0),
-                Text(
-                  title,
-                  style: const TextStyle(
-                      fontSize: 16.0, fontWeight: FontWeight.bold),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 4.0),
-                Text(
-                  duration,
-                  style: const TextStyle(
-                      color: Color(0xff667085), fontSize: 14.0),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const Spacer(),
-                Center(
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Colors.purple),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30.0),
-                      ),
-                    ),
-                    onPressed: () {},
-                    child: const Text(
-                      'Rejoindre',
-                      style: TextStyle(color: Colors.purple),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+
 }
