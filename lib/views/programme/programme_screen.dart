@@ -1,47 +1,106 @@
 import 'package:flutter/material.dart';
+import 'package:sabeel/consts/colors.dart';
+import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/shared_widget/jobCard.dart';
+import 'package:sabeel/shared_widget/trainingCard.dart';
+import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/views/programme/opportunity/opportunity_screen.dart';
+
+import '../../shared_widget/formationCard.dart';
+import 'opportunity/emploi/emploi_screen.dart';
+
 class ProgrammeScreen extends StatelessWidget {
   const ProgrammeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: 2,
-      child: Scaffold(
-        body: Column(
-          children: [
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 16.0),
-              child: TabBar(
-                indicatorColor: Color(0xFF6C33DB),
-                indicatorWeight: 3.0,
-                labelColor: Color(0xFF6C33DB),
-                unselectedLabelColor: Color(0xff667085),
-                labelStyle: TextStyle(
-                  fontSize: 16.0,
-                  fontWeight: FontWeight.bold,
+    return Scaffold(
+      resizeToAvoidBottomInset: true,
+      body: SafeArea(
+        child: DefaultTabController(
+          length: 2,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                child: Text(
+                  "فرص",
+                  style: AppStyles.label_style_w6_16(neutral900),
                 ),
-                unselectedLabelStyle: TextStyle(
-                  fontSize: 14.0,
-                  fontWeight: FontWeight.normal,
-                ),
+              ),
+              TabBar(
+                indicatorColor: light_green,
+                labelColor: light_green,
+                unselectedLabelColor: neutral900,
+                indicatorSize: TabBarIndicatorSize.tab,
+                labelStyle: AppStyles.label_style_w4_14(light_green),
+                unselectedLabelStyle: AppStyles.label_style_w4_14(neutral100),
                 tabs: [
-                  Tab(text: 'Opportunity'),
-                  Tab(text: 'Resource'),
+                  Tab(text: 'الدورة تكوينية'),
+                  Tab(text: 'الوظايف'),
                 ],
               ),
-            ),
-            Expanded(
-              child: TabBarView(
-                children: [
-                  const OpportunityWidget(),
-                  const Center(child: Text("Resource à venir")),
-                ],
+              Expanded(
+                child: Padding(
+                  padding:
+                      EdgeInsets.symmetric(vertical: 32.v, horizontal: 20.h),
+                  child: TabBarView(
+                    children: [
+                      trainingTabs(),
+                      jobsTab(),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
+  }
+
+  Widget jobsTab() {
+    return GridView.builder(
+        shrinkWrap: true,
+        physics: const ScrollPhysics(),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2, // Two items per row
+          mainAxisSpacing: 20.v, // Vertical spacing between rows
+          mainAxisExtent: 159.v,
+          crossAxisSpacing: 12, // Horizontal spacing between items
+          childAspectRatio: 0.48,
+        ),
+        itemCount: 8,
+        itemBuilder: (context, index) {
+          return Jobcard(
+            title: "نجار",
+            points: "500",
+            description: "3 سنين خبرة",
+          );
+        });
+  }
+
+  Widget trainingTabs() {
+    return GridView.builder(
+        shrinkWrap: true,
+        physics: const ScrollPhysics(),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2, // Two items per row
+          mainAxisSpacing: 20.v, // Vertical spacing between rows
+          mainAxisExtent: 180.v,
+          crossAxisSpacing: 12, // Horizontal spacing between items
+          childAspectRatio: 0.48,
+        ),
+        itemCount: 8,
+        itemBuilder: (context, index) {
+          return FormationCard(
+            title: "استبيان رضا الحرفاء",
+            address: 'نابل',
+            sessionTime: "10:00AM - 12:00AM",
+          );
+        });
   }
 }
