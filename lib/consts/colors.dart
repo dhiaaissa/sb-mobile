@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-// URLS
-const baseUrl = "";
 
 // KEYS
 ///white color
@@ -55,6 +53,17 @@ const Color neutral700 = Color(0xFF404040);
 const Color neutral800 = Color(0xFF262626);
 const Color neutral900 = Color(0xFF121212);
 
+const Color orangeColor = Color(0XFFF09125);
+const Color yellowColor = Color(0XFFF7E259);
+const Color light_grey_color = Color(0XFFF4F4FB);
+const Color pink_color = Color(0XFFEF5DA8);
+const Color light_orange = Color(0XFFF6C083);
+const Color light_green = Color(0XFF7EC6C3);
+const Color light_green_container = Color(0XFFC6E6E5);
+const Color light_purple_color = Color(0XFFC0C0E8);
+const Color green_color = Color(0XFF348E0B);
+const Color purple_container_color = Color(0XFFC0C0E8);
+const Color very_light_green = Color(0XFFF1F9F8);
 /// Other Colors
 const Color dangerColor = tertiary500; // Aligned with tertiary for error tones
 const Color successColor = secondary300; // Green tones for success

@@ -59,7 +59,7 @@ class OnboardingPage extends StatelessWidget {
                             ),
                           ),
                           onPressed: () {
-                            Navigator.pushNamed(context, AppRouter.login);
+                            Navigator.pushNamed(context, AppRouter.home);
 
                           },
                           child: Text(

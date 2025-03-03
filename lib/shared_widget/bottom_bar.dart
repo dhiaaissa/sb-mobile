@@ -24,7 +24,7 @@ class BottomNavBar extends StatelessWidget {
         _buildNavItem(Icons.person_3_rounded, 'بروفيل', 3),
       ],
       currentIndex: currentIndex,
-      selectedItemColor: secondary500,
+      selectedItemColor: light_green,
       unselectedItemColor: neutral300,
       backgroundColor: primary40,
       selectedIconTheme: const IconThemeData(size: 30),
@@ -53,7 +53,7 @@ class BottomNavBar extends StatelessWidget {
                 width: 50,
                 height: 50,
                 decoration: const BoxDecoration(
-                  color: secondary500,
+                  color: light_green,
                   shape: BoxShape.circle,
                 ),
               ),
