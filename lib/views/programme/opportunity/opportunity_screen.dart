@@ -11,7 +11,7 @@ class OpportunityWidget extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16.0),
       children: const [
-        TrainingsScreen(),
+        TrainingsScreen(label:"الدورة تكوينية" ,),
         SizedBox(height: 16.0),
         JobScreen(),
       ],

@@ -10,6 +10,14 @@ class AppStyles {
     );
   }
 
+  static TextStyle label_style_w4_10(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 10,
+      fontWeight: FontWeight.w400,
+      color: color,
+    );
+  }
+
   static TextStyle label_style_w6_16(Color color) {
     return GoogleFonts.roboto(
       fontSize: 16,
@@ -29,6 +37,83 @@ class AppStyles {
   static TextStyle label_style_w5_12(Color color) {
     return GoogleFonts.roboto(
       fontSize: 12,
+      fontWeight: FontWeight.w500,
+      color: color,
+    );
+  }
+  static TextStyle label_style_w5_26(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 26,
+      fontWeight: FontWeight.w500,
+      color: color,
+    );
+  }
+  static TextStyle label_style_w7_26(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 26,
+      fontWeight: FontWeight.w700,
+      color: color,
+    );
+  }
+  static TextStyle label_style_w8_22(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 22,
+      fontWeight: FontWeight.w800,
+      color: color,
+    );
+  }
+  static TextStyle label_style_w4_12(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 12,
+      fontWeight: FontWeight.w400,
+      color: color,
+    );
+  }
+  static TextStyle label_style_w7_14(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 14,
+      fontWeight: FontWeight.w700,
+      color: color,
+    );
+  }
+  static TextStyle label_style_w6_20(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 20,
+      fontWeight: FontWeight.w600,
+      color: color,
+    );
+  }
+  static TextStyle label_style_w6_18(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 18,
+      fontWeight: FontWeight.w600,
+      color: color,
+    );
+  }
+  static TextStyle label_style_w7_10(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 10,
+      fontWeight: FontWeight.w700,
+      color: color,
+    );
+  }
+  static TextStyle label_style_w5_13(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 13,
+      fontWeight: FontWeight.w500,
+      color: color,
+    );
+  }
+  static TextStyle label_style_w5_14(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: color,
+    );
+  }
+  static TextStyle label_style_w5_10(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 10,
       fontWeight: FontWeight.w500,
       color: color,
     );

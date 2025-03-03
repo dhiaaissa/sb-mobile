@@ -16,7 +16,15 @@ abstract class Languages {
   String get TrainingtitleText2;
   String get TrainingtitleText3;
   String get TrainingtitleText4;
-
+  String get pointsText;
+  String get registerDailyText;
+  String get getPointsText;
+  String get happyText;
+  String get sadText;
+  String get neutralText;
+  String get markdayText;
+  String get finishMissionsText;
+  String get finishOneMissionText;
 
 
 
