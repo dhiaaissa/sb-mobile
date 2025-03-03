@@ -69,9 +69,9 @@ class _MultiFormPageState extends State<MultiFormPage> {
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
             if (isFirstStep) {
-              Navigator.pop(context); // Exit the form if on the first step
+              Navigator.pop(context);
             } else {
-              setState(() => currentStep -= 1); // Go to the previous step
+              setState(() => currentStep -= 1);
             }
           },
         ),
@@ -92,7 +92,7 @@ class _MultiFormPageState extends State<MultiFormPage> {
               SizedBox(height: 24.v),
               Expanded(
                 child: SingleChildScrollView(
-                  child: steps[currentStep], // Prevent overflow issues
+                  child: steps[currentStep],
                 ),
               ),
               _buildContinueButton(),
@@ -174,17 +174,6 @@ class _MultiFormPageState extends State<MultiFormPage> {
       ],
     );
   }
-
-
-
-
-
-
-
-
-
-
-
 
   Widget _buildTextField(String hintText, TextEditingController controller) {
     return Padding(
@@ -279,7 +268,7 @@ class _MultiFormPageState extends State<MultiFormPage> {
               ),
               onPressed: () {
                 setState(() {
-                  currentStep -= 1; // Go back one step
+                  currentStep -= 1;
                 });
               },
               child: Text(
@@ -294,13 +283,6 @@ class _MultiFormPageState extends State<MultiFormPage> {
       ],
     );
   }
-
-
-
-
-
-
-
   void _finishForm() {
     final name = nameController.text;
     final age = ageController.text;

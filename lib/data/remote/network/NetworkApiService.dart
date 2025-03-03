@@ -44,12 +44,27 @@ class NetworkApiService extends BaseApiService {
 
 
   @override
-  Future<dynamic> put(String url, dynamic data) async {
+  Future<dynamic> put(String url, dynamic data, {Map<String, String>? headers}) async {
     try {
-      Response response = await _dio.put(url, data: data);
+      Response response = await _dio.put(
+        url,
+        data: data,
+        options: Options(headers: headers),
+      );
+      debugPrint(" API Response: ${response.data}");
       return response.data;
     } catch (e) {
-      throw FetchDataException('Error occurred while updating data');
+      if (e is DioException) {
+        debugPrint(" API Error at $url: ${e.message}");
+        if (e.response != null) {
+          debugPrint(" Response Status: ${e.response?.statusCode}");
+          debugPrint(" Response Data: ${e.response?.data}");
+        }
+        throw FetchDataException("Server error: ${e.response?.data}");
+      } else {
+        debugPrint(" Unknown API Error: ${e.toString()}");
+        throw FetchDataException("Unexpected error: ${e.toString()}");
+      }
     }
   }
 

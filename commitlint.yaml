@@ -1,0 +1,85 @@
+include: package:commitlint_cli/commitlint.yaml
+
+rules:
+  type-enum:
+    - 2
+    - always
+    -
+      - feat
+      - merge
+      - a11y
+      - docs
+      - bugfix
+      - format
+      - styles
+      - refactor
+      - perf
+      - test
+      - build
+      - ci
+      - chore
+      - revert
+  scope-enum:
+    - 2
+    - always
+    - ["*"]
+
+  scope-case:
+    - 2
+    - always
+    - lower-case
+
+  header-max-length:
+    - 2
+    - always
+    - 120
+
+prompt:
+  questions:
+    type:
+      description: "Select the type of change that you're committing:"
+      enum:
+        feat: { description: "A new feature", title: "Features", emoji: "✨" }
+        merge: { description: "Merge branch", title: "Merge", emoji: "🔀" }
+        a11y: { description: "Accessibility improvement or fix", title: "Accessibility Fixes", emoji: "♿" }
+        docs: { description: "Documentation only changes", title: "Documentation", emoji: "📜" }
+        bugfix: { description: "A bug fix", title: "Bug Fixes", emoji: "🐛" }
+        format: { description: "Code formatting changes", title: "Formatting", emoji: "💎" }
+        styles: { description: "Visual appearance changes", title: "Styling", emoji: "💅" }
+        refactor: { description: "Code refactoring", title: "Code Refactoring", emoji: "♻" }
+        perf: { description: "Performance improvements", title: "Performance", emoji: "🚀" }
+        test: { description: "Adding or updating tests", title: "Tests", emoji: "🛂" }
+        build: { description: "Build system changes", title: "Builds", emoji: "📦" }
+        ci: { description: "CI configuration changes", title: "Continuous Integration", emoji: "🏭" }
+        chore: { description: "Miscellaneous tasks", title: "Chores", emoji: "⚙" }
+        revert: { description: "Reverting previous commit", title: "Reverts", emoji: "🗑" }
+
+    scope:
+      description: "Enter the Jira ticket number or branch name (e.g., PROJECT-123, feature/seb-75). Leave empty if no ticket is associated."
+      validate:
+        pattern: '^[a-z0-9-_/]+$'
+        message: "Scope must be a valid Jira ticket number (PROJECT-123) or a branch name (feature/seb-75)."
+
+    subject:
+      description: "Write a short, imperative tense description of the change"
+
+    body:
+      description: "Provide a longer description of the change"
+
+    isBreaking:
+      description: "Are there any breaking changes?"
+
+    breakingBody:
+      description: "A BREAKING CHANGE commit requires a body. Please enter a longer description."
+
+    breaking:
+      description: "Describe the breaking changes"
+
+    isIssueAffected:
+      description: "Does this change affect any open issues?"
+
+    issuesBody:
+      description: "If issues are closed, the commit requires a body. Enter a longer description."
+
+    issues:
+      description: "Add issue references (e.g., 'fix #123')."

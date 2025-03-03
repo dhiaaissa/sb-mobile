@@ -7,6 +7,8 @@ import 'package:sabeel/views/profiling/profiling_page.dart';
 import 'package:sabeel/views/programme/opportunity/formation/formation_screen.dart';
 import 'package:sabeel/views/programme/programme_screen.dart';
 
+import '../../languages/language.dart';
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -82,7 +84,7 @@ class _HomePageState extends State<HomePage> {
           ),
 
 
-          const Padding(
+           Padding(
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             child: Align(
               alignment: Alignment.centerRight,
@@ -90,7 +92,7 @@ class _HomePageState extends State<HomePage> {
                 TextSpan(
                   children: [
                     TextSpan(
-                      text: ' صباح الخير ',
+                      text: Languages.of(context)!.bonjourText,
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 24,
