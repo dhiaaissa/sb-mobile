@@ -38,7 +38,7 @@ class LanguageAr extends Languages {
   @override
   // TODO: implement TraininghintText2
   String get TraininghintText2 => "اختر المجال";
-=======
+
   @override
   String get pointsText => "40 نقطة";
 

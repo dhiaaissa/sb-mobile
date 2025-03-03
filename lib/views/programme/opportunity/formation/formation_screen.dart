@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sabeel/consts/colors.dart';
 import 'package:nb_utils/nb_utils.dart';
+import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/shared_widget/jobCard.dart';

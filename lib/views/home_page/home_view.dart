@@ -142,13 +142,6 @@ class _HomePageState extends State<HomePage> {
                   children: [
                     TextSpan(
                       text: Languages.of(context)!.bonjourText,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 24,
-                        fontWeight: FontWeight.normal,
-                      ),
-
-                      text: ' صباح الخير ',
                       style: AppStyles.label_style_w5_26(primary40),
                     ),
                     TextSpan(
