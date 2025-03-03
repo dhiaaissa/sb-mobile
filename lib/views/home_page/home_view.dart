@@ -48,111 +48,118 @@ class _HomePageState extends State<HomePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.only(top: 50, left: 20, right: 20),
-            color: primary500,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
+          _currentIndex != 0 ? Container():
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.only(top: 50, left: 20, right: 20),
+                color: primary500,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Container(
-                      width: 34,
-                      height: 34,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        color: orangeColor,
-                        border: Border.all(
-                          color: yellowColor,
-                          width: 3
-                        )
-                      )
-                      ,child: Center(
-                        child: SvgPicture.asset(
-                          "assets/svg_icons/dollar_icon.svg",
-                        width: 15,
-                        height: 15,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 34,
+                          height: 34,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(20),
+                              color: orangeColor,
+                              border: Border.all(
+                                  color: yellowColor,
+                                  width: 3
+                              )
+                          )
+                          ,child: Center(
+                          child: SvgPicture.asset(
+                            "assets/svg_icons/dollar_icon.svg",
+                            width: 15,
+                            height: 15,
+                          ),
+                        ),
+                        ),
+                        SizedBox(width: 12.h,),
+                        Text(Languages.of(context)!.pointsText,style: AppStyles.label_style_w6_16(primary40),)
+                      ],
+                    ),
+                    PopupMenuButton<String>(
+                      offset: Offset(5, 40),
+                      surfaceTintColor: primary40,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+
+                      ),
+                      onSelected: (value) {
+                        print("Selected: $value");
+                      },
+                      itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+                        PopupMenuItem<String>(
+                          value: 'option1',
+                          child: Text('Option 1'),
+                        ),
+                        PopupMenuItem<String>(
+                          value: 'option2',
+                          child: Text('Option 2'),
+                        ),
+                        PopupMenuItem<String>(
+                          value: 'option2',
+                          child: Text('Option 3'),
+                        ),
+                        PopupMenuItem<String>(
+                          value: 'option2',
+                          child: Text('Option 4'),
+                        ),
+                      ],
+                      child: Container(
+                        width: 41,
+                        height: 41,
+                        padding: EdgeInsets.all(3),
+                        decoration: BoxDecoration(
+                          color: orangeColor,
+                          shape: BoxShape.circle,
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(20),
+                          child: CachedNetworkImage(
+                            imageUrl:
+                            'https://images.ctfassets.net/h6goo9gw1hh6/2sNZtFAWOdP1lmQ33VwRN3/24e953b920a9cd0ff2e1d587742a2472/1-intro-photo-final.jpg',
+                            fit: BoxFit.cover,
+                            width: 35,
+                            height: 35,
+                          ),
                         ),
                       ),
-                    ),
-                    SizedBox(width: 12.h,),
-                    Text(Languages.of(context)!.pointsText,style: AppStyles.label_style_w6_16(primary40),)
+                    )
+
                   ],
                 ),
-                PopupMenuButton<String>(
-                  offset: Offset(5, 40),
-                  surfaceTintColor: primary40,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-
-                  ),
-                  onSelected: (value) {
-                    print("Selected: $value");
-                  },
-                  itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-                    PopupMenuItem<String>(
-                      value: 'option1',
-                      child: Text('Option 1'),
-                    ),
-                    PopupMenuItem<String>(
-                      value: 'option2',
-                      child: Text('Option 2'),
-                    ),
-                    PopupMenuItem<String>(
-                      value: 'option2',
-                      child: Text('Option 3'),
-                    ),
-                    PopupMenuItem<String>(
-                      value: 'option2',
-                      child: Text('Option 4'),
-                    ),
-                  ],
-                  child: Container(
-                    width: 41,
-                    height: 41,
-                    padding: EdgeInsets.all(3),
-                    decoration: BoxDecoration(
-                      color: orangeColor,
-                      shape: BoxShape.circle,
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(20),
-                      child: CachedNetworkImage(
-                        imageUrl:
-                        'https://images.ctfassets.net/h6goo9gw1hh6/2sNZtFAWOdP1lmQ33VwRN3/24e953b920a9cd0ff2e1d587742a2472/1-intro-photo-final.jpg',
-                        fit: BoxFit.cover,
-                        width: 35,
-                        height: 35,
-                      ),
-                    ),
-                  ),
-                )
-
-              ],
-            ),
-          ),
-
-           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-            child: Align(
-              alignment: Alignment.centerRight,
-              child: Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: Languages.of(context)!.bonjourText,
-                      style: AppStyles.label_style_w5_26(primary40),
-                    ),
-                    TextSpan(
-                      text: ' مريم عيسى',
-                      style:AppStyles.label_style_w7_26(primary40)
-                    ),
-                  ],
-                ),
-                textAlign: TextAlign.right,
               ),
-            ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: Languages.of(context)!.bonjourText,
+                          style: AppStyles.label_style_w5_26(primary40),
+                        ),
+                        TextSpan(
+                            text: ' مريم عيسى',
+                            style:AppStyles.label_style_w7_26(primary40)
+                        ),
+                      ],
+                    ),
+                    textAlign: TextAlign.right,
+                  ),
+                ),
+              ),
+
+            ],
           ),
           Expanded(
             child: ClipRRect(

@@ -9,7 +9,13 @@ class AppStyles {
       color: color,
     );
   }
-
+  static TextStyle label_style_w4_16(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 16,
+      fontWeight: FontWeight.w400,
+      color: color,
+    );
+  }
   static TextStyle label_style_w4_10(Color color) {
     return GoogleFonts.roboto(
       fontSize: 10,

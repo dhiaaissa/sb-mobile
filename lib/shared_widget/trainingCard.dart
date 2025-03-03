@@ -23,6 +23,9 @@ class TrainingCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: light_grey_color,
           borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: light_purple_color
+          )
         ),
         child: Padding(
           padding: const EdgeInsets.all(12.0),
