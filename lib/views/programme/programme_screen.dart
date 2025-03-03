@@ -90,7 +90,7 @@ class ProgrammeScreen extends StatelessWidget {
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2, // Two items per row
           mainAxisSpacing: 20.v, // Vertical spacing between rows
-          mainAxisExtent: 180.v,
+          mainAxisExtent: 179.v,
           crossAxisSpacing: 12, // Horizontal spacing between items
           childAspectRatio: 0.48,
         ),
