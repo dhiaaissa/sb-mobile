@@ -64,6 +64,8 @@ const Color light_purple_color = Color(0XFFC0C0E8);
 const Color green_color = Color(0XFF348E0B);
 const Color purple_container_color = Color(0XFFC0C0E8);
 const Color very_light_green = Color(0XFFF1F9F8);
+const Color  light_apricot = Color(0xFFFAD8B3);
+
 /// Other Colors
 const Color dangerColor = tertiary500; // Aligned with tertiary for error tones
 const Color successColor = secondary300; // Green tones for success
