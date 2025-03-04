@@ -20,9 +20,9 @@ rules:
       - chore
       - revert
   scope-enum:
-    - 2
+    - 0
     - always
-    - ["*"]
+    - []
 
   scope-case:
     - 2
