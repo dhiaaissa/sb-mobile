@@ -3,6 +3,7 @@ import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/views/programme/resources/communication/communication_tab.dart';
+import 'package:sabeel/views/programme/resources/incitation/incitation_tab.dart';
 import 'package:sabeel/views/programme/resources/soutien_financier/soutien_financier_tab.dart';
 import 'package:sabeel/views/programme/resources/soutien_psychologique/soutien_psychologique_tab.dart';
 
@@ -41,10 +42,10 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                 labelStyle: AppStyles.label_style_w4_14(light_green),
                 unselectedLabelStyle: AppStyles.label_style_w4_14(neutral100),
                 tabs: [
+                  Tab(text: 'الدعم النفسي'),
+                  Tab(text: 'الحوافز'),
                   Tab(text: 'التواصل'),
-                  Tab(text: 'الدعم النفسي'),
                   Tab(text: 'الدعم المالي'),
-                  Tab(text: 'الدعم النفسي'),
                 ],
               ),
               Expanded(
@@ -53,10 +54,11 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                   EdgeInsets.symmetric(vertical: 32.v, horizontal: 20.h),
                   child: TabBarView(
                     children: [
+                      SoutienPsychologiqueTab(),
+                      IncitationTab(),
                       CommunicationTab(),
                       SoutienFinancierTab(),
-                      SoutienPsychologiqueTab(),
-                      CommunicationTab(),
+
                     ],
                   ),
                 ),
