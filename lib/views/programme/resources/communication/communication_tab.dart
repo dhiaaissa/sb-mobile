@@ -22,12 +22,12 @@ class _CommunicationTabState extends State<CommunicationTab> {
           crossAxisSpacing: 12, // Horizontal spacing between items
           childAspectRatio: 0.48,
         ),
-        itemCount: 8,
+        itemCount: 10,
         itemBuilder: (context, index) {
           return CommunicationCard(
             title: "نجار",
             points: "500",
-            description: "3 سنين خبرة",
+            description: "نجار محترف بخبرة تمتد لثلاث سنوات في صناعة وتركيب الأثاث المنزلي والمكتبي. متخصص في تصميم الديكورات الخشبية، الأبواب، النوافذ، وتركيب المطابخ الحديثة. يمتلك خبرة في استخدام أحدث الأدوات والتقنيات لضمان أعلى معايير الجودة والدقة.",
           );
         });
   }

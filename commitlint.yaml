@@ -7,6 +7,7 @@ rules:
     -
       - feat
       - merge
+      - fix
       - a11y
       - docs
       - bugfix

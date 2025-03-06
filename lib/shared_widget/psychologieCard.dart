@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/views/programme/resources/soutien_psychologique/detail_psy_screen.dart';
 
 class Psychologiecard extends StatelessWidget {
   final String title;
@@ -81,7 +82,28 @@ class Psychologiecard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(9),
                     borderSide: BorderSide.none,
                   ),
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => DetailPsy(
+                          resourceType: "دليل PSY",
+                          name: title,
+                          description: description,
+                          target: "الشباب والعائلات",
+                          accessMethod: "بموعد مسبق",
+                          contact: "123456789",
+                          address: address,
+                          region: "نابل",
+                          phone: "987654321",
+                          email: "contact@example.com",
+                          specialty: "علاج سلوكي معرفي",
+                          pricing: "مجاني",
+                        ),
+                      ),
+                    );
+                  },
+
                 ),
               ),
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/views/programme/resources/communication/details_com_screen.dart';
 
 class CommunicationCard extends StatelessWidget {
   final String title;
@@ -73,7 +74,14 @@ class CommunicationCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(9),
                       borderSide: BorderSide.none,
                     ),
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context)=> DetailsCom(title: title, description: description, points: points, date: "10 جويلية 2020", location: "أريانة، تونس", time: "7:00 AM"),
+                          ),
+                      );
+                    },
                   ),
                 ),
 

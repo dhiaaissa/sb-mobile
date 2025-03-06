@@ -124,4 +124,21 @@ class AppStyles {
       color: color,
     );
   }
+
+
+  static TextStyle label_style_w7_30(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 14,
+      fontWeight: FontWeight.w700,
+      color: color,
+    );
+  }
+
+  static TextStyle label_style_w5_31(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 14,
+      fontWeight: FontWeight.w400,
+      color: color,
+    );
+  }
 }
