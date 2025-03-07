@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/shared_widget/jobCard.dart';
 import 'package:sabeel/shared_widget/trainingCard.dart';
 import 'package:sabeel/utils/size_utils.dart';
+import 'package:sabeel/views/programme/opportunity/formation/formation_details.dart';
 import 'package:sabeel/views/programme/opportunity/opportunity_screen.dart';
 
 import '../../shared_widget/formationCard.dart';
 import 'opportunity/emploi/emploi_screen.dart';
+import 'opportunity/emploi/job_details.dart';
 
 class ProgrammeScreen extends StatelessWidget {
   const ProgrammeScreen({super.key});
@@ -79,7 +82,21 @@ class ProgrammeScreen extends StatelessWidget {
             title: "نجار",
             points: "500",
             description: "3 سنين خبرة",
-          );
+          ).onTap((){
+            JobDetails( resourceType: "دليل ",
+              name: "a",
+              points: "200",
+              description: "الشباب والعائلات",
+              target: "الشباب والعائلات",
+              accessMethod: "بموعد مسبق",
+              contact: "123456789",
+              address: "a",
+              region: "نابل",
+              phone: "987654321",
+              email: "contact@example.com",
+              specialty: "علاج سلوكي معرفي",
+              pricing: "مجاني", services: 'a', eventType: 'a', organizer: 'aa', eventDate: 'aaaa',).launch(context);
+          });
         });
   }
 
@@ -100,7 +117,21 @@ class ProgrammeScreen extends StatelessWidget {
             title: "استبيان رضا الحرفاء",
             address: 'نابل',
             sessionTime: "10:00AM - 12:00AM",
-          );
+          ).onTap((){
+            FormationDetails( resourceType: "دليل ",
+              name: "a",
+              points: "200",
+              description: "الشباب والعائلات",
+              target: "الشباب والعائلات",
+              accessMethod: "بموعد مسبق",
+              contact: "123456789",
+              address: "a",
+              region: "نابل",
+              phone: "987654321",
+              email: "contact@example.com",
+              specialty: "علاج سلوكي معرفي",
+              pricing: "مجاني", services: 'a', eventType: 'a', organizer: 'aa', eventDate: 'aaaa',).launch(context);
+          });
         });
   }
 }

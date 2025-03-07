@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sabeel/consts/colors.dart';
 
-class JobScreen extends StatelessWidget {
+/*class JobScreen extends StatelessWidget {
   const JobScreen({super.key});
 
   @override
@@ -136,4 +136,4 @@ class JobScreen extends StatelessWidget {
       ),
     );
   }
-}
+}*/
