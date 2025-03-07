@@ -11,6 +11,7 @@ import 'package:sabeel/views/home_page/widgets/misson_widget.dart';
 import 'package:sabeel/views/profiling/profiling_page.dart';
 import 'package:sabeel/views/programme/opportunity/formation/formation_screen.dart';
 import 'package:sabeel/views/programme/programme_screen.dart';
+import 'package:sabeel/views/programme/resources/resources_screen.dart';
 
 import '../../languages/language.dart';
 import '../../shared_widget/jobCard.dart';
@@ -28,7 +29,7 @@ class _HomePageState extends State<HomePage> {
   final List<Widget> _pages = [
     const HomeContent(),
     const ProgrammeScreen(),
-    const HomeContent(),
+    const ResourcesScreen(),
     const MultiFormPage(),
   ];
 

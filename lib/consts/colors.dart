@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 const Color primary40 = Color(0xFFFFFFFF);
 
 /// Primary Colors (Purple)
-const Color primary50 = Color(0xFFCFCEF5);
+const Color primary50 = Color(0xFFE6E5FF);
 const Color primary100 = Color(0xFFB3B1EB);
 const Color primary200 = Color(0xFF9695E2);
 const Color primary300 = Color(0xFF7A79D7);
@@ -39,7 +39,15 @@ const Color tertiary500 = Color(0xFFFFA12C);
 const Color tertiary600 = Color(0xFFCC811F);
 const Color tertiary700 = Color(0xFF995F15);
 const Color tertiary800 = Color(0xFF663E0C);
-const Color tertiary900 = Color(0xFF332106);
+
+
+
+
+const Color pink50 = Color(0xFFF6E0E3);
+const Color pink500 = Color(0xFFD86175);
+const Color pink100 = Color(0xFFECA9B9);
+
+
 
 /// Neutral Colors (Grayscale)
 const Color neutral50 = Color(0xFFF7F7F7);
@@ -64,6 +72,8 @@ const Color light_purple_color = Color(0XFFC0C0E8);
 const Color green_color = Color(0XFF348E0B);
 const Color purple_container_color = Color(0XFFC0C0E8);
 const Color very_light_green = Color(0XFFF1F9F8);
+const Color  light_apricot = Color(0xFFFAD8B3);
+
 /// Other Colors
 const Color dangerColor = tertiary500; // Aligned with tertiary for error tones
 const Color successColor = secondary300; // Green tones for success

@@ -9,6 +9,13 @@ class AppStyles {
       color: color,
     );
   }
+  static TextStyle label_style_w4_12(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 14,
+      fontWeight: FontWeight.w400,
+      color: color,
+    );
+  }
   static TextStyle label_style_w4_16(Color color) {
     return GoogleFonts.roboto(
       fontSize: 16,
@@ -20,6 +27,13 @@ class AppStyles {
     return GoogleFonts.roboto(
       fontSize: 10,
       fontWeight: FontWeight.w400,
+      color: color,
+    );
+  }
+  static TextStyle label_style_w6_12(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
       color: color,
     );
   }
@@ -68,13 +82,7 @@ class AppStyles {
       color: color,
     );
   }
-  static TextStyle label_style_w4_12(Color color) {
-    return GoogleFonts.roboto(
-      fontSize: 12,
-      fontWeight: FontWeight.w400,
-      color: color,
-    );
-  }
+
   static TextStyle label_style_w7_14(Color color) {
     return GoogleFonts.roboto(
       fontSize: 14,
@@ -124,4 +132,22 @@ class AppStyles {
       color: color,
     );
   }
+
+
+  static TextStyle label_style_w7_30(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 14,
+      fontWeight: FontWeight.w700,
+      color: color,
+    );
+  }
+
+  static TextStyle label_style_w5_31(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 14,
+      fontWeight: FontWeight.w400,
+      color: color,
+    );
+  }
+
 }
