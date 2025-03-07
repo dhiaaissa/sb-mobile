@@ -13,7 +13,7 @@ class OpportunityWidget extends StatelessWidget {
       children: const [
         TrainingsScreen(label:"الدورة تكوينية" ,),
         SizedBox(height: 16.0),
-        JobScreen(),
+      //  JobScreen(),
       ],
     );
   }
