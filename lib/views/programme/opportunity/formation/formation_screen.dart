@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
-import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/shared_widget/jobCard.dart';
 import 'package:sabeel/utils/size_utils.dart';
-
 import '../../../../shared_widget/formationCard.dart';
-import '../../../../shared_widget/trainingCard.dart';
 class TrainingsScreen extends StatefulWidget {
 
   final String? label;
