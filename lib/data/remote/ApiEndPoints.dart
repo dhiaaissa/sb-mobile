@@ -1,6 +1,8 @@
 
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 class ApiEndPoints {
-  static const String baseUrl = "http://192.168.1.15:8081/api/v1";
+  static String baseUrl = dotenv.env['BASE_URL']!;
 
   ///code pin/qr code
   static String verifyPincode(String code) => "$baseUrl/codes/verify/$code";

@@ -1,23 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/repositories/code_pin/code_pin_repository_impl.dart';
+import 'package:sabeel/repositories/job_offer_repo/job_offer_imp.dart';
+import 'package:sabeel/repositories/job_offer_repo/job_offer_repo.dart';
 import 'package:sabeel/repositories/profiling/profiling_repository_impl.dart';
+import 'package:sabeel/repositories/training_repo/training_repo_imp.dart';
 import 'package:sabeel/routes/route_manager.dart';
 import 'package:sabeel/view_models/code_pin/code_pin_view_model.dart';
+import 'package:sabeel/view_models/jobOffers/job_offer_vm.dart';
 import 'package:sabeel/view_models/profiling/profiling_view_model.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:sabeel/view_models/training/training_vm.dart';
 
 import 'data/local/shared_preferences.dart';
 import 'languages/appLocalizationDelegate.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await GlobalPreferences().init();
+  await dotenv.load(fileName: ".env");
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => CodePinViewModel(CodePinRepositoryImpl())),
         ChangeNotifierProvider(create: (_) => ProfilingViewModel(ProfilingImpl())),
+        ChangeNotifierProvider(create: (_) => TrainingVM(trainingRepo: TrainingRepoIMP())),
+        ChangeNotifierProvider(create: (_) => JobOfferVM(jobOfferRepo: JobOfferIMP())),
 
       ],
       child: const MyApp(),

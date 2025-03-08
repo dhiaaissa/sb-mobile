@@ -59,6 +59,7 @@ dependencies:
   flutter_flip_card: ^0.0.6
   cached_network_image: ^3.4.1
   commitlint_cli: ^0.8.1
+  flutter_dotenv: ^5.2.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -87,6 +88,7 @@ flutter:
     -  assets/logoapp.png
     -  assets/logo.png
     -  assets/Onboarding.png
+    -  .env
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
