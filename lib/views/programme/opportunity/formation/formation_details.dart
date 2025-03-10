@@ -3,47 +3,15 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:nb_utils/nb_utils.dart';
+import 'package:sabeel/models/trainingModel.dart';
 import 'dart:math' as math;
 import '../../../../consts/colors.dart';
 import '../../../../consts/styles.dart';
 
 class FormationDetails extends StatefulWidget {
-  final String resourceType;
-  final String points;
-  final String name;
-  final String description;
-  final String target;
-  final String accessMethod;
-  final String contact;
-  final String address;
-  final String region;
-  final String phone;
-  final String email;
-  final String specialty;
-  final String pricing;
-  final String services;
-  final String eventType;
-  final String organizer;
-  final String eventDate;
+  final TrainingModel trainingDetails;
   const FormationDetails({
-    super.key,
-    required this.resourceType,
-    required this.points,
-    required this.name,
-    required this.description,
-    required this.target,
-    required this.accessMethod,
-    required this.contact,
-    required this.address,
-    required this.region,
-    required this.phone,
-    required this.email,
-    required this.specialty,
-    required this.pricing,
-    required this.services,
-    required this.eventType,
-    required this.organizer,
-    required this.eventDate,
+    super.key, required this.trainingDetails,
   });
 
   @override
@@ -95,7 +63,7 @@ class _JobDetailsState extends State<FormationDetails> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "دورة تكوينية",
+                    "دورة تكوينية:${widget.trainingDetails.title!}",
                     style: AppStyles.label_style_w4_14(neutral900),
                   ),
                   /*Row(
@@ -194,14 +162,14 @@ class _JobDetailsState extends State<FormationDetails> {
               const SizedBox(height: 16),
 
               // Additional framed rows
-              _buildFramedRow("الشهادة المطلوبة", "CAP"),
-              _buildFramedRow("المجال", "محاسب"),
-              _buildFramedRow("الهدف", "رجل"),
-              _buildFramedRow("وضع الوصول", "مجانا"),
-              _buildFramedRow("تاريخ البدء", "YYYY-MM-DD"),
-              _buildFramedRow("المدة", "15 يوم"),
-              _buildFramedRow("الموقع", "رقم المبنى، اسم الشارع، الرمز البريدي"),
-              _buildFramedRow("المعايير المطلوبة", "لا يوجد معايير"),
+              _buildFramedRow("الشهادة المطلوبة", widget.trainingDetails.requirement!),
+              _buildFramedRow("المجال", widget.trainingDetails.domain!),
+              _buildFramedRow("الهدف", widget.trainingDetails.targetAudience!),
+              _buildFramedRow("وضع الوصول", widget.trainingDetails.cost!),
+              _buildFramedRow("تاريخ البدء", widget.trainingDetails.startDate!),
+              _buildFramedRow("المدة", widget.trainingDetails.durationInDays!.toString()),
+              _buildFramedRow("الموقع", "${widget.trainingDetails.location!.address!} , ${widget.trainingDetails.location!.city},${widget.trainingDetails.location!.country }"),
+              _buildFramedRow("المعايير المطلوبة", widget.trainingDetails.requirement!),
 
               const SizedBox(height: 16),
 
@@ -227,7 +195,7 @@ class _JobDetailsState extends State<FormationDetails> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      widget.description,
+                     widget.trainingDetails.description!,
                       style: AppStyles.label_style_w5_14(neutral800)
                           .copyWith(height: 1.5),
                       textAlign: TextAlign.right,

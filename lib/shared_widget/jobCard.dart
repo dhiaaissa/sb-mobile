@@ -2,15 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/models/JobOfferModel.dart';
+
+import '../views/programme/opportunity/emploi/job_details.dart';
 class Jobcard extends StatelessWidget {
   final String title;
   final String? description;
   final String points;
+  final JobOfferModel? jobDetails;
 
   const Jobcard({
     Key? key,
     required this.title,
-    required this.points, this.description,
+    required this.points, this.description,  this.jobDetails,
   }) : super(key: key);
 
   @override
@@ -71,7 +75,9 @@ class Jobcard extends StatelessWidget {
                     borderSide: BorderSide.none
                 ),
                 onTap: () {
-
+                  JobDetails(
+                    jobDetails: jobDetails!,
+                  ).launch(context);
                 },
               ),
             ],
