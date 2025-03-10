@@ -29,9 +29,20 @@ class TrainingRepoIMP implements TrainingRepo {
   }
 
   @override
-  Future<TrainingModel> getTrainingById(String id) {
-    // TODO: implement getTrainingById
-    throw UnimplementedError();
+  Future<TrainingModel> getTrainingById(String id) async {
+    final String url = ApiEndPoints.getTrainingById(id);
+    try {
+      final response = await _apiService.get(url);
+      print("Response: $response");
+      if (response is Map<String, dynamic>) {
+        return TrainingModel.fromJson(response);
+      } else {
+        throw FetchDataException("Unexpected response format");
+      }
+    } catch (e){
+      print("error $e");
+      rethrow;
+    }
   }
 
   @override

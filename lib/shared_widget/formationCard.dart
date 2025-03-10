@@ -3,16 +3,19 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/models/trainingModel.dart';
 
 import '../languages/language.dart';
+import '../views/programme/opportunity/formation/formation_details.dart';
 
 class FormationCard extends StatelessWidget {
   final String title;
   final String address;
   final String sessionTime;
+  final TrainingModel? trainingDetails;
 
   const FormationCard({
-    Key? key, required this.title, required this.address, required this.sessionTime,
+    Key? key, required this.title, required this.address, required this.sessionTime, this.trainingDetails,
 
   }) : super(key: key);
 
@@ -75,7 +78,8 @@ class FormationCard extends StatelessWidget {
                     borderSide: BorderSide.none
                 ),
                 onTap: () {
-
+                  FormationDetails(trainingDetails: trainingDetails!,
+                  ).launch(context);
                 },
               ),
             ],

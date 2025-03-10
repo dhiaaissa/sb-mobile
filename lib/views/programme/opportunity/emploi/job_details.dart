@@ -3,47 +3,15 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:nb_utils/nb_utils.dart';
+import 'package:sabeel/models/JobOfferModel.dart';
 import 'dart:math' as math;
 import '../../../../consts/colors.dart';
 import '../../../../consts/styles.dart';
 
 class JobDetails extends StatefulWidget {
-  final String resourceType;
-  final String points;
-  final String name;
-  final String description;
-  final String target;
-  final String accessMethod;
-  final String contact;
-  final String address;
-  final String region;
-  final String phone;
-  final String email;
-  final String specialty;
-  final String pricing;
-  final String services;
-  final String eventType;
-  final String organizer;
-  final String eventDate;
+  final JobOfferModel jobDetails;
   const JobDetails({
-    super.key,
-    required this.resourceType,
-    required this.points,
-    required this.name,
-    required this.description,
-    required this.target,
-    required this.accessMethod,
-    required this.contact,
-    required this.address,
-    required this.region,
-    required this.phone,
-    required this.email,
-    required this.specialty,
-    required this.pricing,
-    required this.services,
-    required this.eventType,
-    required this.organizer,
-    required this.eventDate,
+    super.key, required this.jobDetails,
   });
 
   @override
@@ -88,14 +56,14 @@ class _JobDetailsState extends State<JobDetails> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "بائع",
+                "${widget.jobDetails.title}",
                 style: AppStyles.label_style_w6_16(neutral900),
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "عرض عمل مباشر / دوام كامل",
+                    "${widget.jobDetails.employmentType}",
                     style: AppStyles.label_style_w4_14(neutral900),
                   ),
                   Row(
@@ -119,7 +87,7 @@ class _JobDetailsState extends State<JobDetails> {
                         width: 4,
                       ),
                       Text(
-                        "200",
+                        "${widget.jobDetails.score}",
                         style: AppStyles.label_style_w6_16(neutral900),
                       ),
                     ],
@@ -192,11 +160,10 @@ class _JobDetailsState extends State<JobDetails> {
 
               // More spacing
               const SizedBox(height: 16),
-
               // Additional framed rows
-              _buildFramedRow("الشهادة المطلوبة", "CAP"),
-              _buildFramedRow("المجال", "محاسب"),
-              _buildFramedRow("الهدف", "رجل"),
+              _buildFramedRow("الشهادة المطلوبة", widget.jobDetails.requiredDiploma!),
+              _buildFramedRow("المجال", widget.jobDetails.domain!),
+              _buildFramedRow("الهدف", widget.jobDetails.targetAudience!),
 
               const SizedBox(height: 16),
 
@@ -222,7 +189,7 @@ class _JobDetailsState extends State<JobDetails> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      widget.description,
+                    widget.jobDetails.description!,
                       style: AppStyles.label_style_w5_14(neutral800)
                           .copyWith(height: 1.5),
                       textAlign: TextAlign.right,

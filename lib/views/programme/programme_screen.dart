@@ -122,26 +122,11 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                 title: jobs[index].title!,
                 points: jobs[index].score!.toString(),
                 description: jobs[index].description!,
+                jobDetails: jobs[index],
               ).onTap(() {
-                //todo dynamic
+                print(jobs[index].id);
                 JobDetails(
-                  resourceType: "دليل ",
-                  name: "a",
-                  points: "200",
-                  description: "الشباب والعائلات",
-                  target: "الشباب والعائلات",
-                  accessMethod: "بموعد مسبق",
-                  contact: "123456789",
-                  address: "a",
-                  region: "نابل",
-                  phone: "987654321",
-                  email: "contact@example.com",
-                  specialty: "علاج سلوكي معرفي",
-                  pricing: "مجاني",
-                  services: 'a',
-                  eventType: 'a',
-                  organizer: 'aa',
-                  eventDate: 'aaaa',
+                 jobDetails: jobs[index],
                 ).launch(context);
               });
             });
@@ -177,25 +162,10 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                 title: trainingList[index].title!,
                 address: trainingList[index].location!.city!,
                 sessionTime: trainingList[index].startDate!,
+                trainingDetails: trainingList[index]
               ).onTap(() {
-                FormationDetails(
-                  resourceType: "دليل ",
-                  name: "a",
-                  points: "200",
-                  description: "الشباب والعائلات",
-                  target: "الشباب والعائلات",
-                  accessMethod: "بموعد مسبق",
-                  contact: "123456789",
-                  address: "a",
-                  region: "نابل",
-                  phone: "987654321",
-                  email: "contact@example.com",
-                  specialty: "علاج سلوكي معرفي",
-                  pricing: "مجاني",
-                  services: 'a',
-                  eventType: 'a',
-                  organizer: 'aa',
-                  eventDate: 'aaaa',
+                print(trainingList[index].id);
+                FormationDetails(trainingDetails: trainingList[index],
                 ).launch(context);
               });
             });

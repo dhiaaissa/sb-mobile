@@ -32,6 +32,7 @@ class ApiEndPoints {
 
   static String getAllJobOffers() => "$baseUrl/job-offers";
   static String getAllTrainings() => "$baseUrl/trainings";
+  static String getTrainingById(String trainingId) => "$baseUrl/trainings/$trainingId";
 
 
 
