@@ -1,6 +1,7 @@
 import 'package:sabeel/models/trainingModel.dart';
 import 'package:sabeel/repositories/training_repo/training_repo.dart';
 import '../../data/remote/ApiEndPoints.dart';
+import '../../data/remote/AppExceptions.dart';
 import '../../data/remote/network/BaseApiService.dart';
 import '../../data/remote/network/NetworkApiService.dart';
 
@@ -10,9 +11,21 @@ class TrainingRepoIMP implements TrainingRepo {
   final ApiEndPoints _apiEndPoints = ApiEndPoints();
 
   @override
-  Future<List<TrainingModel>> getAllTrainings() {
-    // TODO: implement getAllTrainings
-    throw UnimplementedError();
+  Future<List<TrainingModel>> getAllTrainings() async {
+    final String url = ApiEndPoints.getAllTrainings();
+    try {
+      final response = await _apiService.get(url);
+      print("Response: $response");
+      if (response is List) {
+        return response.map((e) => TrainingModel.fromJson(e as Map<String, dynamic>)).toList();
+      } else {
+        throw FetchDataException("Unexpected response format");
+      }
+
+    } catch (e){
+      print("error $e");
+      rethrow;
+    }
   }
 
   @override

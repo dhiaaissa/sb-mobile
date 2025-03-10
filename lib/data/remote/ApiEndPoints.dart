@@ -31,6 +31,7 @@ class ApiEndPoints {
   static String getEducationLevel(String userId) => "$baseUrl/users/profile/education?userId=$userId";
 
   static String getAllJobOffers() => "$baseUrl/job-offers";
+  static String getAllTrainings() => "$baseUrl/trainings";
 
 
 
