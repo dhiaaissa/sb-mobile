@@ -45,7 +45,7 @@ class FormationCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.end,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Text("نابل",style: AppStyles.label_style_w4_10(neutral600),),
+                  Text(address,style: AppStyles.label_style_w4_10(neutral600),),
                     SizedBox(width: 4,),
                     SvgPicture.asset("assets/svg_icons/location_icon.svg",width: 13,height: 13,),
                 ],
