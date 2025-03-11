@@ -74,7 +74,6 @@ class _PinCodeScreenState extends State<PinCodeScreen> {
     _controllers.map((controller) => controller.text.trim()).join();
 
     if (pinCode.length == 6) {
-      // Clear any previous action flags
       _actionHandled = false;
       try {
         await viewModel.verifyPincode(pinCode);

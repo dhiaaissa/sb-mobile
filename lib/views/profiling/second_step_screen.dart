@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'package:sabeel/data/local/auth_service.dart';
+import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/profiling/profiling_view_model.dart';
@@ -51,7 +51,7 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
   }
 
   void _fetchExistingData() async {
-    String? userId = await AuthService.getUserId();
+    String? userId = await GlobalPreferences().getUserId();
     if (userId != null) {
       final viewModel = Provider.of<ProfilingViewModel>(context, listen: false);
       await viewModel.fetchEducationData(userId);
@@ -91,7 +91,7 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
       return;
     }
 
-    String? userId = await AuthService.getUserId();
+    String? userId = await GlobalPreferences().getUserId();
     if (userId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
