@@ -12,10 +12,8 @@ import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/jobOffers/job_offer_vm.dart';
 import 'package:sabeel/view_models/training/training_vm.dart';
 import 'package:sabeel/views/programme/opportunity/formation/formation_details.dart';
-import 'package:sabeel/views/programme/opportunity/opportunity_screen.dart';
-
+import '../../models/jobOfferModelPaginated.dart';
 import '../../shared_widget/formationCard.dart';
-import 'opportunity/emploi/emploi_screen.dart';
 import 'opportunity/emploi/job_details.dart';
 
 class ProgrammeScreen extends StatefulWidget {
@@ -26,9 +24,16 @@ class ProgrammeScreen extends StatefulWidget {
 }
 
 class _ProgrammeScreenState extends State<ProgrammeScreen> {
+
+  int page = 0;
+  bool isLastPage = false;
+  bool _isLoading = false;
+  final ScrollController _scrollController = ScrollController();
+  List<JobOfferModel> jobs = [];
   @override
   void initState() {
     super.initState();
+    _scrollController.addListener(_scrollListener);
     getAllJobs();
     getAllTrainings();
   }
@@ -71,7 +76,21 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                   child: TabBarView(
                     children: [
                       trainingTabs(),
-                      jobsTab(),
+                      SingleChildScrollView(
+                        controller: _scrollController,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            jobsTab(),
+                            _isLoading
+                                ? const Center(
+                              child: CircularProgressIndicator(color: light_green,),
+                            )
+                                : Container(),
+                            SizedBox(height: 60.v,),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -82,41 +101,72 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
       ),
     );
   }
+  void _scrollListener() {
+    if (_scrollController.position.pixels ==
+        _scrollController.position.maxScrollExtent) {
+      // User has scrolled to the bottom of the list
+      print("max extent");
+      if (!isLastPage) {
+        setState(() {
+          _isLoading = true;
+        });
+        // Call the API to fetch more sessions
+        setState(() {
+          page++;
+        });
+        print("page ? $page");
+        print(isLastPage);
+        getAllJobs();
+      }
+    }
+  }
 
   void getAllJobs() {
     Provider.of<JobOfferVM>(context, listen: false)
-        .getJobOffers()
+        .getJobOffers(page)
         .then((response) {
-      print("response is $response");
-    }).catchError((error) {});
+      setState(() {
+        if (response.content != null && response.content!.isNotEmpty) {
+          jobs.addAll(response.content!);
+          page++;
+        }
+        isLastPage = response.isLast ?? true;
+        _isLoading = false;
+      });
+    }).catchError((error) {
+      setState(() {
+        _isLoading = false;
+      });
+      print("Error fetching jobs: $error");
+    });
   }
+
 
   void getAllTrainings() {
     Provider.of<TrainingVM>(context, listen: false)
-        .getTrainingOffers()
+        .getTrainingOffers(page)
         .then((response) {
-      print("response is $response");
     }).catchError((error) {});
   }
 
   Widget jobsTab() {
     return Consumer<JobOfferVM>(builder: (context, jobOfferVM, child) {
       final response = jobOfferVM.jobOfferResponse;
-      if (response.status == Status.loading) {
-        return CircularProgressIndicator();
-      } else if (response.status == Status.completed) {
-        List<JobOfferModel> jobs = response.data!;
+
+      if (response.status == Status.loading && jobs.isEmpty) {
+        return Center(child: CircularProgressIndicator());
+      } else if (response.status == Status.completed || jobs.isNotEmpty) {
         return GridView.builder(
             shrinkWrap: true,
             physics: const ScrollPhysics(),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2, // Two items per row
-              mainAxisSpacing: 20.v, // Vertical spacing between rows
+              crossAxisCount: 2,
+              mainAxisSpacing: 20.v,
               mainAxisExtent: 159.v,
-              crossAxisSpacing: 12, // Horizontal spacing between items
+              crossAxisSpacing: 12,
               childAspectRatio: 0.48,
             ),
-            itemCount: jobs.length,
+            itemCount: jobs.length, // Show a loading indicator at the end
             itemBuilder: (context, index) {
               return Jobcard(
                 title: jobs[index].title!,
@@ -124,10 +174,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                 description: jobs[index].description!,
                 jobDetails: jobs[index],
               ).onTap(() {
-                print(jobs[index].id);
-                JobDetails(
-                 jobDetails: jobs[index],
-                ).launch(context);
+                JobDetails(jobDetails: jobs[index]).launch(context);
               });
             });
       } else {
@@ -136,11 +183,12 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
     });
   }
 
+
   Widget trainingTabs() {
     return Consumer<TrainingVM>(builder: (context, trainingVM, child) {
       final response = trainingVM.trainingListResponse;
       if (response.status == Status.loading) {
-        return CircularProgressIndicator();
+        return Center(child: CircularProgressIndicator());
       } else if (response.status == Status.completed) {
         List<TrainingModel> trainingList = response.data!;
         return GridView.builder(
@@ -159,8 +207,8 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
             itemCount: trainingList.length,
             itemBuilder: (context, index) {
               return FormationCard(
-                title: trainingList[index].title!,
-                address: trainingList[index].location!.city!,
+                title: trainingList[index].title ?? "",
+                address: trainingList[index].location?.city! ?? "",
                 sessionTime: trainingList[index].startDate!,
                 trainingDetails: trainingList[index]
               ).onTap(() {

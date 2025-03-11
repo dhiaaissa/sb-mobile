@@ -13,17 +13,23 @@ class TrainingVM extends ChangeNotifier {
 
 
   ApiResponse<List<TrainingModel>> trainingListResponse = ApiResponse.loading();
+  ApiResponse<List<TrainingModel>> trainingListWithMatchResponse = ApiResponse.loading();
 
 
   void _setTrainingList(ApiResponse<List<TrainingModel>> response) {
-    debugPrint("training list response : $response");
+    debugPrint("training list response : ${response.status}");
     trainingListResponse = response;
     notifyListeners();
   }
+  void _setTrainingListWithMatch(ApiResponse<List<TrainingModel>> response) {
+    debugPrint("training list response : ${response.status}");
+    trainingListWithMatchResponse = response;
+    notifyListeners();
+  }
 
-  Future<List<TrainingModel>> getTrainingOffers() async {
+  Future<List<TrainingModel>> getTrainingOffers(int page) async {
     try {
-      List<TrainingModel> trainingOffers = await trainingRepo.getAllTrainings();
+      List<TrainingModel> trainingOffers = await trainingRepo.getAllTrainings(page);
 
       _setTrainingList(ApiResponse.completed(trainingOffers));
       notifyListeners();
@@ -35,4 +41,16 @@ class TrainingVM extends ChangeNotifier {
     }
   }
 
+  Future<List<TrainingModel>> getTrainingOffersWithMatch() async {
+    try {
+      List<TrainingModel> trainingOffers = await trainingRepo.getAllTrainingsWithMatch();
+      _setTrainingListWithMatch(ApiResponse.completed(trainingOffers));
+      notifyListeners();
+      return trainingOffers;
+    } catch (e) {
+      _setTrainingListWithMatch(ApiResponse.error(e.toString()));
+      notifyListeners();
+      return [];
+    }
+  }
 }

@@ -269,34 +269,20 @@ class _JobDetailsState extends State<JobDetails> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    "يوبيسوفت - المملكة",
+                    widget.jobDetails.partner!.contactName!,
                     style: AppStyles.label_style_w6_16(neutral900),
                     textAlign: TextAlign.right,
                   ),
                 ],
               ),
               const SizedBox(height: 6),
-              Row(
-                children: [
-                  SvgPicture.asset("assets/svg_icons/location_grey.svg"),
-                  const SizedBox(width: 8),
-                  Text(
-                    "نابل، المعمورة",
-                    style: AppStyles.label_style_w4_14(neutral600),
-                    textAlign: TextAlign.right,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Text("استوديو تطوير الألعاب",style: AppStyles.label_style_w6_14(neutral900),),
-              const SizedBox(height: 16),
-              Text(
-                "استوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاب",
-                style: AppStyles.label_style_w5_14(neutral800)
-                    .copyWith(height: 1.5),
+              Text("${widget.jobDetails.partner!.location!.state}",
+                style: AppStyles.label_style_w4_14(neutral600),
                 textAlign: TextAlign.right,
               ),
-              const SizedBox(height: 19),
+              const SizedBox(height: 16),
+              _buildFramedRow("فئة المنظمة", widget.jobDetails.partner!.category!),
+              _buildFramedRowExpanded("الموقع","${widget.jobDetails.partner!.location!.address!}, ${widget.jobDetails.partner!.location!.city } , ${widget.jobDetails.partner!.location!.state} "),
             ],
           ),
         ),
@@ -343,6 +329,56 @@ class _JobDetailsState extends State<JobDetails> {
                 ),
               ],
             ],
+          ),
+        ],
+      ),
+    );
+  }
+  Widget _buildFramedRowExpanded(String label, String value,
+      {bool isPointsRow = false}) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+      decoration: BoxDecoration(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: const Color(0xFFD5D3FA),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          // Right side: label
+          Text(
+            label,
+            style: AppStyles.label_style_w7_30(neutral900),
+            textAlign: TextAlign.right,
+          ),
+          Expanded(
+            flex: 50
+            ,child: Row(
+            children: [
+              Flexible(
+                flex: 2
+                ,child: Text(
+                value,
+                style: AppStyles.label_style_w5_31(neutral600),
+                textAlign: TextAlign.left,
+              ),
+              ),
+              if (isPointsRow && int.tryParse(value) != null) ...[
+                const SizedBox(width: 8),
+                const Icon(Icons.star, color: Colors.amber, size: 18),
+                const SizedBox(width: 6),
+                Text(
+                  "(- $value) ناقصك",
+                  style: AppStyles.label_style_w7_14(Colors.red),
+                ),
+              ],
+            ],
+          ),
           ),
         ],
       ),

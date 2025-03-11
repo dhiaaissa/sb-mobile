@@ -9,7 +9,8 @@ import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/views/daily_check_in/daily_check_in_screen.dart';
 import 'package:sabeel/views/home_page/widgets/misson_widget.dart';
 import 'package:sabeel/views/profiling/profiling_page.dart';
-import 'package:sabeel/views/programme/opportunity/formation/formation_screen.dart';
+import 'package:sabeel/views/programme/opportunity/emploi/home_job_card.dart';
+import 'package:sabeel/views/programme/opportunity/formation/home_training_card.dart';
 import 'package:sabeel/views/programme/programme_screen.dart';
 import 'package:sabeel/views/programme/resources/resources_screen.dart';
 import 'package:sabeel/views/survey/circle_quiz_screen.dart';
@@ -206,9 +207,9 @@ class HomeContent extends StatelessWidget {
             SizedBox(height: 16.0),
             MissionWidget(),
             SizedBox(height: 16.0),
-            TrainingsScreen(label:"الدورة تكوينية" ,),
+            HomeTrainingCard(label:"الدورة تكوينية" ,),
             SizedBox(height: 16.0),
-            TrainingsScreen(label:"الوظايف" ,isJobs: true,),//jobs
+            EmploiCard(label:"الوظايف"),
             SizedBox(height: 16.0),
 
             // Add more cards here
