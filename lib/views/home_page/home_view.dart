@@ -33,8 +33,8 @@ class _HomePageState extends State<HomePage> {
      ProgrammeScreen(),
      ResourcesScreen(),
     //CircleQuizScreen()
-      SurveyPage(),
-     //MultiFormPage(),
+      //SurveyPage(),
+     MultiFormPage(),
   ];
 
   @override

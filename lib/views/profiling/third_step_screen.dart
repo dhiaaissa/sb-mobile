@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
-import 'package:sabeel/data/local/auth_service.dart';
+import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/languages/language.dart';
 import 'package:sabeel/utils/size_utils.dart';
@@ -48,7 +48,7 @@ class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMix
   }
 
   void  _fetchExistingData() async {
-    String? userId = await AuthService.getUserId();
+    String? userId = await GlobalPreferences().getUserId();
     if (userId != null) {
       final viewModel = Provider.of<ProfilingViewModel>(context, listen: false);
       await viewModel.fetchUserTraining(userId);
@@ -76,7 +76,7 @@ class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMix
       return;
     }
 
-    String? userId = await AuthService.getUserId();
+    String? userId = await GlobalPreferences().getUserId();
     if (userId == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(

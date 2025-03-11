@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
-import 'package:sabeel/data/local/auth_local_data_source.dart';
+import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/auth_remote_data_source.dart';
 import 'package:sabeel/repositories/auth_repo/auth_repository_impl.dart';
 import 'package:sabeel/repositories/code_pin_repo/code_pin_repository_impl.dart';
 import 'package:sabeel/repositories/job_offer_repo/job_offer_imp.dart';
-import 'package:sabeel/repositories/job_offer_repo/job_offer_repo.dart';
 import 'package:sabeel/repositories/profiling_repo/profiling_repository_impl.dart';
 import 'package:sabeel/repositories/training_repo/training_repo_imp.dart';
 import 'package:sabeel/routes/route_manager.dart';
@@ -19,16 +18,24 @@ import 'package:sabeel/view_models/profiling/profiling_view_model.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:sabeel/view_models/training/training_vm.dart';
 
-import 'data/local/shared_preferences.dart';
 import 'languages/appLocalizationDelegate.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize GlobalPreferences
   await GlobalPreferences().init();
+
+  // Debug: retrieve and print token if it exists
+  String? token = await GlobalPreferences().getToken();
+  debugPrint(" Token in main.dart: $token");
+
+  // Load environment variables
   await dotenv.load(fileName: ".env");
+
   final dio = Dio();
   final authRemote = AuthRemoteDataSource(dio);
-  final authLocal = AuthLocalDataSource();
+
   runApp(
     MultiProvider(
       providers: [
@@ -36,14 +43,14 @@ void main() async {
         ChangeNotifierProvider(create: (_) => ProfilingViewModel(ProfilingImpl())),
         ChangeNotifierProvider(create: (_) => TrainingVM(trainingRepo: TrainingRepoIMP())),
         ChangeNotifierProvider(create: (_) => JobOfferVM(jobOfferRepo: JobOfferIMP())),
-        ChangeNotifierProvider(create: (_) => AuthViewModel(authRepository: AuthRepositoryImpl(remote: authRemote, local: authLocal))),
-
-
+        // Note: AuthRepositoryImpl now uses GlobalPreferences internally.
+        ChangeNotifierProvider(create: (_) => AuthViewModel(authRepository: AuthRepositoryImpl(remote: authRemote))),
       ],
       child: const MyApp(),
     ),
   );
 }
+
 class MyApp extends StatefulWidget {
   static GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -53,12 +60,12 @@ class MyApp extends StatefulWidget {
   }
 
   const MyApp({Key? key}) : super(key: key);
+
   @override
   MyAppState createState() => MyAppState();
 }
 
 class MyAppState extends State<MyApp> {
-
   Locale? _locale;
 
   // Function to change locale
@@ -69,7 +76,7 @@ class MyAppState extends State<MyApp> {
   }
 
   @override
-  void didChangeDependencies() async {
+  void didChangeDependencies() {
     GlobalPreferences().getLocale().then((locale) {
       setState(() {
         _locale = locale;
@@ -87,7 +94,7 @@ class MyAppState extends State<MyApp> {
       supportedLocales: const [
         Locale('en', ''), // English
         Locale('fr', ''),  // French
-        Locale("ar"), //arabic
+        Locale("ar"),      // Arabic
       ],
       localizationsDelegates: const [
         AppLocalizationsDelegate(), // Custom localization delegate

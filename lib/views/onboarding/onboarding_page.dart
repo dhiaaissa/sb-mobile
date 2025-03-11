@@ -41,7 +41,7 @@ class OnboardingPage extends StatelessWidget {
                             ),
                           ),
                           onPressed: () {
-                            Navigator.pushNamed(context, AppRouter.qrcode);
+                            Navigator.pushNamed(context, AppRouter.login);
                           },
                           child: Text(
                             'سكان الكود QR',
