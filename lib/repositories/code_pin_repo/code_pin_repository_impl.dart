@@ -2,7 +2,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:sabeel/data/remote/ApiEndPoints.dart';
 import 'package:sabeel/data/remote/network/NetworkApiService.dart';
-import 'package:sabeel/repositories/code_pin/code_pin_repository.dart';
+import 'package:sabeel/repositories/code_pin_repo/code_pin_repository.dart';
 
 class CodePinRepositoryImpl implements CodePinRepository {
   final NetworkApiService _apiService = NetworkApiService();

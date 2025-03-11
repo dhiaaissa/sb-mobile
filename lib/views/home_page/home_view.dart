@@ -12,6 +12,8 @@ import 'package:sabeel/views/profiling/profiling_page.dart';
 import 'package:sabeel/views/programme/opportunity/formation/formation_screen.dart';
 import 'package:sabeel/views/programme/programme_screen.dart';
 import 'package:sabeel/views/programme/resources/resources_screen.dart';
+import 'package:sabeel/views/survey/circle_quiz_screen.dart';
+import 'package:sabeel/views/survey/survey_page.dart';
 
 import '../../languages/language.dart';
 import '../../shared_widget/jobCard.dart';
@@ -27,10 +29,12 @@ class _HomePageState extends State<HomePage> {
   int _currentIndex = 0;
 
   final List<Widget> _pages = [
-    const HomeContent(),
-    const ProgrammeScreen(),
-    const ResourcesScreen(),
-    const MultiFormPage(),
+     HomeContent(),
+     ProgrammeScreen(),
+     ResourcesScreen(),
+    //CircleQuizScreen()
+      SurveyPage(),
+     //MultiFormPage(),
   ];
 
   @override

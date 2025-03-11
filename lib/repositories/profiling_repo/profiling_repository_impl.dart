@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:sabeel/data/remote/ApiEndPoints.dart';
 import 'package:sabeel/data/remote/network/NetworkApiService.dart';
-import 'package:sabeel/repositories/profiling/profiling_repository.dart';
+import 'package:sabeel/repositories/profiling_repo/profiling_repository.dart';
 
 class ProfilingImpl implements ProfilingRepository {
 
