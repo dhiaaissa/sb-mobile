@@ -8,8 +8,9 @@ class PartnerModel {
   String? contactOccupation;
   String? contactPhone;
   String? contactEmail;
-  //todo check other attributes
   String? logo;
+  String? category;
+
 
   PartnerModel(
       {this.id,
@@ -19,7 +20,8 @@ class PartnerModel {
       this.contactName,
       this.contactOccupation,
       this.contactPhone,
-      this.logo});
+      this.logo,
+      this.category});
 
   factory PartnerModel.fromJson(Map<String, dynamic>? json) {
     return PartnerModel(
@@ -33,6 +35,7 @@ class PartnerModel {
       contactPhone: json?['contactPhone'] ?? null,
       contactEmail: json?['contactEmail'] ?? null,
       logo: json?['logo'] ?? null,
+      category: json?['category'] ?? null
     );
   }
 }

@@ -55,16 +55,19 @@ class _JobDetailsState extends State<FormationDetails> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                "بداية جديدة",
-                style: AppStyles.label_style_w6_16(neutral900),
-              ),
+
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "دورة تكوينية:${widget.trainingDetails.title!}",
-                    style: AppStyles.label_style_w4_14(neutral900),
+                    "دورة تكوينية:",
+                    style: AppStyles.label_style_w6_16(neutral900),
+                  ),
+                  Flexible(
+                    child: Text(
+                      "${widget.trainingDetails.title!}",
+                      textAlign: TextAlign.left,
+                      style: AppStyles.label_style_w4_14(neutral900),
+                    ),
                   ),
                   /*Row(
                     children: [
@@ -94,81 +97,15 @@ class _JobDetailsState extends State<FormationDetails> {
                   )*/
                 ],
               ),
-              Center(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: MediaQuery.sizeOf(context).width,
-                      margin: const EdgeInsets.only(bottom: 16, top: 16),
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: light_grey_color,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            "نسبة المطابقة: %80",
-                            style: AppStyles.label_style_w6_14(primary500),
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                margin: const EdgeInsets.only(bottom: 16, top: 16),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: light_grey_color,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "ملفك الشخصي غير مكتمل! أضف معلوماتك لتتمكن من التقديم.",
-                      style: AppStyles.label_style_w7_30(neutral900),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 12),
-                    GestureDetector(
-                      onTap: () {},
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        decoration: BoxDecoration(
-                          color: light_purple_color,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          'أكمل ملف التعريف الخاص بي',
-                          style: AppStyles.label_style_w7_30(primary500),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
               // More spacing
               const SizedBox(height: 16),
-
               // Additional framed rows
-              _buildFramedRow("الشهادة المطلوبة", widget.trainingDetails.requirement!),
               _buildFramedRow("المجال", widget.trainingDetails.domain!),
               _buildFramedRow("الهدف", widget.trainingDetails.targetAudience!),
               _buildFramedRow("وضع الوصول", widget.trainingDetails.cost!),
               _buildFramedRow("تاريخ البدء", widget.trainingDetails.startDate!),
-              _buildFramedRow("المدة", widget.trainingDetails.durationInDays!.toString()),
-              _buildFramedRow("الموقع", "${widget.trainingDetails.location!.address!} , ${widget.trainingDetails.location!.city},${widget.trainingDetails.location!.country }"),
+              _buildFramedRow("المدة", " ${widget.trainingDetails.durationInDays!.toString()} يوم"),
+              _buildFramedRowExpanded("الموقع", "${widget.trainingDetails.location!.address!} , ${widget.trainingDetails.location!.city},${widget.trainingDetails.location!.country }"),
               _buildFramedRow("المعايير المطلوبة", widget.trainingDetails.requirement!),
 
               const SizedBox(height: 16),
@@ -275,41 +212,26 @@ class _JobDetailsState extends State<FormationDetails> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    "يوبيسوفت - المملكة",
+                    widget.trainingDetails.partner!.contactName!,
                     style: AppStyles.label_style_w6_16(neutral900),
                     textAlign: TextAlign.right,
                   ),
                 ],
               ),
               const SizedBox(height: 6),
-              Row(
-                children: [
-                  SvgPicture.asset("assets/svg_icons/location_grey.svg"),
-                  const SizedBox(width: 8),
-                  Text(
-                    "نابل، المعمورة",
-                    style: AppStyles.label_style_w4_14(neutral600),
-                    textAlign: TextAlign.right,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Text("استوديو تطوير الألعاب",style: AppStyles.label_style_w6_14(neutral900),),
-              const SizedBox(height: 16),
-              Text(
-                "استوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاب",
-                style: AppStyles.label_style_w5_14(neutral800)
-                    .copyWith(height: 1.5),
+              Text("${widget.trainingDetails.partner!.location!.state}",
+                style: AppStyles.label_style_w4_14(neutral600),
                 textAlign: TextAlign.right,
               ),
-              const SizedBox(height: 19),
+              const SizedBox(height: 16),
+              _buildFramedRow("فئة المنظمة", widget.trainingDetails.partner!.category!),
+              _buildFramedRowExpanded("الموقع","${widget.trainingDetails.partner!.location!.address!}, ${widget.trainingDetails.partner!.location!.city } , ${widget.trainingDetails.partner!.location!.state} "),
             ],
           ),
         ),
       ],
     );
   }
-
   Widget _buildFramedRow(String label, String value,
       {bool isPointsRow = false}) {
     return Container(
@@ -349,6 +271,60 @@ class _JobDetailsState extends State<FormationDetails> {
                 ),
               ],
             ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFramedRowExpanded(String label, String value,
+      {bool isPointsRow = false}) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+      decoration: BoxDecoration(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: const Color(0xFFD5D3FA),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          // Right side: label
+          Flexible(
+        flex: 1
+        ,child: Text(
+              label,
+              style: AppStyles.label_style_w7_30(neutral900),
+              textAlign: TextAlign.right,
+            ),
+          ),
+          Expanded(
+            flex: 1
+            ,child: Row(
+            children: [
+              Flexible(
+                flex: 1
+                ,child: Text(
+                value,
+                style: AppStyles.label_style_w5_31(neutral600),
+                textAlign: TextAlign.left,
+              ),
+              ),
+              if (isPointsRow && int.tryParse(value) != null) ...[
+                const SizedBox(width: 8),
+                const Icon(Icons.star, color: Colors.amber, size: 18),
+                const SizedBox(width: 6),
+                Text(
+                  "(- $value) ناقصك",
+                  style: AppStyles.label_style_w7_14(Colors.red),
+                ),
+              ],
+            ],
+          ),
           ),
         ],
       ),

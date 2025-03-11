@@ -54,7 +54,7 @@ class Jobcard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
               Text(
-                description!,
+                jobDetails!.requiredDiploma!,
                 style: AppStyles.label_style_w5_10(neutral600),
                 maxLines: 1,
                 textDirection: TextDirection.rtl,
