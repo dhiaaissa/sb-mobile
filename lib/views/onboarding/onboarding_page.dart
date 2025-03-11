@@ -3,10 +3,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/routes/route_manager.dart';
 
-const MaterialColor primaryColor = Colors.blue;
-const Color buttonTextColor = Colors.white;
-const Color backgroundColor = Color(0xFFF8F9FA);
-
 class OnboardingPage extends StatelessWidget {
   const OnboardingPage({Key? key}) : super(key: key);
 
@@ -15,39 +11,25 @@ class OnboardingPage extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          // Background Image
           Positioned.fill(
             child: Image.asset(
               'assets/Onboarding.png',
               fit: BoxFit.cover,
             ),
           ),
-
-          // Foreground Content
           Directionality(
             textDirection: TextDirection.rtl,
             child: Column(
               children: [
-                // Top Section
-                const Expanded(
-                  flex: 5,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                        horizontal: 32.0, vertical: 24.0),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center
-                    ),
-                  ),
+                Expanded(
+                  child: Container(),
                 ),
-
-                // Bottom Section
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 32.0, vertical: 24.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 32.0, vertical: 24.0),
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      // QR Button
+                      // QR Code Button
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton(
@@ -59,8 +41,7 @@ class OnboardingPage extends StatelessWidget {
                             ),
                           ),
                           onPressed: () {
-                            Navigator.pushNamed(context, AppRouter.home);
-
+                            Navigator.pushNamed(context, AppRouter.qrcode);
                           },
                           child: Text(
                             'سكان الكود QR',
@@ -72,8 +53,8 @@ class OnboardingPage extends StatelessWidget {
                           ),
                         ),
                       ),
-
                       const SizedBox(height: 20),
+                      // Enter Code Button
                       SizedBox(
                         width: double.infinity,
                         child: OutlinedButton(
@@ -86,7 +67,7 @@ class OnboardingPage extends StatelessWidget {
                             ),
                           ),
                           onPressed: () {
-                              Navigator.pushNamed(context, AppRouter.pin);
+                            Navigator.pushNamed(context, AppRouter.pin);
                           },
                           child: Text(
                             'اكتب الكود متاعك',

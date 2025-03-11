@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sabeel/data/remote/ApiResponse.dart';
-import 'package:sabeel/repositories/code_pin/code_pin_repository.dart';
+import 'package:sabeel/repositories/code_pin_repo/code_pin_repository.dart';
 
 class CodePinViewModel extends ChangeNotifier {
   final CodePinRepository _repository;

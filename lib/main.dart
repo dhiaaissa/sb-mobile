@@ -1,13 +1,18 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
-import 'package:sabeel/repositories/code_pin/code_pin_repository_impl.dart';
+import 'package:sabeel/data/local/auth_local_data_source.dart';
+import 'package:sabeel/data/remote/auth_remote_data_source.dart';
+import 'package:sabeel/repositories/auth_repo/auth_repository_impl.dart';
+import 'package:sabeel/repositories/code_pin_repo/code_pin_repository_impl.dart';
 import 'package:sabeel/repositories/job_offer_repo/job_offer_imp.dart';
 import 'package:sabeel/repositories/job_offer_repo/job_offer_repo.dart';
-import 'package:sabeel/repositories/profiling/profiling_repository_impl.dart';
+import 'package:sabeel/repositories/profiling_repo/profiling_repository_impl.dart';
 import 'package:sabeel/repositories/training_repo/training_repo_imp.dart';
 import 'package:sabeel/routes/route_manager.dart';
+import 'package:sabeel/view_models/auth/auth_view_model.dart';
 import 'package:sabeel/view_models/code_pin/code_pin_view_model.dart';
 import 'package:sabeel/view_models/jobOffers/job_offer_vm.dart';
 import 'package:sabeel/view_models/profiling/profiling_view_model.dart';
@@ -21,6 +26,9 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GlobalPreferences().init();
   await dotenv.load(fileName: ".env");
+  final dio = Dio();
+  final authRemote = AuthRemoteDataSource(dio);
+  final authLocal = AuthLocalDataSource();
   runApp(
     MultiProvider(
       providers: [
@@ -28,6 +36,8 @@ void main() async {
         ChangeNotifierProvider(create: (_) => ProfilingViewModel(ProfilingImpl())),
         ChangeNotifierProvider(create: (_) => TrainingVM(trainingRepo: TrainingRepoIMP())),
         ChangeNotifierProvider(create: (_) => JobOfferVM(jobOfferRepo: JobOfferIMP())),
+        ChangeNotifierProvider(create: (_) => AuthViewModel(authRepository: AuthRepositoryImpl(remote: authRemote, local: authLocal))),
+
 
       ],
       child: const MyApp(),
