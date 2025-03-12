@@ -94,27 +94,10 @@ class _HomePageState extends State<HomePage> {
                         Text(Languages.of(context)!.pointsText,style: AppStyles.label_style_w6_16(primary40),)
                       ],
                     ),
-                    Container(
-                      width: 41,
-                      height: 41,
-                      padding: EdgeInsets.all(3),
-                      decoration: BoxDecoration(
-                        color: orangeColor,
-                        shape: BoxShape.circle,
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child: CachedNetworkImage(
-                          imageUrl:
-                          'https://images.ctfassets.net/h6goo9gw1hh6/2sNZtFAWOdP1lmQ33VwRN3/24e953b920a9cd0ff2e1d587742a2472/1-intro-photo-final.jpg',
-                          fit: BoxFit.cover,
-                          width: 35,
-                          height: 35,
-                        ),
-                      ),
-                    ).onTap((){
+                    SvgPicture.asset("assets/svg_icons/menu.svg",height: 30,width: 30,).onTap((){
                       _scaffoldKey.currentState?.openEndDrawer(); // Opens right-side drawer
-                    }),
+                    })
+
 
                   ],
                 ),
@@ -179,7 +162,7 @@ class HomeContent extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(height: 16.0),
-            DailyCheckInCard(),
+            //DailyCheckInCard(),
             SizedBox(height: 16.0),
             MissionWidget(),
             SizedBox(height: 16.0),
