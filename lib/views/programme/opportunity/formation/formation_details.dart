@@ -19,6 +19,23 @@ class FormationDetails extends StatefulWidget {
 }
 
 class _JobDetailsState extends State<FormationDetails> {
+
+  String? targetAudience;
+  String? category;
+  String? diplomaType;
+  String? employmentType;
+  String? cost;
+  bool hideArtist = true;
+
+  @override
+  void initState() {
+    super.initState();
+    setTargetAudience();
+    setEmploymentType();
+    setCategory();
+    setDiplomaType();
+    setCostType();
+  }
   @override
   Widget build(BuildContext context) {
     return Directionality(
@@ -101,12 +118,12 @@ class _JobDetailsState extends State<FormationDetails> {
               const SizedBox(height: 16),
               // Additional framed rows
               _buildFramedRow("المجال", widget.trainingDetails.domain!),
-              _buildFramedRow("الهدف", widget.trainingDetails.targetAudience!),
-              _buildFramedRow("وضع الوصول", widget.trainingDetails.cost!),
+              _buildFramedRow("الهدف", targetAudience!),
+              _buildFramedRow("وضع الوصول", cost!),
               _buildFramedRow("تاريخ البدء", widget.trainingDetails.startDate!),
               _buildFramedRow("المدة", " ${widget.trainingDetails.durationInDays!.toString()} يوم"),
               _buildFramedRowExpanded("الموقع", "${widget.trainingDetails.location!.address!} , ${widget.trainingDetails.location!.city},${widget.trainingDetails.location!.country }"),
-              _buildFramedRow("المعايير المطلوبة", widget.trainingDetails.requirement!),
+              _buildFramedRow("المعايير المطلوبة", diplomaType!),
 
               const SizedBox(height: 16),
 
@@ -143,6 +160,7 @@ class _JobDetailsState extends State<FormationDetails> {
               ),
 
               const SizedBox(height: 20),
+
               aboutTheArtist(),
 
               // Share Button
@@ -174,12 +192,24 @@ class _JobDetailsState extends State<FormationDetails> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          "حول المبدع",
-          style: AppStyles.label_style_w6_16(neutral900),
-          textAlign: TextAlign.center,
-        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "حول المبدع",
+              style: AppStyles.label_style_w6_16(neutral900),
+              textAlign: TextAlign.center,
+            ),
+            hideArtist ? Icon(Icons.keyboard_arrow_down):
+            Icon(Icons.keyboard_arrow_up)
+          ],
+        ).onTap((){
+        setState(() {
+          hideArtist = !hideArtist;
+        });
+        }),
         const SizedBox(height: 8),
+        hideArtist ? Container():
         Container(
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.all(12),
@@ -224,7 +254,7 @@ class _JobDetailsState extends State<FormationDetails> {
                 textAlign: TextAlign.right,
               ),
               const SizedBox(height: 16),
-              _buildFramedRow("فئة المنظمة", widget.trainingDetails.partner!.category!),
+              _buildFramedRow("فئة المنظمة", category!),
               _buildFramedRowExpanded("الموقع","${widget.trainingDetails.partner!.location!.address!}, ${widget.trainingDetails.partner!.location!.city } , ${widget.trainingDetails.partner!.location!.state} "),
             ],
           ),
@@ -329,5 +359,86 @@ class _JobDetailsState extends State<FormationDetails> {
         ],
       ),
     );
+  }
+
+  void setTargetAudience() {
+    switch (widget.trainingDetails.targetAudience) {
+      case "MALE":
+        targetAudience =  "ذكر";
+        break;
+      case "FEMALE":
+        targetAudience =  "أنثى";
+        break;
+      case "BOTH":
+        targetAudience =  "كلا الجنسين";
+        break;
+      default:
+        targetAudience =  "غير محدد";
+    }
+  }
+  void setEmploymentType() {
+    switch (widget.trainingDetails.employmentType) {
+      case "FULL_TIME":
+        employmentType = "دوام كامل" ;
+        break;
+      case "PART_TIME":
+        employmentType = "دوام جزئي";
+        break;
+      case "SEASONAL":
+        employmentType = "عمل موسمي";
+        break;
+      default:
+        employmentType = "غير محدد";
+    }
+  }
+
+  void setCategory() {
+    switch (widget.trainingDetails.partner!.category) {
+      case "PUBLIC":
+        category = "قطاع عمومي" ;
+        break;
+      case "PRIVATE":
+        category = "قطاع خاص ";
+        break;
+      default:
+        category = "غير محدد";
+    }
+  }
+  void setDiplomaType() {
+    switch (widget.trainingDetails.requirement) {
+      case "NONE":
+        diplomaType = "لا درجة" ;
+        break;
+      case "MASTER":
+        diplomaType = "ماجستير";
+        break;
+      case "BACHELOR":
+        diplomaType = "بكالوريا ";
+        break;
+      case "BTP":
+        diplomaType = "BTP";
+        break;
+      case "BTS":
+        diplomaType = "BTS";
+        break;
+      case "PHD":
+        diplomaType = "دكتوراه";
+        break;
+      default:
+        diplomaType = "غير محدد";
+    }
+  }
+
+  void setCostType() {
+    switch ( widget.trainingDetails.cost!) {
+      case "FREE":
+        cost = "مجانا" ;
+        break;
+      case "PAID":
+        cost = "بمقابل";
+        break;
+      default:
+        cost = "غير محدد";
+    }
   }
 }
