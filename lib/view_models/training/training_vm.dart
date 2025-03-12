@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:sabeel/models/trainingModel.dart';
+import 'package:sabeel/models/trainingModelPaginated.dart';
 import 'package:sabeel/repositories/training_repo/training_repo.dart';
 import 'package:sabeel/repositories/training_repo/training_repo_imp.dart';
 
@@ -12,11 +13,11 @@ class TrainingVM extends ChangeNotifier {
   TrainingVM({required this.trainingRepo});
 
 
-  ApiResponse<List<TrainingModel>> trainingListResponse = ApiResponse.loading();
+  ApiResponse<TrainingModelPaginated> trainingListResponse = ApiResponse.loading();
   ApiResponse<List<TrainingModel>> trainingListWithMatchResponse = ApiResponse.loading();
 
 
-  void _setTrainingList(ApiResponse<List<TrainingModel>> response) {
+  void _setTrainingList(ApiResponse<TrainingModelPaginated> response) {
     debugPrint("training list response : ${response.status}");
     trainingListResponse = response;
     notifyListeners();
@@ -27,9 +28,9 @@ class TrainingVM extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<List<TrainingModel>> getTrainingOffers(int page) async {
+  Future<TrainingModelPaginated> getTrainingOffers(int page) async {
     try {
-      List<TrainingModel> trainingOffers = await trainingRepo.getAllTrainings(page);
+      TrainingModelPaginated trainingOffers = await trainingRepo.getAllTrainings(page);
 
       _setTrainingList(ApiResponse.completed(trainingOffers));
       notifyListeners();
@@ -37,7 +38,7 @@ class TrainingVM extends ChangeNotifier {
     } catch (e) {
       _setTrainingList(ApiResponse.error(e.toString()));
       notifyListeners();
-      return [];
+      return TrainingModelPaginated();
     }
   }
 

@@ -22,7 +22,7 @@ class FormationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 170, maxHeight: 180),
+      constraints: const BoxConstraints(maxWidth: 170, maxHeight: 154),
       child: Container(
         decoration: BoxDecoration(
           color: light_grey_color,
@@ -32,43 +32,42 @@ class FormationCard extends StatelessWidget {
           )
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 16),
+          padding: const EdgeInsets.only(left: 12,right:12,top: 16,bottom: 1),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Text(
+                    trainingDetails!.partner!.contactName!,
+                  style: AppStyles.label_style_w4_10(neutral900),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  SizedBox(width: 4,),
+                  Icon(Icons.person,size: 20,),
+                ],
+              ),
               Text(
-                title,
-                style: const TextStyle(
-                    color: Color(0xff667085), fontSize: 14.0),
+                address,
+                style: AppStyles.label_style_w4_10(neutral300),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              SizedBox(height: 12,),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text(address,style: AppStyles.label_style_w4_10(neutral600),),
-                    SizedBox(width: 4,),
-                    SvgPicture.asset("assets/svg_icons/location_icon.svg",width: 13,height: 13,),
-                ],
+              SizedBox(height: 8,),
+              Text(
+                title,
+                style: AppStyles.label_style_w6_12(neutral900),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
-              SizedBox(height: 6,),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text(sessionTime,style: AppStyles.label_style_w4_10(neutral600),),
-                  SizedBox(width: 4,),
-                  SvgPicture.asset("assets/svg_icons/location_icon.svg",width: 13,height: 13,),
-                ],
-              ),
-              const Spacer(),
+              SizedBox(height: 16,),
               AppButton(
                 width: MediaQuery.sizeOf(context).width,
                 height: 40,
                 padding: EdgeInsets.zero,
-                text: "خذ تذكرة",
+                text: "اقرأ المزيد",
                 enableScaleAnimation: true,
                 elevation: 0,
                 color: light_purple_color,

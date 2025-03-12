@@ -1,5 +1,6 @@
 import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/models/trainingModel.dart';
+import 'package:sabeel/models/trainingModelPaginated.dart';
 import 'package:sabeel/repositories/training_repo/training_repo.dart';
 import '../../data/remote/ApiEndPoints.dart';
 import '../../data/remote/AppExceptions.dart';
@@ -11,15 +12,17 @@ class TrainingRepoIMP implements TrainingRepo {
   final ApiEndPoints _apiEndPoints = ApiEndPoints();
 
   @override
-  Future<List<TrainingModel>> getAllTrainings(int page) async {
+  Future<TrainingModelPaginated> getAllTrainings(int page) async {
     final String url = ApiEndPoints.getAllTrainings();
+    final queryParams = {
+      "page" : page
+    };
     try {
-      final response = await _apiService.get(url);
+      final response = await _apiService.get(url, queryParams: queryParams);
       print("Response: $response");
-      if (response is List) {
-        return response
-            .map((e) => TrainingModel.fromJson(e as Map<String, dynamic>))
-            .toList();
+
+      if (response is Map<String, dynamic>) {
+        return TrainingModelPaginated.fromJson(response);
       } else {
         throw FetchDataException("Unexpected response format");
       }
