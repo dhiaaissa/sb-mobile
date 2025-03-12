@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/shared_widget/bottom_bar.dart';
@@ -17,6 +18,7 @@ import 'package:sabeel/views/survey/circle_quiz_screen.dart';
 import 'package:sabeel/views/survey/survey_page.dart';
 
 import '../../languages/language.dart';
+import '../../shared_widget/drawer.dart';
 import '../../shared_widget/jobCard.dart';
 
 class HomePage extends StatefulWidget {
@@ -28,7 +30,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int _currentIndex = 0;
-
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final List<Widget> _pages = [
      HomeContent(),
      ProgrammeScreen(),
@@ -46,10 +48,11 @@ class _HomePageState extends State<HomePage> {
         statusBarIconBrightness: Brightness.light,
       ),
     );
-
     return Scaffold(
+      key: _scaffoldKey,
       backgroundColor:primary500,
       resizeToAvoidBottomInset: true,
+      endDrawer: DrawerNav(),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
@@ -91,54 +94,27 @@ class _HomePageState extends State<HomePage> {
                         Text(Languages.of(context)!.pointsText,style: AppStyles.label_style_w6_16(primary40),)
                       ],
                     ),
-                    PopupMenuButton<String>(
-                      offset: Offset(5, 40),
-                      surfaceTintColor: primary40,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-
+                    Container(
+                      width: 41,
+                      height: 41,
+                      padding: EdgeInsets.all(3),
+                      decoration: BoxDecoration(
+                        color: orangeColor,
+                        shape: BoxShape.circle,
                       ),
-                      onSelected: (value) {
-                        print("Selected: $value");
-                      },
-                      itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-                        PopupMenuItem<String>(
-                          value: 'option1',
-                          child: Text('Option 1'),
-                        ),
-                        PopupMenuItem<String>(
-                          value: 'option2',
-                          child: Text('Option 2'),
-                        ),
-                        PopupMenuItem<String>(
-                          value: 'option2',
-                          child: Text('Option 3'),
-                        ),
-                        PopupMenuItem<String>(
-                          value: 'option2',
-                          child: Text('Option 4'),
-                        ),
-                      ],
-                      child: Container(
-                        width: 41,
-                        height: 41,
-                        padding: EdgeInsets.all(3),
-                        decoration: BoxDecoration(
-                          color: orangeColor,
-                          shape: BoxShape.circle,
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(20),
-                          child: CachedNetworkImage(
-                            imageUrl:
-                            'https://images.ctfassets.net/h6goo9gw1hh6/2sNZtFAWOdP1lmQ33VwRN3/24e953b920a9cd0ff2e1d587742a2472/1-intro-photo-final.jpg',
-                            fit: BoxFit.cover,
-                            width: 35,
-                            height: 35,
-                          ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(20),
+                        child: CachedNetworkImage(
+                          imageUrl:
+                          'https://images.ctfassets.net/h6goo9gw1hh6/2sNZtFAWOdP1lmQ33VwRN3/24e953b920a9cd0ff2e1d587742a2472/1-intro-photo-final.jpg',
+                          fit: BoxFit.cover,
+                          width: 35,
+                          height: 35,
                         ),
                       ),
-                    )
+                    ).onTap((){
+                      _scaffoldKey.currentState?.openEndDrawer(); // Opens right-side drawer
+                    }),
 
                   ],
                 ),
