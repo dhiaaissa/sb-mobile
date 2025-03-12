@@ -7,12 +7,14 @@ import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/models/JobOfferModel.dart';
 import 'package:sabeel/models/trainingModel.dart';
 import 'package:sabeel/shared_widget/jobCard.dart';
+import 'package:sabeel/shared_widget/shimmer_widget.dart';
 import 'package:sabeel/shared_widget/trainingCard.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/jobOffers/job_offer_vm.dart';
 import 'package:sabeel/view_models/training/training_vm.dart';
 import 'package:sabeel/views/programme/opportunity/formation/formation_details.dart';
 import '../../models/jobOfferModelPaginated.dart';
+import '../../models/trainingModelPaginated.dart';
 import '../../shared_widget/formationCard.dart';
 import 'opportunity/emploi/job_details.dart';
 
@@ -24,16 +26,20 @@ class ProgrammeScreen extends StatefulWidget {
 }
 
 class _ProgrammeScreenState extends State<ProgrammeScreen> {
-
   int page = 0;
+  int pageTrainings =  0;
+  bool isLastPageTraining = false;
   bool isLastPage = false;
   bool _isLoading = false;
   final ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollControllerTrainings = ScrollController();
   List<JobOfferModel> jobs = [];
+  List<TrainingModel> trainingOpps = [];
   @override
   void initState() {
     super.initState();
     _scrollController.addListener(_scrollListener);
+    _scrollControllerTrainings.addListener(_scrollListenerTrainings);
     getAllJobs();
     getAllTrainings();
   }
@@ -75,7 +81,23 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                       EdgeInsets.symmetric(vertical: 32.v, horizontal: 20.h),
                   child: TabBarView(
                     children: [
-                      trainingTabs(),
+                      SingleChildScrollView(
+                        controller: _scrollControllerTrainings,
+                          child: Column(
+                        children: [
+                          trainingTabs(),
+                          _isLoading
+                              ? const Center(
+                                  child: CircularProgressIndicator(
+                                    color: primary500,
+                                  ),
+                                )
+                              : Container(),
+                          SizedBox(
+                            height: 60.v,
+                          ),
+                        ],
+                      )),
                       SingleChildScrollView(
                         controller: _scrollController,
                         child: Column(
@@ -84,10 +106,14 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                             jobsTab(),
                             _isLoading
                                 ? const Center(
-                              child: CircularProgressIndicator(color: light_green,),
-                            )
+                                    child: CircularProgressIndicator(
+                                      color: light_green,
+                                    ),
+                                  )
                                 : Container(),
-                            SizedBox(height: 60.v,),
+                            SizedBox(
+                              height: 60.v,
+                            ),
                           ],
                         ),
                       ),
@@ -101,6 +127,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
       ),
     );
   }
+
   void _scrollListener() {
     if (_scrollController.position.pixels ==
         _scrollController.position.maxScrollExtent) {
@@ -120,7 +147,25 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
       }
     }
   }
-
+  void _scrollListenerTrainings() {
+    if (_scrollControllerTrainings.position.pixels ==
+        _scrollControllerTrainings.position.maxScrollExtent && _isLoading == false) {
+      // User has scrolled to the bottom of the list
+      print("max extent");
+      if (!isLastPageTraining) {
+        setState(() {
+          _isLoading = true;
+        });
+        // Call the API to fetch more sessions
+        setState(() {
+          pageTrainings++;
+        });
+        print("page ? $pageTrainings");
+        print(isLastPageTraining);
+        getAllTrainings();
+      }
+    }
+  }
   void getAllJobs() {
     Provider.of<JobOfferVM>(context, listen: false)
         .getJobOffers(page)
@@ -128,7 +173,6 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
       setState(() {
         if (response.content != null && response.content!.isNotEmpty) {
           jobs.addAll(response.content!);
-          page++;
         }
         isLastPage = response.isLast ?? true;
         _isLoading = false;
@@ -141,12 +185,23 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
     });
   }
 
-
   void getAllTrainings() {
     Provider.of<TrainingVM>(context, listen: false)
-        .getTrainingOffers(page)
+        .getTrainingOffers(pageTrainings)
         .then((response) {
-    }).catchError((error) {});
+      setState(() {
+        if (response.content != null && response.content!.isNotEmpty) {
+          trainingOpps.addAll(response.content!);
+        }
+        isLastPageTraining = response.isLast ?? true;
+        _isLoading = false;
+      });
+    }).catchError((error) {
+      setState(() {
+        _isLoading = false;
+      });
+      print("Error fetching jobs: $error");
+    });
   }
 
   Widget jobsTab() {
@@ -154,7 +209,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
       final response = jobOfferVM.jobOfferResponse;
 
       if (response.status == Status.loading && jobs.isEmpty) {
-        return Center(child: CircularProgressIndicator());
+        return ShimmerWidget();
       } else if (response.status == Status.completed || jobs.isNotEmpty) {
         return GridView.builder(
             shrinkWrap: true,
@@ -162,7 +217,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               mainAxisSpacing: 20.v,
-              mainAxisExtent: 159.v,
+              mainAxisExtent: 163,
               crossAxisSpacing: 12,
               childAspectRatio: 0.48,
             ),
@@ -183,14 +238,12 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
     });
   }
 
-
   Widget trainingTabs() {
     return Consumer<TrainingVM>(builder: (context, trainingVM, child) {
       final response = trainingVM.trainingListResponse;
-      if (response.status == Status.loading) {
-        return Center(child: CircularProgressIndicator());
-      } else if (response.status == Status.completed) {
-        List<TrainingModel> trainingList = response.data!;
+      if (response.status == Status.loading || trainingOpps.isEmpty) {
+        return ShimmerWidget();
+      } else if (response.status == Status.completed ) {
         return GridView.builder(
             shrinkWrap: true,
             physics: const ScrollPhysics(),
@@ -204,21 +257,21 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
               // Horizontal spacing between items
               childAspectRatio: 0.48,
             ),
-            itemCount: trainingList.length,
+            itemCount: trainingOpps.length,
             itemBuilder: (context, index) {
               return FormationCard(
-                title: trainingList[index].title ?? "",
-                address: trainingList[index].location?.city! ?? "",
-                sessionTime: trainingList[index].startDate!,
-                trainingDetails: trainingList[index]
-              ).onTap(() {
-                print(trainingList[index].id);
-                FormationDetails(trainingDetails: trainingList[index],
+                      title: trainingOpps[index].title ?? "",
+                      address: trainingOpps[index].location?.city! ?? "",
+                      sessionTime: trainingOpps[index].startDate!,
+                      trainingDetails: trainingOpps[index])
+                  .onTap(() {
+                print(trainingOpps[index].id);
+                FormationDetails(
+                  trainingDetails: trainingOpps[index],
                 ).launch(context);
               });
             });
-      }
-      else {
+      } else {
         return Center(child: Text('No Data Available'));
       }
     });
