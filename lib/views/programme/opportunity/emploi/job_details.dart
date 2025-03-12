@@ -19,6 +19,20 @@ class JobDetails extends StatefulWidget {
 }
 
 class _JobDetailsState extends State<JobDetails> {
+  String? targetAudience;
+  String? employmentType;
+  String? category;
+  String? diplomaType;
+  bool hideArtist = true;
+
+  @override
+  void initState() {
+    setTargetAudience();
+    setEmploymentType();
+    setCategory();
+    setDiplomaType();
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return Directionality(
@@ -63,7 +77,7 @@ class _JobDetailsState extends State<JobDetails> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "${widget.jobDetails.employmentType}",
+                    "${employmentType}",
                     style: AppStyles.label_style_w4_14(neutral900),
                   ),
                   Row(
@@ -161,9 +175,9 @@ class _JobDetailsState extends State<JobDetails> {
               // More spacing
               const SizedBox(height: 16),
               // Additional framed rows
-              _buildFramedRow("الشهادة المطلوبة", widget.jobDetails.requiredDiploma!),
+              _buildFramedRow("الشهادة المطلوبة", diplomaType!),
               _buildFramedRow("المجال", widget.jobDetails.domain!),
-              _buildFramedRow("الهدف", widget.jobDetails.targetAudience!),
+              _buildFramedRow("الجنس المطلوب", targetAudience!),
 
               const SizedBox(height: 16),
 
@@ -231,12 +245,24 @@ class _JobDetailsState extends State<JobDetails> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          "حول المبدع",
-          style: AppStyles.label_style_w6_16(neutral900),
-          textAlign: TextAlign.center,
-        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "حول المبدع",
+              style: AppStyles.label_style_w6_16(neutral900),
+              textAlign: TextAlign.center,
+            ),
+            hideArtist ? Icon(Icons.keyboard_arrow_down):
+            Icon(Icons.keyboard_arrow_up)
+          ],
+        ).onTap((){
+          setState(() {
+            hideArtist = !hideArtist;
+          });
+        }),
         const SizedBox(height: 8),
+        hideArtist ? Container():
         Container(
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.all(12),
@@ -281,7 +307,7 @@ class _JobDetailsState extends State<JobDetails> {
                 textAlign: TextAlign.right,
               ),
               const SizedBox(height: 16),
-              _buildFramedRow("فئة المنظمة", widget.jobDetails.partner!.category!),
+              _buildFramedRow("فئة المنظمة", category!),
               _buildFramedRowExpanded("الموقع","${widget.jobDetails.partner!.location!.address!}, ${widget.jobDetails.partner!.location!.city } , ${widget.jobDetails.partner!.location!.state} "),
             ],
           ),
@@ -383,5 +409,72 @@ class _JobDetailsState extends State<JobDetails> {
         ],
       ),
     );
+  }
+  void setTargetAudience() {
+    switch (widget.jobDetails.targetAudience) {
+      case "MALE":
+        targetAudience =  "ذكر";
+        break;
+      case "FEMALE":
+        targetAudience =  "أنثى";
+        break;
+      case "BOTH":
+        targetAudience =  "كلا الجنسين";
+        break;
+      default:
+        targetAudience =  "غير محدد";
+    }
+  }
+  void setEmploymentType() {
+    switch (widget.jobDetails.employmentType) {
+      case "FULL_TIME":
+        employmentType = "دوام كامل" ;
+        break;
+      case "PART_TIME":
+        employmentType = "دوام جزئي";
+        break;
+      case "SEASONAL":
+        employmentType = "عمل موسمي";
+        break;
+      default:
+        employmentType = "غير محدد";
+    }
+  }
+
+  void setCategory() {
+    switch (widget.jobDetails.partner!.category) {
+      case "PUBLIC":
+        category = "قطاع عمومي" ;
+        break;
+      case "PRIVATE":
+        category = "قطاع خاص ";
+        break;
+      default:
+        category = "غير محدد";
+    }
+  }
+  void setDiplomaType() {
+    switch (widget.jobDetails.requiredDiploma) {
+      case "NONE":
+        diplomaType = "لا درجة" ;
+        break;
+      case "MASTER":
+        diplomaType = "ماجستير";
+        break;
+      case "BACHELOR":
+        diplomaType = "بكالوريا ";
+        break;
+      case "BTP":
+        diplomaType = "BTP";
+        break;
+      case "BTS":
+        diplomaType = "BTS";
+        break;
+      case "PHD":
+        diplomaType = "دكتوراه";
+        break;
+      default:
+        diplomaType = "غير محدد";
+    }
   }
 }
