@@ -9,6 +9,7 @@ import 'package:sabeel/shared_widget/bottom_bar.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/views/daily_check_in/daily_check_in_screen.dart';
 import 'package:sabeel/views/home_page/widgets/misson_widget.dart';
+import 'package:sabeel/views/home_page/widgets/stepper_widget.dart';
 import 'package:sabeel/views/profiling/profiling_page.dart';
 import 'package:sabeel/views/programme/opportunity/emploi/home_job_card.dart';
 import 'package:sabeel/views/programme/opportunity/formation/home_training_card.dart';
@@ -22,7 +23,10 @@ import '../../shared_widget/drawer.dart';
 import '../../shared_widget/jobCard.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+
+  final int? index;
+  final int? tabBarIndex;
+  const HomePage({super.key, this.index, this.tabBarIndex});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -31,15 +35,23 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   int _currentIndex = 0;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  final List<Widget> _pages = [
-     HomeContent(),
-     ProgrammeScreen(),
-     ResourcesScreen(),
-    //CircleQuizScreen()
-      //SurveyPage(),
-     MultiFormPage(),
-  ];
+  List<Widget> _pages = [];
 
+  @override
+  void initState() {
+    if (widget.index != null){
+      _currentIndex = widget.index!;
+    }
+  _pages = [
+      HomeContent(),
+      ProgrammeScreen(selectedIndex: widget.tabBarIndex ?? null,),
+      ResourcesScreen(),
+      //CircleQuizScreen()
+      //SurveyPage(),
+      MultiFormPage(),
+    ];
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     SystemChrome.setSystemUIOverlayStyle(
@@ -163,6 +175,7 @@ class HomeContent extends StatelessWidget {
           children: [
             SizedBox(height: 16.0),
             //DailyCheckInCard(),
+            StepperWidget(),
             SizedBox(height: 16.0),
             MissionWidget(),
             SizedBox(height: 16.0),

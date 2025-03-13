@@ -21,13 +21,15 @@ import '../../shared_widget/formationCard.dart';
 import 'opportunity/emploi/job_details.dart';
 
 class ProgrammeScreen extends StatefulWidget {
-  const ProgrammeScreen({Key? key}) : super(key: key);
+
+  final int? selectedIndex;
+  const ProgrammeScreen({Key? key, this.selectedIndex}) : super(key: key);
 
   @override
   _ProgrammeScreenState createState() => _ProgrammeScreenState();
 }
 
-class _ProgrammeScreenState extends State<ProgrammeScreen> {
+class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProviderStateMixin {
   int page = 0;
   int pageTrainings =  0;
   bool isLastPageTraining = false;
@@ -35,6 +37,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
   bool _isLoading = false;
   final ScrollController _scrollController = ScrollController();
   final ScrollController _scrollControllerTrainings = ScrollController();
+  late TabController _tabController;
   List<JobOfferContentModel> jobs = [];
   List<TrainingContent> trainingOpps = [];
   bool matchWithCurrentLocation = true;
@@ -43,11 +46,30 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
   @override
   void initState() {
     super.initState();
+    _tabController = TabController(length: 2, vsync: this);
     _scrollController.addListener(_scrollListener);
     _scrollControllerTrainings.addListener(_scrollListenerTrainings);
     setQueryParamsAndGetJobs();
     setQueryParamsAndGetTrainings();
+    setTabBarIndex();
 
+  }
+  @override
+  void dispose() {
+    _tabController.dispose();
+    _scrollController.dispose();
+    _scrollControllerTrainings.dispose();
+    _scrollController.removeListener(_scrollListener);
+    _scrollControllerTrainings.removeListener(_scrollListenerTrainings);
+    super.dispose();
+  }
+
+  void setTabBarIndex(){
+    print("caled");
+    if (widget.selectedIndex != null){
+      print("widget ? ${widget.selectedIndex}");
+      _tabController.index = 1;
+    }
   }
   void setQueryParamsAndGetJobs(){
     if (GlobalPreferences().getLng() == null  ||GlobalPreferences().getLat() == null){
@@ -122,6 +144,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
                 ),
               ),
               TabBar(
+                controller: _tabController,
                 indicatorColor: light_green,
                 labelColor: light_green,
                 unselectedLabelColor: neutral900,

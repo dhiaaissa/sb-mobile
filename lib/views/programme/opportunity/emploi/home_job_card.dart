@@ -12,6 +12,7 @@ import '../../../../data/remote/Status.dart';
 import '../../../../models/jobModels/jobOfferModelPaginated.dart';
 import '../../../../shared_widget/formationCard.dart';
 import '../../../../view_models/training/training_vm.dart';
+import '../../../home_page/home_view.dart';
 import '../formation/formation_details.dart';
 import 'job_details.dart';
 class EmploiCard extends StatefulWidget {
@@ -71,7 +72,9 @@ class _EmploiCardState extends State<EmploiCard> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 GestureDetector(
-                  onTap: () {},
+                  onTap: () {
+                    HomePage(index: 1,tabBarIndex: 1,).launch(context,isNewTask: true);
+                  },
                   child:  Text(
                     'شوف الكل',
                     style:AppStyles.label_style_w5_13(light_green),
