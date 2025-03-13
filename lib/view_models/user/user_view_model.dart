@@ -29,8 +29,7 @@ class UserViewModel extends ChangeNotifier {
       final lang = await GlobalPreferences().getLng();
 
 
-      debugPrint("lat shared $lat");
-      debugPrint("lat shared $lang");
+
 
 
       _response = ApiResponse.completed(currentUser);
