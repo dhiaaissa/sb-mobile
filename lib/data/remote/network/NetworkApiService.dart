@@ -25,6 +25,7 @@ class NetworkApiService extends BaseApiService {
     }
   }
 
+
   @override
   Future<dynamic> post(String url, dynamic data, {Map<String, String>? headers}) async {
     try {
@@ -83,6 +84,31 @@ class NetworkApiService extends BaseApiService {
       return response.data;
     } catch (e) {
       throw FetchDataException('Error occurred while deleting data');
+    }
+  }
+
+  @override
+  Future<dynamic> patch(String url, dynamic data, {Map<String, String>? headers}) async {
+    try {
+      Response response = await _dio.patch(
+        url,
+        data: data,
+        options: Options(headers: headers),
+      );
+      debugPrint(" API Response: ${response.data}");
+      return response.data;
+    } catch (e) {
+      if (e is DioException) {
+        debugPrint(" API Error at $url: ${e.message}");
+        if (e.response != null) {
+          debugPrint(" Response Status: ${e.response?.statusCode}");
+          debugPrint(" Response Data: ${e.response?.data}");
+        }
+        throw FetchDataException("Server error: ${e.response?.data}");
+      } else {
+        debugPrint(" Unknown API Error: ${e.toString()}");
+        throw FetchDataException("Unexpected error: ${e.toString()}");
+      }
     }
   }
 }

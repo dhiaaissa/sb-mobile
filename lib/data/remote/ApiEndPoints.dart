@@ -8,24 +8,61 @@ class ApiEndPoints {
   static String verifyPincode(String code) => "$baseUrl/codes/verify/$code";
 
 
+  ///profiling
   static String uploadUserTraining (String userId) => "$baseUrl/users/profile/training?userId=$userId";
-
 
   static String uploadUserWorkexperience (String userId) => "$baseUrl/users/profile/work-experience?userId=$userId";
 
-
   static String uploadUserConstraints (String userId) => "$baseUrl/users/profile/training?userId=$userId";
 
-  static String uploadEducationLevel(String userId) => "$baseUrl//users/profile/education?userId=$userId";
+  static String uploadEducationLevel(String userId) => "$baseUrl/users/profile/education?userId=$userId";
+
+
 
   /// profiling get
   static String getUserTraining (String userId) => "$baseUrl/users/profile/training/$userId";
 
-
   static String getUserWorkexperience (String userId) => "$baseUrl/users/profile/workexperience/$userId";
 
+  static String getUserConstraints (String userId) => "$baseUrl/users/profile/training/$userId";
 
-  static String getUserConstraints (String userId) => "$baseUrl/users/profile/training/=$userId";
+  static String getEducationLevel(String userId) => "$baseUrl/users/profile/education/$userId";
+
+
+  ///user
+
+  static String getCurrentUser() => "$baseUrl/users/me";
+
+  static String updateUserProfile() => "$baseUrl/users/update-profile";
+
+  static String updateProfilePicture() => "$baseUrl/users/profile-picture";
+
+  ///RESOURCES
+  static String getSocialSupportResources({
+    int size = 10,
+    String search = "",
+    int page = 0,
+    String sort = "id",
+    String sortDirection = "ASC",
+  }) =>
+      "$baseUrl/resources/page/social-support?size=$size&search=$search&page=$page&sort=$sort&sortDirection=$sortDirection";
+
+  static String getPsychologicalSupportResources({
+    int size = 10,
+    String search = "",
+    int page = 0,
+    String sort = "id",
+    String sortDirection = "ASC",
+  }) =>
+      "$baseUrl/resources/page/psychological-support?size=$size&search=$search&page=$page&sort=$sort&sortDirection=$sortDirection";
+  static String getFinancialSupportResources({
+    int size = 10,
+    String search = "",
+    int page = 0,
+    String sort = "id",
+    String sortDirection = "ASC",
+  }) =>
+      "$baseUrl/resources/page/financial-support?size=$size&search=$search&page=$page&sort=$sort&sortDirection=$sortDirection";
 
 
   static String getEducationLevel(String userId) => "$baseUrl/users/profile/education?userId=$userId";

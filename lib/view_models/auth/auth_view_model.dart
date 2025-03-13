@@ -15,11 +15,11 @@ class AuthViewModel extends ChangeNotifier {
   String? get errorMessage => _response.status == Status.error ? _response.message : null;
   bool get isCompleted => _response.status == Status.completed;
 
+
   Future<void> login(String code) async {
     try {
       _response = ApiResponse.loading();
       notifyListeners();
-
       await authRepository.loginWithCode(code);
 
       _response = ApiResponse.completed("Login success");
