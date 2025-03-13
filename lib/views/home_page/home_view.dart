@@ -9,7 +9,7 @@ import 'package:sabeel/shared_widget/bottom_bar.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/views/daily_check_in/daily_check_in_screen.dart';
 import 'package:sabeel/views/home_page/widgets/misson_widget.dart';
-import 'package:sabeel/views/home_page/widgets/stepper_widget.dart';
+import 'package:sabeel/views/home_page/widgets/circular_progress_widget.dart';
 import 'package:sabeel/views/profiling/profiling_page.dart';
 import 'package:sabeel/views/programme/opportunity/emploi/home_job_card.dart';
 import 'package:sabeel/views/programme/opportunity/formation/home_training_card.dart';
@@ -175,7 +175,7 @@ class HomeContent extends StatelessWidget {
           children: [
             SizedBox(height: 16.0),
             //DailyCheckInCard(),
-            StepperWidget(),
+            CircularProgressWidget(),
             SizedBox(height: 16.0),
             MissionWidget(),
             SizedBox(height: 16.0),

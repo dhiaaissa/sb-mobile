@@ -7,14 +7,14 @@ import '../../../consts/colors.dart';
 import '../../../consts/styles.dart';
 import '../../../languages/language.dart';
 
-class StepperWidget extends StatefulWidget {
-  const StepperWidget({super.key});
+class CircularProgressWidget extends StatefulWidget {
+  const CircularProgressWidget({super.key});
 
   @override
-  State<StepperWidget> createState() => _StepperWidgetState();
+  State<CircularProgressWidget> createState() => _CircularProgressWidgetState();
 }
 
-class _StepperWidgetState extends State<StepperWidget> {
+class _CircularProgressWidgetState extends State<CircularProgressWidget> {
   @override
   Widget build(BuildContext context) {
     return  Container(
