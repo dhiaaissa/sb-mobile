@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
-import 'package:sabeel/views/programme/resources/communication/details_com_screen.dart';
+import 'package:sabeel/views/programme/resources/social_support/details_com_screen.dart';
 
 class CommunicationCard extends StatelessWidget {
   final String title;

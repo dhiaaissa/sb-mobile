@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
-import 'package:sabeel/views/programme/resources/soutien_psychologique/detail_psy_screen.dart';
+import 'package:sabeel/views/programme/resources/psychological_support/detail_psy_screen.dart';
 
 class Psychologiecard extends StatelessWidget {
   final String title;

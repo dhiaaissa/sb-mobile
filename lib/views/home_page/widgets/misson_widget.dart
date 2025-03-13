@@ -8,7 +8,7 @@ import 'package:sabeel/utils/size_utils.dart';
 import '../../../languages/language.dart';
 import '../../../shared_widget/trainingCard.dart';
 import '../../daily_check_in/daily_check_in_screen.dart';
-import '../../programme/opportunity/formation/formation_screen.dart';
+import '../../programme/opportunity/formation/home_training_card.dart';
 
 class MissionWidget extends StatefulWidget {
   const MissionWidget({super.key});

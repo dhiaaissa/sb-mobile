@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sabeel/data/remote/ApiResponse.dart';
-import 'package:sabeel/repositories/profiling/profiling_repository.dart';
+import 'package:sabeel/repositories/profiling_repo/profiling_repository.dart';
 
 class ProfilingViewModel extends ChangeNotifier {
   final ProfilingRepository repository;

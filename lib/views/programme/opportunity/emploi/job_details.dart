@@ -3,47 +3,16 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:nb_utils/nb_utils.dart';
+import 'package:sabeel/models/jobModels/JobOfferModel.dart';
 import 'dart:math' as math;
 import '../../../../consts/colors.dart';
 import '../../../../consts/styles.dart';
+import '../../../../models/jobModels/jobOfferContentModel.dart';
 
 class JobDetails extends StatefulWidget {
-  final String resourceType;
-  final String points;
-  final String name;
-  final String description;
-  final String target;
-  final String accessMethod;
-  final String contact;
-  final String address;
-  final String region;
-  final String phone;
-  final String email;
-  final String specialty;
-  final String pricing;
-  final String services;
-  final String eventType;
-  final String organizer;
-  final String eventDate;
+  final JobOfferContentModel? jobDetails;
   const JobDetails({
-    super.key,
-    required this.resourceType,
-    required this.points,
-    required this.name,
-    required this.description,
-    required this.target,
-    required this.accessMethod,
-    required this.contact,
-    required this.address,
-    required this.region,
-    required this.phone,
-    required this.email,
-    required this.specialty,
-    required this.pricing,
-    required this.services,
-    required this.eventType,
-    required this.organizer,
-    required this.eventDate,
+    super.key, required this.jobDetails,
   });
 
   @override
@@ -51,6 +20,21 @@ class JobDetails extends StatefulWidget {
 }
 
 class _JobDetailsState extends State<JobDetails> {
+  String? targetAudience;
+  String? employmentType;
+  String? category;
+  String? diplomaType;
+  bool hideArtist = true;
+
+  @override
+  void initState() {
+    print("missingUserData : ${widget.jobDetails!.missingUserData}");
+    setTargetAudience();
+    setEmploymentType();
+    setCategory();
+    setDiplomaType();
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return Directionality(
@@ -88,14 +72,14 @@ class _JobDetailsState extends State<JobDetails> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "بائع",
+                "${widget.jobDetails!.jobOffer.title}",
                 style: AppStyles.label_style_w6_16(neutral900),
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "عرض عمل مباشر / دوام كامل",
+                    "${employmentType}",
                     style: AppStyles.label_style_w4_14(neutral900),
                   ),
                   Row(
@@ -119,7 +103,7 @@ class _JobDetailsState extends State<JobDetails> {
                         width: 4,
                       ),
                       Text(
-                        "200",
+                        "${widget.jobDetails!.jobOffer.score}",
                         style: AppStyles.label_style_w6_16(neutral900),
                       ),
                     ],
@@ -144,7 +128,7 @@ class _JobDetailsState extends State<JobDetails> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            "نسبة المطابقة: %80",
+                            "نسبة المطابقة: %${widget.jobDetails!.matchingScore}",
                             style: AppStyles.label_style_w6_14(light_green),
                             textAlign: TextAlign.center,
                           ),
@@ -154,6 +138,7 @@ class _JobDetailsState extends State<JobDetails> {
                   ],
                 ),
               ),
+            widget.jobDetails!.missingUserData == null ||  widget.jobDetails!.missingUserData!.isEmpty ? Container():
               Container(
                 margin: const EdgeInsets.only(bottom: 16, top: 16),
                 padding: const EdgeInsets.all(12),
@@ -192,11 +177,10 @@ class _JobDetailsState extends State<JobDetails> {
 
               // More spacing
               const SizedBox(height: 16),
-
               // Additional framed rows
-              _buildFramedRow("الشهادة المطلوبة", "CAP"),
-              _buildFramedRow("المجال", "محاسب"),
-              _buildFramedRow("الهدف", "رجل"),
+              _buildFramedRow("الشهادة المطلوبة", diplomaType!),
+              _buildFramedRow("المجال", widget.jobDetails!.jobOffer.domain!),
+              _buildFramedRow("الجنس المطلوب", targetAudience!),
 
               const SizedBox(height: 16),
 
@@ -222,7 +206,7 @@ class _JobDetailsState extends State<JobDetails> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      widget.description,
+                    widget.jobDetails!.jobOffer.description!,
                       style: AppStyles.label_style_w5_14(neutral800)
                           .copyWith(height: 1.5),
                       textAlign: TextAlign.right,
@@ -264,12 +248,24 @@ class _JobDetailsState extends State<JobDetails> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          "حول المبدع",
-          style: AppStyles.label_style_w6_16(neutral900),
-          textAlign: TextAlign.center,
-        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "حول المبدع",
+              style: AppStyles.label_style_w6_16(neutral900),
+              textAlign: TextAlign.center,
+            ),
+            hideArtist ? Icon(Icons.keyboard_arrow_down):
+            Icon(Icons.keyboard_arrow_up)
+          ],
+        ).onTap((){
+          setState(() {
+            hideArtist = !hideArtist;
+          });
+        }),
         const SizedBox(height: 8),
+        hideArtist ? Container():
         Container(
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.all(12),
@@ -302,34 +298,20 @@ class _JobDetailsState extends State<JobDetails> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    "يوبيسوفت - المملكة",
+                    widget.jobDetails!.jobOffer.partner!.contactName!,
                     style: AppStyles.label_style_w6_16(neutral900),
                     textAlign: TextAlign.right,
                   ),
                 ],
               ),
               const SizedBox(height: 6),
-              Row(
-                children: [
-                  SvgPicture.asset("assets/svg_icons/location_grey.svg"),
-                  const SizedBox(width: 8),
-                  Text(
-                    "نابل، المعمورة",
-                    style: AppStyles.label_style_w4_14(neutral600),
-                    textAlign: TextAlign.right,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Text("استوديو تطوير الألعاب",style: AppStyles.label_style_w6_14(neutral900),),
-              const SizedBox(height: 16),
-              Text(
-                "استوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاب",
-                style: AppStyles.label_style_w5_14(neutral800)
-                    .copyWith(height: 1.5),
+              Text("${widget.jobDetails!.jobOffer.partner!.location!.state}",
+                style: AppStyles.label_style_w4_14(neutral600),
                 textAlign: TextAlign.right,
               ),
-              const SizedBox(height: 19),
+              const SizedBox(height: 16),
+              _buildFramedRow("فئة المنظمة", category!),
+              _buildFramedRowExpanded("الموقع","${widget.jobDetails!.jobOffer.partner!.location!.address!}, ${widget.jobDetails!.jobOffer.partner!.location!.city } , ${widget.jobDetails!.jobOffer.partner!.location!.state} "),
             ],
           ),
         ),
@@ -380,5 +362,122 @@ class _JobDetailsState extends State<JobDetails> {
         ],
       ),
     );
+  }
+  Widget _buildFramedRowExpanded(String label, String value,
+      {bool isPointsRow = false}) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+      decoration: BoxDecoration(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: const Color(0xFFD5D3FA),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          // Right side: label
+          Text(
+            label,
+            style: AppStyles.label_style_w7_30(neutral900),
+            textAlign: TextAlign.right,
+          ),
+          Expanded(
+            flex: 50
+            ,child: Row(
+            children: [
+              Flexible(
+                flex: 2
+                ,child: Text(
+                value,
+                style: AppStyles.label_style_w5_31(neutral600),
+                textAlign: TextAlign.left,
+              ),
+              ),
+              if (isPointsRow && int.tryParse(value) != null) ...[
+                const SizedBox(width: 8),
+                const Icon(Icons.star, color: Colors.amber, size: 18),
+                const SizedBox(width: 6),
+                Text(
+                  "(- $value) ناقصك",
+                  style: AppStyles.label_style_w7_14(Colors.red),
+                ),
+              ],
+            ],
+          ),
+          ),
+        ],
+      ),
+    );
+  }
+  void setTargetAudience() {
+    switch (widget.jobDetails!.jobOffer.targetAudience) {
+      case "MALE":
+        targetAudience =  "ذكر";
+        break;
+      case "FEMALE":
+        targetAudience =  "أنثى";
+        break;
+      case "BOTH":
+        targetAudience =  "كلا الجنسين";
+        break;
+      default:
+        targetAudience =  "غير محدد";
+    }
+  }
+  void setEmploymentType() {
+    switch (widget.jobDetails!.jobOffer.employmentType) {
+      case "FULL_TIME":
+        employmentType = "دوام كامل" ;
+        break;
+      case "PART_TIME":
+        employmentType = "دوام جزئي";
+        break;
+      case "SEASONAL":
+        employmentType = "عمل موسمي";
+        break;
+      default:
+        employmentType = "غير محدد";
+    }
+  }
+
+  void setCategory() {
+    switch (widget.jobDetails!.jobOffer.partner!.category) {
+      case "PUBLIC":
+        category = "قطاع عمومي" ;
+        break;
+      case "PRIVATE":
+        category = "قطاع خاص ";
+        break;
+      default:
+        category = "غير محدد";
+    }
+  }
+  void setDiplomaType() {
+    switch (widget.jobDetails!.jobOffer.requiredDiploma) {
+      case "NONE":
+        diplomaType = "لا درجة" ;
+        break;
+      case "MASTER":
+        diplomaType = "ماجستير";
+        break;
+      case "BACHELOR":
+        diplomaType = "بكالوريا ";
+        break;
+      case "BTP":
+        diplomaType = "BTP";
+        break;
+      case "BTS":
+        diplomaType = "BTS";
+        break;
+      case "PHD":
+        diplomaType = "دكتوراه";
+        break;
+      default:
+        diplomaType = "غير محدد";
+    }
   }
 }

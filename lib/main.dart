@@ -1,39 +1,72 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
-import 'package:sabeel/repositories/code_pin/code_pin_repository_impl.dart';
+import 'package:sabeel/data/local/shared_preferences.dart';
+import 'package:sabeel/data/remote/auth_remote_data_source.dart';
+import 'package:sabeel/repositories/auth_repo/auth_repository_impl.dart';
+import 'package:sabeel/repositories/code_pin_repo/code_pin_repository_impl.dart';
 import 'package:sabeel/repositories/job_offer_repo/job_offer_imp.dart';
-import 'package:sabeel/repositories/job_offer_repo/job_offer_repo.dart';
-import 'package:sabeel/repositories/profiling/profiling_repository_impl.dart';
+import 'package:sabeel/repositories/profiling_repo/profiling_repository_impl.dart';
+import 'package:sabeel/repositories/social_support_repo/social_support_repository.dart';
+import 'package:sabeel/repositories/social_support_repo/social_support_repository_impl.dart';
 import 'package:sabeel/repositories/training_repo/training_repo_imp.dart';
+import 'package:sabeel/repositories/user_repo/user_repository.dart';
 import 'package:sabeel/routes/route_manager.dart';
+import 'package:sabeel/view_models/auth/auth_view_model.dart';
 import 'package:sabeel/view_models/code_pin/code_pin_view_model.dart';
 import 'package:sabeel/view_models/jobOffers/job_offer_vm.dart';
 import 'package:sabeel/view_models/profiling/profiling_view_model.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:sabeel/view_models/social_support/social_support_vm.dart';
 import 'package:sabeel/view_models/training/training_vm.dart';
+import 'package:sabeel/view_models/user/user_view_model.dart';
 
-import 'data/local/shared_preferences.dart';
 import 'languages/appLocalizationDelegate.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize GlobalPreferences
   await GlobalPreferences().init();
+
+  // Debug: retrieve and print token if it exists
+  String? token = await GlobalPreferences().getToken();
+  debugPrint(" Token in main.dart: $token");
+
+  // Load environment variables
   await dotenv.load(fileName: ".env");
+
+  final dio = Dio();
+  final authRemote = AuthRemoteDataSource(dio);
+
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => CodePinViewModel(CodePinRepositoryImpl())),
-        ChangeNotifierProvider(create: (_) => ProfilingViewModel(ProfilingImpl())),
-        ChangeNotifierProvider(create: (_) => TrainingVM(trainingRepo: TrainingRepoIMP())),
-        ChangeNotifierProvider(create: (_) => JobOfferVM(jobOfferRepo: JobOfferIMP())),
+        ChangeNotifierProvider(
+            create: (_) => CodePinViewModel(CodePinRepositoryImpl())),
+        ChangeNotifierProvider(
+            create: (_) => ProfilingViewModel(ProfilingImpl())),
+        ChangeNotifierProvider(
+            create: (_) => TrainingVM(trainingRepo: TrainingRepoIMP())),
+        ChangeNotifierProvider(
+            create: (_) => JobOfferVM(jobOfferRepo: JobOfferIMP())),
+        ChangeNotifierProvider(
+            create: (_) => UserViewModel(UserRepositoryImpl())),
+        ChangeNotifierProvider(
+            create: (_) =>
+                AuthViewModel(authRepository: AuthRepositoryImpl(remote: authRemote))),
+        ChangeNotifierProvider(
+          create: (_) => SocialSupportViewModel(SocialSupportRepositoryImpl()),
+        ),
 
       ],
       child: const MyApp(),
     ),
   );
 }
+
 class MyApp extends StatefulWidget {
   static GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -43,12 +76,12 @@ class MyApp extends StatefulWidget {
   }
 
   const MyApp({Key? key}) : super(key: key);
+
   @override
   MyAppState createState() => MyAppState();
 }
 
 class MyAppState extends State<MyApp> {
-
   Locale? _locale;
 
   // Function to change locale
@@ -59,7 +92,7 @@ class MyAppState extends State<MyApp> {
   }
 
   @override
-  void didChangeDependencies() async {
+  void didChangeDependencies() {
     GlobalPreferences().getLocale().then((locale) {
       setState(() {
         _locale = locale;
@@ -77,7 +110,7 @@ class MyAppState extends State<MyApp> {
       supportedLocales: const [
         Locale('en', ''), // English
         Locale('fr', ''),  // French
-        Locale("ar"), //arabic
+        Locale("ar"),      // Arabic
       ],
       localizationsDelegates: const [
         AppLocalizationsDelegate(), // Custom localization delegate

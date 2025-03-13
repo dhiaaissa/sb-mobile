@@ -6,44 +6,13 @@ import 'package:nb_utils/nb_utils.dart';
 import 'dart:math' as math;
 import '../../../../consts/colors.dart';
 import '../../../../consts/styles.dart';
+import '../../../../models/trainingModels/trainingContentModel.dart';
+import '../../../../models/trainingModels/trainingModel.dart';
 
 class FormationDetails extends StatefulWidget {
-  final String resourceType;
-  final String points;
-  final String name;
-  final String description;
-  final String target;
-  final String accessMethod;
-  final String contact;
-  final String address;
-  final String region;
-  final String phone;
-  final String email;
-  final String specialty;
-  final String pricing;
-  final String services;
-  final String eventType;
-  final String organizer;
-  final String eventDate;
+  final TrainingContent trainingDetails;
   const FormationDetails({
-    super.key,
-    required this.resourceType,
-    required this.points,
-    required this.name,
-    required this.description,
-    required this.target,
-    required this.accessMethod,
-    required this.contact,
-    required this.address,
-    required this.region,
-    required this.phone,
-    required this.email,
-    required this.specialty,
-    required this.pricing,
-    required this.services,
-    required this.eventType,
-    required this.organizer,
-    required this.eventDate,
+    super.key, required this.trainingDetails,
   });
 
   @override
@@ -51,6 +20,23 @@ class FormationDetails extends StatefulWidget {
 }
 
 class _JobDetailsState extends State<FormationDetails> {
+
+  String? targetAudience;
+  String? category;
+  String? diplomaType;
+  String? employmentType;
+  String? cost;
+  bool hideArtist = true;
+
+  @override
+  void initState() {
+    super.initState();
+    setTargetAudience();
+    setEmploymentType();
+    setCategory();
+    setDiplomaType();
+    setCostType();
+  }
   @override
   Widget build(BuildContext context) {
     return Directionality(
@@ -87,16 +73,19 @@ class _JobDetailsState extends State<FormationDetails> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                "بداية جديدة",
-                style: AppStyles.label_style_w6_16(neutral900),
-              ),
+
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "دورة تكوينية",
-                    style: AppStyles.label_style_w4_14(neutral900),
+                    "دورة تكوينية:",
+                    style: AppStyles.label_style_w6_16(neutral900),
+                  ),
+                  Flexible(
+                    child: Text(
+                      "${widget.trainingDetails.training!.title!}",
+                      textAlign: TextAlign.left,
+                      style: AppStyles.label_style_w4_14(neutral900),
+                    ),
                   ),
                   /*Row(
                     children: [
@@ -126,82 +115,16 @@ class _JobDetailsState extends State<FormationDetails> {
                   )*/
                 ],
               ),
-              Center(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: MediaQuery.sizeOf(context).width,
-                      margin: const EdgeInsets.only(bottom: 16, top: 16),
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: light_grey_color,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            "نسبة المطابقة: %80",
-                            style: AppStyles.label_style_w6_14(primary500),
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                margin: const EdgeInsets.only(bottom: 16, top: 16),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: light_grey_color,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "ملفك الشخصي غير مكتمل! أضف معلوماتك لتتمكن من التقديم.",
-                      style: AppStyles.label_style_w7_30(neutral900),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 12),
-                    GestureDetector(
-                      onTap: () {},
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        decoration: BoxDecoration(
-                          color: light_purple_color,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          'أكمل ملف التعريف الخاص بي',
-                          style: AppStyles.label_style_w7_30(primary500),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
               // More spacing
               const SizedBox(height: 16),
-
               // Additional framed rows
-              _buildFramedRow("الشهادة المطلوبة", "CAP"),
-              _buildFramedRow("المجال", "محاسب"),
-              _buildFramedRow("الهدف", "رجل"),
-              _buildFramedRow("وضع الوصول", "مجانا"),
-              _buildFramedRow("تاريخ البدء", "YYYY-MM-DD"),
-              _buildFramedRow("المدة", "15 يوم"),
-              _buildFramedRow("الموقع", "رقم المبنى، اسم الشارع، الرمز البريدي"),
-              _buildFramedRow("المعايير المطلوبة", "لا يوجد معايير"),
+              _buildFramedRow("المجال", widget.trainingDetails.training!.domain!),
+              _buildFramedRow("الهدف", targetAudience!),
+              _buildFramedRow("وضع الوصول", cost!),
+              _buildFramedRow("تاريخ البدء", widget.trainingDetails.training!.startDate!),
+              _buildFramedRow("المدة", " ${widget.trainingDetails.training!.durationInDays!.toString()} يوم"),
+              _buildFramedRowExpanded("الموقع", "${widget.trainingDetails.training!.location!.address!} , ${widget.trainingDetails.training!.location!.city},${widget.trainingDetails.training!.location!.country }"),
+              _buildFramedRow("المعايير المطلوبة", diplomaType!),
 
               const SizedBox(height: 16),
 
@@ -227,7 +150,7 @@ class _JobDetailsState extends State<FormationDetails> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      widget.description,
+                     widget.trainingDetails.training!.description!,
                       style: AppStyles.label_style_w5_14(neutral800)
                           .copyWith(height: 1.5),
                       textAlign: TextAlign.right,
@@ -238,6 +161,7 @@ class _JobDetailsState extends State<FormationDetails> {
               ),
 
               const SizedBox(height: 20),
+
               aboutTheArtist(),
 
               // Share Button
@@ -269,12 +193,24 @@ class _JobDetailsState extends State<FormationDetails> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          "حول المبدع",
-          style: AppStyles.label_style_w6_16(neutral900),
-          textAlign: TextAlign.center,
-        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "حول المبدع",
+              style: AppStyles.label_style_w6_16(neutral900),
+              textAlign: TextAlign.center,
+            ),
+            hideArtist ? Icon(Icons.keyboard_arrow_down):
+            Icon(Icons.keyboard_arrow_up)
+          ],
+        ).onTap((){
+        setState(() {
+          hideArtist = !hideArtist;
+        });
+        }),
         const SizedBox(height: 8),
+        hideArtist ? Container():
         Container(
           margin: const EdgeInsets.only(bottom: 12),
           padding: const EdgeInsets.all(12),
@@ -307,41 +243,26 @@ class _JobDetailsState extends State<FormationDetails> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    "يوبيسوفت - المملكة",
+                    widget.trainingDetails.training!.partner!.contactName!,
                     style: AppStyles.label_style_w6_16(neutral900),
                     textAlign: TextAlign.right,
                   ),
                 ],
               ),
               const SizedBox(height: 6),
-              Row(
-                children: [
-                  SvgPicture.asset("assets/svg_icons/location_grey.svg"),
-                  const SizedBox(width: 8),
-                  Text(
-                    "نابل، المعمورة",
-                    style: AppStyles.label_style_w4_14(neutral600),
-                    textAlign: TextAlign.right,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Text("استوديو تطوير الألعاب",style: AppStyles.label_style_w6_14(neutral900),),
-              const SizedBox(height: 16),
-              Text(
-                "استوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاباستوديو تطوير الألعاب",
-                style: AppStyles.label_style_w5_14(neutral800)
-                    .copyWith(height: 1.5),
+              Text("${widget.trainingDetails.training!.partner!.location!.state}",
+                style: AppStyles.label_style_w4_14(neutral600),
                 textAlign: TextAlign.right,
               ),
-              const SizedBox(height: 19),
+              const SizedBox(height: 16),
+              _buildFramedRow("فئة المنظمة", category!),
+              _buildFramedRowExpanded("الموقع","${widget.trainingDetails.training!.partner!.location!.address!}, ${widget.trainingDetails.training!.partner!.location!.city } , ${widget.trainingDetails.training!.partner!.location!.state} "),
             ],
           ),
         ),
       ],
     );
   }
-
   Widget _buildFramedRow(String label, String value,
       {bool isPointsRow = false}) {
     return Container(
@@ -385,5 +306,140 @@ class _JobDetailsState extends State<FormationDetails> {
         ],
       ),
     );
+  }
+
+  Widget _buildFramedRowExpanded(String label, String value,
+      {bool isPointsRow = false}) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+      decoration: BoxDecoration(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: const Color(0xFFD5D3FA),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          // Right side: label
+          Flexible(
+        flex: 1
+        ,child: Text(
+              label,
+              style: AppStyles.label_style_w7_30(neutral900),
+              textAlign: TextAlign.right,
+            ),
+          ),
+          Expanded(
+            flex: 1
+            ,child: Row(
+            children: [
+              Flexible(
+                flex: 1
+                ,child: Text(
+                value,
+                style: AppStyles.label_style_w5_31(neutral600),
+                textAlign: TextAlign.left,
+              ),
+              ),
+              if (isPointsRow && int.tryParse(value) != null) ...[
+                const SizedBox(width: 8),
+                const Icon(Icons.star, color: Colors.amber, size: 18),
+                const SizedBox(width: 6),
+                Text(
+                  "(- $value) ناقصك",
+                  style: AppStyles.label_style_w7_14(Colors.red),
+                ),
+              ],
+            ],
+          ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void setTargetAudience() {
+    switch (widget.trainingDetails.training!.targetAudience) {
+      case "MALE":
+        targetAudience =  "ذكر";
+        break;
+      case "FEMALE":
+        targetAudience =  "أنثى";
+        break;
+      case "BOTH":
+        targetAudience =  "كلا الجنسين";
+        break;
+      default:
+        targetAudience =  "غير محدد";
+    }
+  }
+  void setEmploymentType() {
+    switch (widget.trainingDetails.training!.employmentType) {
+      case "FULL_TIME":
+        employmentType = "دوام كامل" ;
+        break;
+      case "PART_TIME":
+        employmentType = "دوام جزئي";
+        break;
+      case "SEASONAL":
+        employmentType = "عمل موسمي";
+        break;
+      default:
+        employmentType = "غير محدد";
+    }
+  }
+
+  void setCategory() {
+    switch (widget.trainingDetails.training!.partner!.category) {
+      case "PUBLIC":
+        category = "قطاع عمومي" ;
+        break;
+      case "PRIVATE":
+        category = "قطاع خاص ";
+        break;
+      default:
+        category = "غير محدد";
+    }
+  }
+  void setDiplomaType() {
+    switch (widget.trainingDetails.training!.requirement) {
+      case "NONE":
+        diplomaType = "لا درجة" ;
+        break;
+      case "MASTER":
+        diplomaType = "ماجستير";
+        break;
+      case "BACHELOR":
+        diplomaType = "بكالوريا ";
+        break;
+      case "BTP":
+        diplomaType = "BTP";
+        break;
+      case "BTS":
+        diplomaType = "BTS";
+        break;
+      case "PHD":
+        diplomaType = "دكتوراه";
+        break;
+      default:
+        diplomaType = "غير محدد";
+    }
+  }
+
+  void setCostType() {
+    switch ( widget.trainingDetails.training!.cost!) {
+      case "FREE":
+        cost = "مجانا" ;
+        break;
+      case "PAID":
+        cost = "بمقابل";
+        break;
+      default:
+        cost = "غير محدد";
+    }
   }
 }
