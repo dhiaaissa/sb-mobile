@@ -43,15 +43,19 @@ class GlobalPreferences {
     await _prefs?.setDouble(_keyLng, lng);
   }
 
-  Future<double?> getLat() async {
-    return _prefs?.getDouble(_keyLat);
+  double? getLat()  {
+    SharedPreferences? prefs = GlobalPreferences().prefs;
+    return prefs!.getDouble(_keyLat)!;
   }
-
   /// Retrieves the stored longitude
-  Future<double?> getLng() async {
-    return _prefs?.getDouble(_keyLng);
+  double? getLng()  {
+    SharedPreferences? prefs = GlobalPreferences().prefs;
+    return prefs!.getDouble(_keyLng)!;
   }
-
+  String? getFullName() {
+    SharedPreferences? prefs = GlobalPreferences().prefs;
+    return prefs?.getString('fullName');
+  }
 
 
   /// retrieves the stored user id

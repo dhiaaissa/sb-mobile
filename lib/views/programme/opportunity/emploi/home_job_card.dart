@@ -3,12 +3,13 @@ import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
-import 'package:sabeel/models/JobOfferModel.dart';
+import 'package:sabeel/data/local/shared_preferences.dart';
+import 'package:sabeel/models/jobModels/JobOfferModel.dart';
 import 'package:sabeel/shared_widget/jobCard.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/jobOffers/job_offer_vm.dart';
 import '../../../../data/remote/Status.dart';
-import '../../../../models/trainingModel.dart';
+import '../../../../models/jobModels/jobOfferModelPaginated.dart';
 import '../../../../shared_widget/formationCard.dart';
 import '../../../../view_models/training/training_vm.dart';
 import '../formation/formation_details.dart';
@@ -24,9 +25,35 @@ class EmploiCard extends StatefulWidget {
 
 class _EmploiCardState extends State<EmploiCard> {
 
+  Map<String,dynamic> queryParams= {};
+  bool matchWithCurrentLocation = true;
+
   @override
   void initState() {
     super.initState();
+    setQueryParamsAndGetJobs();
+  }
+
+  void setQueryParamsAndGetJobs(){
+    if (GlobalPreferences().getLng() == null  ||GlobalPreferences().getLat() == null){
+      matchWithCurrentLocation = false;
+      queryParams = {
+        "matchWithCurrentLocation" : matchWithCurrentLocation,
+        "distanceInKm" : 50,
+        "limit" :5,
+        "page" : 0,
+      };
+    }
+    else {
+      queryParams = {
+        "currentLatitude" : GlobalPreferences().getLat(),
+        "currentLongitude" : GlobalPreferences().getLng(),
+        "matchWithCurrentLocation" : matchWithCurrentLocation,
+        "distanceInKm" : 50,
+        "limit" :5,
+        "page" : 0,
+      };
+    }
     getAllJobsWithMatch();
   }
   @override
@@ -66,7 +93,7 @@ class _EmploiCardState extends State<EmploiCard> {
 
   void getAllJobsWithMatch() {
     Provider.of<JobOfferVM>(context, listen: false)
-        .getJobOffersWithMatch()
+        .getJobOffersWithMatch(queryParams)
         .then((response) {
     }).catchError((error) {});
   }
@@ -76,21 +103,21 @@ class _EmploiCardState extends State<EmploiCard> {
       if (response.status == Status.loading) {
         return Center(child: CircularProgressIndicator());
       } else if (response.status == Status.completed) {
-        List<JobOfferModel> jobs = response.data!;
+        JobOfferPaginationModel jobs = response.data!;
         return HorizontalList(
             spacing: 12.h,
             reverse: true,
-            itemCount: jobs.length,
+            itemCount: jobs.content!.length,
             itemBuilder: (context, index) {
               return Jobcard(
-                title: jobs[index].title!,
-                points: jobs[index].score!.toString(),
-                description: jobs[index].description!,
-                jobDetails: jobs[index],
+                title:  jobs.content![index].jobOffer.title!,
+                points:  jobs.content![index].jobOffer.score!.toString(),
+                description:  jobs.content![index].jobOffer.description!,
+                jobDetails:  jobs.content![index],
               ).onTap(() {
-                print(jobs[index].id);
+                print( jobs.content![index].jobOffer.id);
                 JobDetails(
-                  jobDetails: jobs[index],
+                  jobDetails:   jobs.content![index],
                 ).launch(context);
               });
             });

@@ -3,10 +3,12 @@ import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/models/trainingModels/trainingModelPaginated.dart';
 import 'package:sabeel/shared_widget/jobCard.dart';
 import 'package:sabeel/utils/size_utils.dart';
+import '../../../../data/local/shared_preferences.dart';
 import '../../../../data/remote/Status.dart';
-import '../../../../models/trainingModel.dart';
+import '../../../../models/trainingModels/trainingModel.dart';
 import '../../../../shared_widget/formationCard.dart';
 import '../../../../view_models/training/training_vm.dart';
 import 'formation_details.dart';
@@ -22,9 +24,34 @@ class HomeTrainingCard extends StatefulWidget {
 
 class _HomeTrainingCardState extends State<HomeTrainingCard> {
 
+  Map<String,dynamic> queryParams= {};
+  bool matchWithCurrentLocation = true;
   @override
   void initState() {
     super.initState();
+    setQueryParamsAndGetTrainings();
+  }
+
+  void setQueryParamsAndGetTrainings(){
+    if (GlobalPreferences().getLng() == null  ||GlobalPreferences().getLat() == null){
+      matchWithCurrentLocation = false;
+      queryParams = {
+        "matchWithCurrentLocation" : matchWithCurrentLocation,
+        "distanceInKm" : 50,
+        "limit" :5,
+        "page" : 0,
+      };
+    }
+    else {
+      queryParams = {
+        "currentLatitude" : GlobalPreferences().getLat(),
+        "currentLongitude" : GlobalPreferences().getLng(),
+        "matchWithCurrentLocation" : matchWithCurrentLocation,
+        "distanceInKm" : 50,
+        "limit" :5,
+        "page" : 0,
+      };
+    }
     getAllTrainingsWithMatch();
   }
   @override
@@ -64,7 +91,7 @@ class _HomeTrainingCardState extends State<HomeTrainingCard> {
 
   void getAllTrainingsWithMatch() {
     Provider.of<TrainingVM>(context, listen: false)
-        .getTrainingOffersWithMatch()
+        .getTrainingOffersWithMatch(queryParams)
         .then((response) {
     }).catchError((error) {});
   }
@@ -74,20 +101,20 @@ class _HomeTrainingCardState extends State<HomeTrainingCard> {
       if (response.status == Status.loading) {
         return Center(child: CircularProgressIndicator());
       } else if (response.status == Status.completed) {
-        List<TrainingModel> trainingList = response.data!;
+       TrainingModelPaginated trainingList = response.data!;
         return HorizontalList(
             spacing: 12.h,
             reverse: true,
-            itemCount: trainingList.length,
+            itemCount: trainingList.content!.length,
             itemBuilder: (context, index) {
               return FormationCard(
-                  title: trainingList[index].title ?? "",
-                  address: trainingList[index].location?.city! ?? "",
-                  sessionTime: trainingList[index].startDate!,
-                  trainingDetails: trainingList[index]
+                  title: trainingList.content![index].training!.title ?? "",
+                  address: trainingList.content![index].training!.location?.city! ?? "",
+                  sessionTime:trainingList.content![index].training!.startDate!,
+                  trainingDetails:trainingList.content![index]
               ).onTap(() {
-                print(trainingList[index].id);
-                FormationDetails(trainingDetails: trainingList[index],
+                print(trainingList.content![index].training!.id);
+                FormationDetails(trainingDetails: trainingList.content![index],
                 ).launch(context);
               });
             });

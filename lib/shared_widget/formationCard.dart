@@ -3,16 +3,17 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
-import 'package:sabeel/models/trainingModel.dart';
+import 'package:sabeel/models/trainingModels/trainingContentModel.dart';
 
 import '../languages/language.dart';
+import '../models/trainingModels/trainingModel.dart';
 import '../views/programme/opportunity/formation/formation_details.dart';
 
 class FormationCard extends StatelessWidget {
   final String title;
   final String address;
   final String sessionTime;
-  final TrainingModel? trainingDetails;
+  final TrainingContent? trainingDetails;
 
   const FormationCard({
     Key? key, required this.title, required this.address, required this.sessionTime, this.trainingDetails,
@@ -40,7 +41,7 @@ class FormationCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Text(
-                    trainingDetails!.partner!.contactName!,
+                    trainingDetails!.training!.partner!.contactName!,
                   style: AppStyles.label_style_w4_10(neutral900),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
