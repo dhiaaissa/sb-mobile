@@ -1,10 +1,9 @@
-import '../../models/trainingModel.dart';
-import '../../models/trainingModelPaginated.dart';
+import '../../models/trainingModels/trainingModel.dart';
+import '../../models/trainingModels/trainingModelPaginated.dart';
 
 abstract class TrainingRepo {
 
-  Future<TrainingModelPaginated> getAllTrainings(int page);
-  Future<List<TrainingModel>> getAllTrainingsWithMatch();
+  Future<TrainingModelPaginated> getAllTrainingsWithMatch(Map<String,dynamic> queryParams);
   Future<TrainingModel> getTrainingById(String id);
   Future<List<TrainingModel>> getAllTrainingsPaginated();
 }

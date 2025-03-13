@@ -3,13 +3,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:nb_utils/nb_utils.dart';
-import 'package:sabeel/models/JobOfferModel.dart';
+import 'package:sabeel/models/jobModels/JobOfferModel.dart';
 import 'dart:math' as math;
 import '../../../../consts/colors.dart';
 import '../../../../consts/styles.dart';
+import '../../../../models/jobModels/jobOfferContentModel.dart';
 
 class JobDetails extends StatefulWidget {
-  final JobOfferModel jobDetails;
+  final JobOfferContentModel? jobDetails;
   const JobDetails({
     super.key, required this.jobDetails,
   });
@@ -27,6 +28,7 @@ class _JobDetailsState extends State<JobDetails> {
 
   @override
   void initState() {
+    print("missingUserData : ${widget.jobDetails!.missingUserData}");
     setTargetAudience();
     setEmploymentType();
     setCategory();
@@ -70,7 +72,7 @@ class _JobDetailsState extends State<JobDetails> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "${widget.jobDetails.title}",
+                "${widget.jobDetails!.jobOffer.title}",
                 style: AppStyles.label_style_w6_16(neutral900),
               ),
               Row(
@@ -101,7 +103,7 @@ class _JobDetailsState extends State<JobDetails> {
                         width: 4,
                       ),
                       Text(
-                        "${widget.jobDetails.score}",
+                        "${widget.jobDetails!.jobOffer.score}",
                         style: AppStyles.label_style_w6_16(neutral900),
                       ),
                     ],
@@ -126,7 +128,7 @@ class _JobDetailsState extends State<JobDetails> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            "نسبة المطابقة: %80",
+                            "نسبة المطابقة: %${widget.jobDetails!.matchingScore}",
                             style: AppStyles.label_style_w6_14(light_green),
                             textAlign: TextAlign.center,
                           ),
@@ -136,6 +138,7 @@ class _JobDetailsState extends State<JobDetails> {
                   ],
                 ),
               ),
+            widget.jobDetails!.missingUserData == null ||  widget.jobDetails!.missingUserData!.isEmpty ? Container():
               Container(
                 margin: const EdgeInsets.only(bottom: 16, top: 16),
                 padding: const EdgeInsets.all(12),
@@ -176,7 +179,7 @@ class _JobDetailsState extends State<JobDetails> {
               const SizedBox(height: 16),
               // Additional framed rows
               _buildFramedRow("الشهادة المطلوبة", diplomaType!),
-              _buildFramedRow("المجال", widget.jobDetails.domain!),
+              _buildFramedRow("المجال", widget.jobDetails!.jobOffer.domain!),
               _buildFramedRow("الجنس المطلوب", targetAudience!),
 
               const SizedBox(height: 16),
@@ -203,7 +206,7 @@ class _JobDetailsState extends State<JobDetails> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                    widget.jobDetails.description!,
+                    widget.jobDetails!.jobOffer.description!,
                       style: AppStyles.label_style_w5_14(neutral800)
                           .copyWith(height: 1.5),
                       textAlign: TextAlign.right,
@@ -295,20 +298,20 @@ class _JobDetailsState extends State<JobDetails> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    widget.jobDetails.partner!.contactName!,
+                    widget.jobDetails!.jobOffer.partner!.contactName!,
                     style: AppStyles.label_style_w6_16(neutral900),
                     textAlign: TextAlign.right,
                   ),
                 ],
               ),
               const SizedBox(height: 6),
-              Text("${widget.jobDetails.partner!.location!.state}",
+              Text("${widget.jobDetails!.jobOffer.partner!.location!.state}",
                 style: AppStyles.label_style_w4_14(neutral600),
                 textAlign: TextAlign.right,
               ),
               const SizedBox(height: 16),
               _buildFramedRow("فئة المنظمة", category!),
-              _buildFramedRowExpanded("الموقع","${widget.jobDetails.partner!.location!.address!}, ${widget.jobDetails.partner!.location!.city } , ${widget.jobDetails.partner!.location!.state} "),
+              _buildFramedRowExpanded("الموقع","${widget.jobDetails!.jobOffer.partner!.location!.address!}, ${widget.jobDetails!.jobOffer.partner!.location!.city } , ${widget.jobDetails!.jobOffer.partner!.location!.state} "),
             ],
           ),
         ),
@@ -411,7 +414,7 @@ class _JobDetailsState extends State<JobDetails> {
     );
   }
   void setTargetAudience() {
-    switch (widget.jobDetails.targetAudience) {
+    switch (widget.jobDetails!.jobOffer.targetAudience) {
       case "MALE":
         targetAudience =  "ذكر";
         break;
@@ -426,7 +429,7 @@ class _JobDetailsState extends State<JobDetails> {
     }
   }
   void setEmploymentType() {
-    switch (widget.jobDetails.employmentType) {
+    switch (widget.jobDetails!.jobOffer.employmentType) {
       case "FULL_TIME":
         employmentType = "دوام كامل" ;
         break;
@@ -442,7 +445,7 @@ class _JobDetailsState extends State<JobDetails> {
   }
 
   void setCategory() {
-    switch (widget.jobDetails.partner!.category) {
+    switch (widget.jobDetails!.jobOffer.partner!.category) {
       case "PUBLIC":
         category = "قطاع عمومي" ;
         break;
@@ -454,7 +457,7 @@ class _JobDetailsState extends State<JobDetails> {
     }
   }
   void setDiplomaType() {
-    switch (widget.jobDetails.requiredDiploma) {
+    switch (widget.jobDetails!.jobOffer.requiredDiploma) {
       case "NONE":
         diplomaType = "لا درجة" ;
         break;

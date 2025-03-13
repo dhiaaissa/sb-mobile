@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
-import 'package:sabeel/models/JobOfferModel.dart';
+import 'package:sabeel/models/jobModels/JobOfferModel.dart';
 
+import '../models/jobModels/jobOfferContentModel.dart';
 import '../views/programme/opportunity/emploi/job_details.dart';
 class Jobcard extends StatelessWidget {
   final String title;
   final String? description;
   final String points;
-  final JobOfferModel? jobDetails;
+  final JobOfferContentModel? jobDetails;
 
   const Jobcard({
     Key? key,
@@ -43,7 +44,7 @@ class Jobcard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(24),
                   ),
                   child: Text(
-                      ' نسبة المطابقة: %80',
+                      '% نسبة المطابقة:${jobDetails!.matchingScore!}',
                       style: AppStyles.label_style_w7_10(light_green)
                   ),
                 ),
@@ -52,7 +53,7 @@ class Jobcard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Text(
-                    jobDetails!.partner!.contactName!,
+                    jobDetails!.jobOffer.partner!.contactName!,
                     style: AppStyles.label_style_w4_10(neutral900),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -62,7 +63,7 @@ class Jobcard extends StatelessWidget {
                 ],
               ),
               Text(
-                jobDetails!.location!.address!,
+                  jobDetails!.jobOffer.location!.address!,
                 style: AppStyles.label_style_w4_10(neutral300),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

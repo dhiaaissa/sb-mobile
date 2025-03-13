@@ -1,11 +1,10 @@
-import 'package:sabeel/models/JobOfferModel.dart';
+import 'package:sabeel/models/jobModels/JobOfferModel.dart';
 
-import '../../models/jobOfferModelPaginated.dart';
+import '../../models/jobModels/jobOfferModelPaginated.dart';
 
 abstract class JobOfferRepo {
-  Future<JobOfferPaginationModel> getAllJobOffers(int page);
-  Future<List<JobOfferModel>> getAllJobOffersWithMatch();
+  Future<JobOfferPaginationModel> getAllJobOffersWithMatch(
+      Map<String, dynamic> queryParams);
   Future<JobOfferModel> getTrainingById(String id);
   Future<List<JobOfferModel>> getAllTrainingsPaginated();
-
 }

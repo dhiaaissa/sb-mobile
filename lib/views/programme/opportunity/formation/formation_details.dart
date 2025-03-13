@@ -3,13 +3,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:nb_utils/nb_utils.dart';
-import 'package:sabeel/models/trainingModel.dart';
 import 'dart:math' as math;
 import '../../../../consts/colors.dart';
 import '../../../../consts/styles.dart';
+import '../../../../models/trainingModels/trainingContentModel.dart';
+import '../../../../models/trainingModels/trainingModel.dart';
 
 class FormationDetails extends StatefulWidget {
-  final TrainingModel trainingDetails;
+  final TrainingContent trainingDetails;
   const FormationDetails({
     super.key, required this.trainingDetails,
   });
@@ -81,7 +82,7 @@ class _JobDetailsState extends State<FormationDetails> {
                   ),
                   Flexible(
                     child: Text(
-                      "${widget.trainingDetails.title!}",
+                      "${widget.trainingDetails.training!.title!}",
                       textAlign: TextAlign.left,
                       style: AppStyles.label_style_w4_14(neutral900),
                     ),
@@ -117,12 +118,12 @@ class _JobDetailsState extends State<FormationDetails> {
               // More spacing
               const SizedBox(height: 16),
               // Additional framed rows
-              _buildFramedRow("المجال", widget.trainingDetails.domain!),
+              _buildFramedRow("المجال", widget.trainingDetails.training!.domain!),
               _buildFramedRow("الهدف", targetAudience!),
               _buildFramedRow("وضع الوصول", cost!),
-              _buildFramedRow("تاريخ البدء", widget.trainingDetails.startDate!),
-              _buildFramedRow("المدة", " ${widget.trainingDetails.durationInDays!.toString()} يوم"),
-              _buildFramedRowExpanded("الموقع", "${widget.trainingDetails.location!.address!} , ${widget.trainingDetails.location!.city},${widget.trainingDetails.location!.country }"),
+              _buildFramedRow("تاريخ البدء", widget.trainingDetails.training!.startDate!),
+              _buildFramedRow("المدة", " ${widget.trainingDetails.training!.durationInDays!.toString()} يوم"),
+              _buildFramedRowExpanded("الموقع", "${widget.trainingDetails.training!.location!.address!} , ${widget.trainingDetails.training!.location!.city},${widget.trainingDetails.training!.location!.country }"),
               _buildFramedRow("المعايير المطلوبة", diplomaType!),
 
               const SizedBox(height: 16),
@@ -149,7 +150,7 @@ class _JobDetailsState extends State<FormationDetails> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                     widget.trainingDetails.description!,
+                     widget.trainingDetails.training!.description!,
                       style: AppStyles.label_style_w5_14(neutral800)
                           .copyWith(height: 1.5),
                       textAlign: TextAlign.right,
@@ -242,20 +243,20 @@ class _JobDetailsState extends State<FormationDetails> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    widget.trainingDetails.partner!.contactName!,
+                    widget.trainingDetails.training!.partner!.contactName!,
                     style: AppStyles.label_style_w6_16(neutral900),
                     textAlign: TextAlign.right,
                   ),
                 ],
               ),
               const SizedBox(height: 6),
-              Text("${widget.trainingDetails.partner!.location!.state}",
+              Text("${widget.trainingDetails.training!.partner!.location!.state}",
                 style: AppStyles.label_style_w4_14(neutral600),
                 textAlign: TextAlign.right,
               ),
               const SizedBox(height: 16),
               _buildFramedRow("فئة المنظمة", category!),
-              _buildFramedRowExpanded("الموقع","${widget.trainingDetails.partner!.location!.address!}, ${widget.trainingDetails.partner!.location!.city } , ${widget.trainingDetails.partner!.location!.state} "),
+              _buildFramedRowExpanded("الموقع","${widget.trainingDetails.training!.partner!.location!.address!}, ${widget.trainingDetails.training!.partner!.location!.city } , ${widget.trainingDetails.training!.partner!.location!.state} "),
             ],
           ),
         ),
@@ -362,7 +363,7 @@ class _JobDetailsState extends State<FormationDetails> {
   }
 
   void setTargetAudience() {
-    switch (widget.trainingDetails.targetAudience) {
+    switch (widget.trainingDetails.training!.targetAudience) {
       case "MALE":
         targetAudience =  "ذكر";
         break;
@@ -377,7 +378,7 @@ class _JobDetailsState extends State<FormationDetails> {
     }
   }
   void setEmploymentType() {
-    switch (widget.trainingDetails.employmentType) {
+    switch (widget.trainingDetails.training!.employmentType) {
       case "FULL_TIME":
         employmentType = "دوام كامل" ;
         break;
@@ -393,7 +394,7 @@ class _JobDetailsState extends State<FormationDetails> {
   }
 
   void setCategory() {
-    switch (widget.trainingDetails.partner!.category) {
+    switch (widget.trainingDetails.training!.partner!.category) {
       case "PUBLIC":
         category = "قطاع عمومي" ;
         break;
@@ -405,7 +406,7 @@ class _JobDetailsState extends State<FormationDetails> {
     }
   }
   void setDiplomaType() {
-    switch (widget.trainingDetails.requirement) {
+    switch (widget.trainingDetails.training!.requirement) {
       case "NONE":
         diplomaType = "لا درجة" ;
         break;
@@ -430,7 +431,7 @@ class _JobDetailsState extends State<FormationDetails> {
   }
 
   void setCostType() {
-    switch ( widget.trainingDetails.cost!) {
+    switch ( widget.trainingDetails.training!.cost!) {
       case "FREE":
         cost = "مجانا" ;
         break;

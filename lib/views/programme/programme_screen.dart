@@ -4,8 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/data/remote/Status.dart';
-import 'package:sabeel/models/JobOfferModel.dart';
-import 'package:sabeel/models/trainingModel.dart';
+import 'package:sabeel/models/jobModels/JobOfferModel.dart';
+import 'package:sabeel/models/trainingModels/trainingContentModel.dart';
 import 'package:sabeel/shared_widget/jobCard.dart';
 import 'package:sabeel/shared_widget/shimmer_widget.dart';
 import 'package:sabeel/shared_widget/trainingCard.dart';
@@ -13,8 +13,10 @@ import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/jobOffers/job_offer_vm.dart';
 import 'package:sabeel/view_models/training/training_vm.dart';
 import 'package:sabeel/views/programme/opportunity/formation/formation_details.dart';
-import '../../models/jobOfferModelPaginated.dart';
-import '../../models/trainingModelPaginated.dart';
+import '../../data/local/shared_preferences.dart';
+import '../../models/jobModels/jobOfferContentModel.dart';
+import '../../models/trainingModels/trainingModel.dart';
+import '../../models/trainingModels/trainingModelPaginated.dart';
 import '../../shared_widget/formationCard.dart';
 import 'opportunity/emploi/job_details.dart';
 
@@ -33,14 +35,70 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
   bool _isLoading = false;
   final ScrollController _scrollController = ScrollController();
   final ScrollController _scrollControllerTrainings = ScrollController();
-  List<JobOfferModel> jobs = [];
-  List<TrainingModel> trainingOpps = [];
+  List<JobOfferContentModel> jobs = [];
+  List<TrainingContent> trainingOpps = [];
+  bool matchWithCurrentLocation = true;
+  Map<String,dynamic> queryParams = {};
+  Map<String,dynamic> queryParamsTraining = {};
   @override
   void initState() {
     super.initState();
     _scrollController.addListener(_scrollListener);
     _scrollControllerTrainings.addListener(_scrollListenerTrainings);
+    setQueryParamsAndGetJobs();
+    setQueryParamsAndGetTrainings();
+
+  }
+  void setQueryParamsAndGetJobs(){
+    if (GlobalPreferences().getLng() == null  ||GlobalPreferences().getLat() == null){
+      setState(() {
+        matchWithCurrentLocation = false;
+        queryParams = {
+          "matchWithCurrentLocation" : matchWithCurrentLocation,
+          "distanceInKm" : 50,
+          "limit" :6,
+          "page" : page,
+        };
+      });
+    }
+    else {
+      setState(() {
+        queryParams = {
+          "currentLatitude" : GlobalPreferences().getLat(),
+          "currentLongitude" : GlobalPreferences().getLng(),
+          "matchWithCurrentLocation" : matchWithCurrentLocation,
+          "distanceInKm" : 50,
+          "limit" :6,
+          "page" : page,
+        };
+      });
+    }
     getAllJobs();
+  }
+  void setQueryParamsAndGetTrainings(){
+    if (GlobalPreferences().getLng() == null  ||GlobalPreferences().getLat() == null){
+      setState(() {
+        matchWithCurrentLocation = false;
+        queryParamsTraining = {
+          "matchWithCurrentLocation" : matchWithCurrentLocation,
+          "distanceInKm" : 50,
+          "limit" :6,
+          "page" : pageTrainings,
+        };
+      });
+    }
+    else {
+      setState(() {
+        queryParamsTraining = {
+          "currentLatitude" : GlobalPreferences().getLat(),
+          "currentLongitude" : GlobalPreferences().getLng(),
+          "matchWithCurrentLocation" : matchWithCurrentLocation,
+          "distanceInKm" : 50,
+          "limit" :6,
+          "page" : pageTrainings,
+        };
+      });
+    }
     getAllTrainings();
   }
 
@@ -142,8 +200,8 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
           page++;
         });
         print("page ? $page");
-        print(isLastPage);
-        getAllJobs();
+        print("is last page ? $isLastPage");
+        setQueryParamsAndGetJobs();
       }
     }
   }
@@ -162,19 +220,23 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
         });
         print("page ? $pageTrainings");
         print(isLastPageTraining);
-        getAllTrainings();
+        setQueryParamsAndGetTrainings();
       }
     }
   }
   void getAllJobs() {
     Provider.of<JobOfferVM>(context, listen: false)
-        .getJobOffers(page)
+        .getJobOffersWithMatch(queryParams)
         .then((response) {
       setState(() {
         if (response.content != null && response.content!.isNotEmpty) {
           jobs.addAll(response.content!);
+          isLastPage = response.isLast ?? true;
         }
-        isLastPage = response.isLast ?? true;
+        else {
+          isLastPage = true;
+        }
+
         _isLoading = false;
       });
     }).catchError((error) {
@@ -187,7 +249,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
 
   void getAllTrainings() {
     Provider.of<TrainingVM>(context, listen: false)
-        .getTrainingOffers(pageTrainings)
+        .getTrainingOffersWithMatch(queryParamsTraining)
         .then((response) {
       setState(() {
         if (response.content != null && response.content!.isNotEmpty) {
@@ -195,6 +257,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
         }
         isLastPageTraining = response.isLast ?? true;
         _isLoading = false;
+
       });
     }).catchError((error) {
       setState(() {
@@ -206,8 +269,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
 
   Widget jobsTab() {
     return Consumer<JobOfferVM>(builder: (context, jobOfferVM, child) {
-      final response = jobOfferVM.jobOfferResponse;
-
+      final response = jobOfferVM.jobOfferResponseWithMatch;
       if (response.status == Status.loading && jobs.isEmpty) {
         return ShimmerWidget();
       } else if (response.status == Status.completed || jobs.isNotEmpty) {
@@ -224,9 +286,9 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
             itemCount: jobs.length, // Show a loading indicator at the end
             itemBuilder: (context, index) {
               return Jobcard(
-                title: jobs[index].title!,
-                points: jobs[index].score!.toString(),
-                description: jobs[index].description!,
+                title: jobs[index].jobOffer.title!,
+                points: jobs[index].jobOffer.score!.toString(),
+                description: jobs[index].jobOffer.description!,
                 jobDetails: jobs[index],
               ).onTap(() {
                 JobDetails(jobDetails: jobs[index]).launch(context);
@@ -240,7 +302,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
 
   Widget trainingTabs() {
     return Consumer<TrainingVM>(builder: (context, trainingVM, child) {
-      final response = trainingVM.trainingListResponse;
+      final response = trainingVM.trainingListWithMatchResponse;
       if (response.status == Status.loading || trainingOpps.isEmpty) {
         return ShimmerWidget();
       } else if (response.status == Status.completed ) {
@@ -260,12 +322,12 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> {
             itemCount: trainingOpps.length,
             itemBuilder: (context, index) {
               return FormationCard(
-                      title: trainingOpps[index].title ?? "",
-                      address: trainingOpps[index].location?.city! ?? "",
-                      sessionTime: trainingOpps[index].startDate!,
+                      title: trainingOpps[index].training!.title ?? "",
+                      address: trainingOpps[index].training!.location?.city! ?? "",
+                      sessionTime: trainingOpps[index].training!.startDate!,
                       trainingDetails: trainingOpps[index])
                   .onTap(() {
-                print(trainingOpps[index].id);
+                print(trainingOpps[index].training!.id);
                 FormationDetails(
                   trainingDetails: trainingOpps[index],
                 ).launch(context);

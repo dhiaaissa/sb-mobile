@@ -1,6 +1,7 @@
 import 'package:sabeel/models/partnerModel.dart';
 
-import 'locationModel.dart';
+import '../locationModel.dart';
+
 
 class TrainingModel {
   String? id;

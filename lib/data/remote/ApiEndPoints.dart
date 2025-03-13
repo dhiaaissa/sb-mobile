@@ -64,8 +64,7 @@ class ApiEndPoints {
   }) =>
       "$baseUrl/resources/page/financial-support?size=$size&search=$search&page=$page&sort=$sort&sortDirection=$sortDirection";
 
-
-  static String getAllJobOffers() => "$baseUrl/job-offers/page";
+  static String getAllJobOffers() => "$baseUrl/matching/job-offers";
   static String getAllTrainings() => "$baseUrl/trainings/page";
   static String getAllTrainingsWithMatch() => "$baseUrl/matching/trainings";
   static String getAllJobsWithMatch() => "$baseUrl/matching/job-offers";
