@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sabeel/consts/colors.dart';
+import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/utils/size_utils.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -40,8 +41,9 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller.forward();
 
-    Future.delayed(const Duration(seconds: 5), () {
-      Navigator.pushReplacementNamed(context, '/onboarding');
+    Future.delayed(const Duration(seconds: 2), () async {
+
+        Navigator.pushReplacementNamed(context, '/onboarding');
     });
   }
 

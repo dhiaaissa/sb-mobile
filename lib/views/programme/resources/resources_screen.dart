@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/utils/size_utils.dart';
-import 'package:sabeel/views/programme/resources/communication/communication_tab.dart';
+import 'package:sabeel/views/programme/resources/financial_support/soutien_financier_tab.dart';
 import 'package:sabeel/views/programme/resources/incitation/incitation_tab.dart';
-import 'package:sabeel/views/programme/resources/soutien_financier/soutien_financier_tab.dart';
-import 'package:sabeel/views/programme/resources/soutien_psychologique/soutien_psychologique_tab.dart';
+import 'package:sabeel/views/programme/resources/psychological_support/soutien_psychologique_tab.dart';
+import 'package:sabeel/views/programme/resources/social_support/communication_tab.dart';
 
 class ResourcesScreen extends StatefulWidget {
   const ResourcesScreen({super.key});

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
-import 'package:sabeel/views/programme/resources/soutien_financier/details_finance_screen.dart';
+import 'package:sabeel/views/programme/resources/financial_support/details_finance_screen.dart';
 
 class Financecard extends StatelessWidget {
   final String title;

@@ -18,14 +18,17 @@ class LoginScreen extends StatelessWidget {
     final clientId = dotenv.env['CLIENT_ID']!;
     final redirectUri = dotenv.env['REDIRECT_URI']!;
 
-    final authUrl = Uri.parse('$keycloakBaseUrl/realms/Sabeel/protocol/openid-connect/auth')
-        .replace(queryParameters: {
+    final authUrl = Uri.parse(
+      '$keycloakBaseUrl/realms/Sabeel/protocol/openid-connect/auth',
+    ).replace(queryParameters: {
       'client_id': clientId,
       'redirect_uri': redirectUri,
       'response_type': 'code',
       'scope': 'openid profile email',
       'prompt': 'login',
     }).toString();
+
+    debugPrint("Auth URL: $authUrl");
 
     return Scaffold(
       appBar: AppBar(title: const Text('Login')),
@@ -35,15 +38,20 @@ class LoginScreen extends StatelessWidget {
             initialUrlRequest: URLRequest(url: WebUri(authUrl)),
             shouldOverrideUrlLoading: (controller, navAction) async {
               final url = navAction.request.url?.toString() ?? '';
+              debugPrint("Navigating to URL: $url");
               if (url.startsWith(redirectUri)) {
                 final code = Uri.parse(url).queryParameters['code'];
+                debugPrint("Authorization code received: $code");
                 if (code != null) {
                   await authViewModel.login(code);
+                  //final token = await authViewModel.getToken();
+                  //debugPrint("Token after login: $token");
 
                   if (authViewModel.errorMessage == null) {
                     final verifiedPin = codePinViewModel.verifiedPinCode;
                     if (verifiedPin != null) {
                       await authViewModel.linkPin(verifiedPin);
+                      debugPrint("Linked verified PIN: $verifiedPin");
                     } else {
                       debugPrint("No verified PIN found!");
                     }
