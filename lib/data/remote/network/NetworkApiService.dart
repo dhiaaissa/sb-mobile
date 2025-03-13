@@ -7,13 +7,21 @@ class NetworkApiService extends BaseApiService {
   final Dio _dio = Dio();
 
   @override
-  Future<dynamic> get(String url, {Map<String, String>? headers}) async {
+  Future<dynamic> get(String url, {Map<String, String>? headers, Map<String, dynamic>? queryParams}) async {
     try {
-      Response response = await _dio.get(url, options: Options(headers: headers));
+      queryParams ??= {};
+      Uri finalUri = Uri.parse(url).replace(queryParameters: queryParams.map((key, value) => MapEntry(key, value.toString())));
+      print("Final URL: $finalUri");
+      Response response = await _dio.get(
+        finalUri.toString(),
+        options: Options(headers: headers),
+      );
+
+     // print("Response: ${response.data}");
       return response.data;
     } catch (e) {
-      debugPrint(" API Error at $url: ${e.toString()}");
-      throw FetchDataException('Error occurred while fetching data');
+      print("Error: $e");
+      throw Exception("Failed to fetch data");
     }
   }
 
