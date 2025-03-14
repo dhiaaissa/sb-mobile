@@ -146,6 +146,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
               TabBar(
                 controller: _tabController,
                 indicatorColor: light_green,
+
                 labelColor: light_green,
                 unselectedLabelColor: neutral900,
                 indicatorSize: TabBarIndicatorSize.tab,
@@ -161,6 +162,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
                   padding:
                       EdgeInsets.symmetric(vertical: 32.v, horizontal: 20.h),
                   child: TabBarView(
+                    controller: _tabController,
                     children: [
                       SingleChildScrollView(
                         controller: _scrollControllerTrainings,

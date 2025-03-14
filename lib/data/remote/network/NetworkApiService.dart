@@ -27,15 +27,20 @@ class NetworkApiService extends BaseApiService {
 
 
   @override
-  Future<dynamic> post(String url, dynamic data, {Map<String, String>? headers}) async {
+  Future<dynamic> post(String url, dynamic data, {Map<String, String>? headers,Map<String, dynamic>? queryParams}) async {
     try {
+      queryParams ??= {};
+      Uri finalUri = Uri.parse(url).replace(queryParameters: queryParams.map((key, value) => MapEntry(key, value.toString())));
+      print("Final URL: $finalUri");
       Response response = await _dio.post(
-        url,
+        finalUri.toString(),
         data: data,
+        queryParameters: queryParams,
         options: Options(headers: headers),
       );
+      debugPrint(" API Response: ${response.statusCode}");
       debugPrint(" API Response: ${response.data}");
-      return response.data;
+      return response;
     } catch (e) {
       if (e is DioException) {
         debugPrint(" API Error at $url: ${e.message}");

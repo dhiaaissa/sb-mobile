@@ -69,6 +69,7 @@ class ApiEndPoints {
   static String getAllTrainingsWithMatch() => "$baseUrl/matching/trainings";
   static String getAllJobsWithMatch() => "$baseUrl/matching/job-offers";
   static String getTrainingById(String trainingId) => "$baseUrl/trainings/$trainingId";
+  static String logout() => "$baseUrl/auth/logout";
 
 
 

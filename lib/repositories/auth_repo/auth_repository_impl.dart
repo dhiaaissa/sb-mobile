@@ -5,13 +5,15 @@ import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/auth_remote_data_source.dart';
 import 'package:sabeel/data/remote/network/NetworkApiService.dart';
 
+import '../../data/remote/ApiEndPoints.dart';
+import '../../data/remote/network/BaseApiService.dart';
 import 'auth_repository.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource remote;
 
-  final NetworkApiService _apiService = NetworkApiService();
-
+  final BaseApiService _apiService = NetworkApiService();
+  final ApiEndPoints _apiEndPoints = ApiEndPoints();
 
   AuthRepositoryImpl({
     required this.remote,
@@ -51,5 +53,25 @@ class AuthRepositoryImpl implements AuthRepository {
     // Call the remote method to link the PIN code.
     await remote.linkPincodeToUser(pinCode, userId);
     debugPrint("PIN linking attempted with PIN: $pinCode");
+  }
+
+  @override
+  Future<int> logout() async {
+    try {
+      final String url = ApiEndPoints.logout();
+      String? userId =  GlobalPreferences().getUserId();
+      String? token = await GlobalPreferences().getToken();
+      final headers = {
+        'Authorization': 'Bearer $token',
+      };
+      Map<String,dynamic> queryParams = {
+        "id" : "${userId}"
+      };
+      final response = await _apiService.post(url,null,headers: headers,queryParams: queryParams);
+      return response.statusCode;
+    }catch(e) {
+      print(e);
+      return 500;
+    }
   }
 }

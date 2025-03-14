@@ -42,9 +42,10 @@ class _MultiFormPageState extends State<MultiFormPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
         elevation: 0,
-        leading: IconButton(
+        leading:isFirstStep ? Container(): IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
             if (isFirstStep) {
@@ -72,12 +73,9 @@ class _MultiFormPageState extends State<MultiFormPage> {
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, constraints) {
-                    return SingleChildScrollView(
-                      clipBehavior: Clip.none,
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                        child: steps[currentStep],
-                      ),
+                    return ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                      child: steps[currentStep],
                     );
                   },
                 ),

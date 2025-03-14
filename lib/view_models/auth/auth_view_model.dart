@@ -45,4 +45,16 @@ class AuthViewModel extends ChangeNotifier {
       notifyListeners();
     }
   }
+
+  Future<int> logout() async {
+    try {
+      int statusCode =  await authRepository.logout();
+      notifyListeners();
+      return statusCode;
+    }catch(e){
+      print(e);
+      return 500;
+    }
+
+  }
 }

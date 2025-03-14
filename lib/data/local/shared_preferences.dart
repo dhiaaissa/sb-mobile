@@ -60,7 +60,7 @@ class GlobalPreferences {
 
   /// retrieves the stored user id
   /// String? userId = await GlobalPreferences().getUserId();
-  Future<String?> getUserId() async {
+  String? getUserId()  {
     return _prefs?.getString(_keyUserId);
   }
 
