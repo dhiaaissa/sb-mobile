@@ -9,6 +9,7 @@ import 'package:sabeel/view_models/auth/auth_view_model.dart';
 
 import '../utils/toast_utils.dart';
 import '../views/auth/auth_page.dart';
+import '../views/home_page/home_view.dart';
 
 class DrawerNav extends StatefulWidget {
   @override
@@ -61,16 +62,19 @@ class _DrawerState extends State<DrawerNav> {
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Padding(
-            padding: const EdgeInsets.only(top: 80, right: 50),
+            padding: const EdgeInsets.only(top: 80, right: 50,left: 50),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Text(
-                  "مريم عيسى",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
+                Flexible(
+                  flex: 10,
+                  child: Text(
+                    GlobalPreferences().getFullName()!,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
                   ),
                 ),
                 SizedBox(
@@ -174,7 +178,8 @@ class _DrawerState extends State<DrawerNav> {
         ),
         leading: Icon(Icons.arrow_back_ios,size: 15,),
         onTap: () {
-          // Handle navigation
+          HomePage(index: 3,).launch(context,isNewTask: true);
+
         },
       ),
     );

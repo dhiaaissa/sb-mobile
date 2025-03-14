@@ -11,6 +11,11 @@ const String _keyToken = "USER_TOKEN";
 const String _keyLat = "USER_LAT";
 const String _keyLng = "USER_LNG";
 
+ const String _keyEmail = "user_email";
+ const String _keyFullName = "full_name";
+ const String _keyProfilePicture = "profile_picture";
+ const String _nameKey = "name_key";
+
 
 
 
@@ -54,7 +59,7 @@ class GlobalPreferences {
   }
   String? getFullName() {
     SharedPreferences? prefs = GlobalPreferences().prefs;
-    return prefs?.getString('fullName');
+    return prefs?.getString(_keyFullName);
   }
 
 
@@ -108,6 +113,35 @@ class GlobalPreferences {
     var locale = await setLocale(selectedLanguageCode);
     debugPrint("locale ? $locale");
     MyApp.setLocale(context, locale);
+  }
+
+  // Save user email
+  Future<void> saveUserEmail(String email) async {
+    await _prefs?.setString(_keyEmail, email);
+  }
+
+  // Retrieve user email
+  String? getUserEmail() {
+    return _prefs?.getString(_keyEmail);
+  }
+// Save full name
+  Future<void> saveFullName(String fullName) async {
+    await _prefs?.setString(_keyFullName, fullName);
+  }
+// Save profile picture URL
+  Future<void> saveProfilePicture(String profileUrl) async {
+    await _prefs?.setString(_keyProfilePicture, profileUrl);
+  }
+
+  Future<void> saveName(String name) async {
+    await _prefs?.setString(_nameKey, name);
+  }
+  String? getName() {
+    return _prefs?.getString(_nameKey);
+  }
+  // Retrieve profile picture URL
+  String? getProfilePicture() {
+    return _prefs?.getString(_keyProfilePicture);
   }
 
 }

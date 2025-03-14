@@ -5,7 +5,9 @@ import 'package:percent_indicator/circular_percent_indicator.dart';
 
 import '../../../consts/colors.dart';
 import '../../../consts/styles.dart';
+import '../../../data/local/shared_preferences.dart';
 import '../../../languages/language.dart';
+import '../home_view.dart';
 
 class CircularProgressWidget extends StatefulWidget {
   const CircularProgressWidget({super.key});
@@ -51,7 +53,7 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text("50%",style: AppStyles.label_style_w8_22(Color(0XFFF05938)),),
-                Text("مرحباً بك مريم",style: AppStyles.label_style_w7_14(neutral900),),
+                Text("مرحباً بك  ${GlobalPreferences().getName()}",style: AppStyles.label_style_w7_14(neutral900),),
               ],
             ),
             center: Container(
@@ -90,6 +92,7 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
                 borderRadius: BorderRadius.circular(9)
             ),
             onTap: () {
+              HomePage(index: 3,).launch(context,isNewTask: true);
 
             },
           ),

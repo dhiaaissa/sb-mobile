@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/shared_widget/bottom_bar.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/views/daily_check_in/daily_check_in_screen.dart';
@@ -39,6 +40,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void initState() {
+
     if (widget.index != null){
       _currentIndex = widget.index!;
     }
@@ -126,7 +128,7 @@ class _HomePageState extends State<HomePage> {
                           style: AppStyles.label_style_w5_26(primary40),
                         ),
                         TextSpan(
-                            text: ' مريم عيسى',
+                            text: GlobalPreferences().getFullName() ?? "",
                             style:AppStyles.label_style_w7_26(primary40)
                         ),
                       ],
@@ -174,8 +176,10 @@ class HomeContent extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(height: 16.0),
-            //DailyCheckInCard(),
+
             CircularProgressWidget(),
+            SizedBox(height: 16.0),
+            DailyCheckInCard(),
             SizedBox(height: 16.0),
             MissionWidget(),
             SizedBox(height: 16.0),
