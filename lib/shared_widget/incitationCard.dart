@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
-import 'package:sabeel/views/programme/resources/incitation/incitation_detail_screen.dart';
+import 'package:sabeel/views/programme/resources/directories/psy_detail_screen.dart';
 
 class Incitationcard extends StatelessWidget {
   final String title;

@@ -7,6 +7,8 @@ import 'package:sabeel/data/remote/ApiEndPoints.dart';
 import 'package:sabeel/data/remote/AppExceptions.dart';
 import 'package:sabeel/data/remote/network/BaseApiService.dart';
 import 'package:sabeel/data/remote/network/NetworkApiService.dart';
+import 'package:sabeel/models/locationModel.dart';
+import 'package:sabeel/models/place_sugg.dart';
 import 'package:sabeel/models/user_model.dart';
 import 'package:sabeel/repositories/user_repo/user_repository_impl.dart';
 
@@ -44,6 +46,7 @@ class UserRepositoryImpl implements UserRepository {
     required String dateOfBirth,
     required String gender,
     required String country,
+    required LocationUserModel location,
   }) async {
     try {
       final url = ApiEndPoints.updateUserProfile();
@@ -64,6 +67,15 @@ class UserRepositoryImpl implements UserRepository {
         "dateOfBirth": dateOfBirth,
         "gender": gender,
         "country": country,
+        // Include the location as a nested object:
+        "location": {
+          "address": location.address,
+          "city": location.city,
+          "state": location.state,
+          "country": location.country,
+          "latitude": location.latitude,
+          "longitude": location.longitude,
+        }
       };
 
       final response = await _apiService.patch(url, body, headers: headers);
@@ -73,6 +85,7 @@ class UserRepositoryImpl implements UserRepository {
       rethrow;
     }
   }
+
 
   @override
   Future<String> updateUserProfilePicture({required String filePath}) async {
@@ -92,4 +105,41 @@ class UserRepositoryImpl implements UserRepository {
       rethrow;
     }
   }
+
+  @override
+  Future<LocationUserModel?> getPlaceDetails(String placeId) async {
+    final url = ApiEndPoints.getPlaceDetails();
+    final token = await GlobalPreferences().getToken();
+    final headers = {"Authorization": "Bearer $token"};
+    final response = await _apiService.get(
+      url,
+      queryParams: {"placeId": placeId},
+      headers: headers,
+    );
+    if (response != null && response["location"] != null) {
+      return LocationUserModel.fromJson(response["location"]);
+    }
+    return null;
+  }
+
+  @override
+  Future<List<PlaceSuggestion>> getPlaceSuggestions(String input) async {
+    final url = ApiEndPoints.getPlaceSuggestions();
+    final token = await GlobalPreferences().getToken();
+    final headers = {"Authorization": "Bearer $token"};
+    final response = await _apiService.get(
+      url,
+      queryParams: {"input": input},
+      headers: headers,
+    );
+    // Expecting a List response
+    if (response is List) {
+      return response
+          .map((json) => PlaceSuggestion.fromJson(json))
+          .toList();
+    }
+    return [];
+  }
+
+
 }

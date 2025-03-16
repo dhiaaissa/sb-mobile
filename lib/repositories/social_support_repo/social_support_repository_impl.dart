@@ -3,14 +3,14 @@ import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/ApiEndPoints.dart';
 import 'package:sabeel/data/remote/network/NetworkApiService.dart';
 import 'package:sabeel/models/paginated_response.dart';
-import 'package:sabeel/models/resourcedModel.dart';
+import 'package:sabeel/models/supportSocialModel.dart';
 import 'package:sabeel/repositories/social_support_repo/social_support_repository.dart';
 
 class SocialSupportRepositoryImpl implements SocialSupportRepository {
   final NetworkApiService _apiService = NetworkApiService();
 
   @override
-  Future<PaginatedResponse<ResourcesModel>> getSocialSupportResources({required int page,
+  Future<PaginatedResponse<Supportsocialmodel>> getSocialSupportResources({required int page,
     required int size,
     String search = "",
     String sort = "id",
@@ -30,9 +30,9 @@ class SocialSupportRepositoryImpl implements SocialSupportRepository {
         "Authorization": "Bearer $token",
       },);
       debugPrint("resposne repo $response");
-      return PaginatedResponse<ResourcesModel>.fromJson(
+      return PaginatedResponse<Supportsocialmodel>.fromJson(
         response,
-            (item) => ResourcesModel.fromJson(item),
+            (item) => Supportsocialmodel.fromJson(item),
       );
   }
 }

@@ -20,6 +20,7 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<void> loginWithCode(String code) async {
     final tokenData = await remote.exchangeCodeForToken(code);
+    debugPrint("code keycloak : $tokenData");
     String idToken = tokenData['id_token'];
     GlobalPreferences().saveToken(idToken);
     print("Tok: $idToken");
