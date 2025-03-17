@@ -6,6 +6,7 @@ import 'package:sabeel/views/profiling/second_step_screen.dart';
 import 'package:sabeel/views/profiling/third_step_screen.dart';
 import 'package:sabeel/views/profiling/fourth_step_screen.dart';
 
+
 const Color primaryColor = Color(0xFF4D3EAE);
 const Color textFieldColor = Color(0xFFF3F3F3);
 const Color buttonColor = Color(0xFF2E1E68);
@@ -19,16 +20,10 @@ class MultiFormPage extends StatefulWidget {
 
 class _MultiFormPageState extends State<MultiFormPage> {
   int currentStep = 0;
-  String gender = "female";
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController ageController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController locationController = TextEditingController();
 
   bool get isFirstStep => currentStep == 0;
   bool get isLastStep => currentStep == steps.length - 1;
 
-  // Five steps; our first is UpdateProfileStep.
   List<Widget> get steps => [
     const UpdateProfileStep(),
     const SecondStep(),
@@ -76,12 +71,14 @@ class _MultiFormPageState extends State<MultiFormPage> {
                       clipBehavior: Clip.none,
                       child: ConstrainedBox(
                         constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                        // We show the current step's widget here
                         child: steps[currentStep],
                       ),
                     );
                   },
                 ),
               ),
+              const SizedBox(height: 20.0),
               _buildContinueButton(),
               const SizedBox(height: 20.0),
             ],
@@ -92,11 +89,12 @@ class _MultiFormPageState extends State<MultiFormPage> {
   }
 
   Widget _buildProgressBar() {
+    final progressValue = (currentStep + 1) / steps.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         LinearProgressIndicator(
-          value: (currentStep + 1) / steps.length,
+          value: progressValue,
           backgroundColor: Colors.grey[300],
           color: primaryColor,
         ),
@@ -112,6 +110,7 @@ class _MultiFormPageState extends State<MultiFormPage> {
   Widget _buildContinueButton() {
     return Row(
       children: [
+        // Continue / Next
         Expanded(
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -134,8 +133,9 @@ class _MultiFormPageState extends State<MultiFormPage> {
             ),
           ),
         ),
-        if (currentStep > 0) const SizedBox(width: 12.0),
-        if (currentStep > 0)
+        // "رجوع" button if not the first step
+        if (!isFirstStep) const SizedBox(width: 12.0),
+        if (!isFirstStep)
           Expanded(
             child: OutlinedButton(
               style: OutlinedButton.styleFrom(
@@ -146,9 +146,7 @@ class _MultiFormPageState extends State<MultiFormPage> {
                 ),
               ),
               onPressed: () {
-                setState(() {
-                  currentStep -= 1;
-                });
+                setState(() => currentStep -= 1);
               },
               child: Text(
                 "رجوع",
@@ -161,16 +159,13 @@ class _MultiFormPageState extends State<MultiFormPage> {
   }
 
   void _finishForm() {
-    final name = nameController.text;
-    final age = ageController.text;
-    final email = emailController.text;
-    final location = locationController.text;
-
+    // This is called when the user is on the last step and presses "إكمال".
+    // You can do final submission logic here or show a "done" dialog.
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('تم!'),
-        content: Text('الاسم: $name\nالعمر: $age\nالإيميل: $email\nالموقع: $location'),
+        content: const Text('شكراً لاكتمال المعلومات.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),

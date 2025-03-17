@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -39,17 +40,15 @@ class UserRepositoryImpl implements UserRepository {
   @override
   Future<UserModel> updateUserProfile({
     required String id,
-    required String firstName,
-    required String lastName,
-    required String phoneNumber,
-    required String address,
     required String dateOfBirth,
+    required String maritalStatus,
     required String gender,
-    required String country,
+    required String secondaryPhoneNumber,
+    required String villageName,
     required LocationUserModel location,
   }) async {
     try {
-      final url = ApiEndPoints.updateUserProfile();
+      final url = ApiEndPoints.updateUserProfile(); // Ensure this returns the correct endpoint URL.
       final token = await GlobalPreferences().getToken();
       debugPrint("token for user update $token");
 
@@ -60,14 +59,11 @@ class UserRepositoryImpl implements UserRepository {
 
       final body = {
         "id": id,
-        "firstName": firstName,
-        "lastName": lastName,
-        "phoneNumber": phoneNumber,
-        "address": address,
         "dateOfBirth": dateOfBirth,
+        "maritalStatus": maritalStatus,
         "gender": gender,
-        "country": country,
-        // Include the location as a nested object:
+        "secondaryPhoneNumber": secondaryPhoneNumber,
+        "villageName": villageName,
         "location": {
           "address": location.address,
           "city": location.city,
@@ -77,8 +73,9 @@ class UserRepositoryImpl implements UserRepository {
           "longitude": location.longitude,
         }
       };
+      debugPrint("Payload for upload personal information: ${jsonEncode(body)}");
 
-      final response = await _apiService.patch(url, body, headers: headers);
+      final response = await _apiService.post(url, body, headers: headers);
       debugPrint("user update response $response ");
       return UserModel.fromJson(response);
     } on FetchDataException catch (e) {

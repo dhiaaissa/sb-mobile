@@ -33,7 +33,7 @@ class ApiEndPoints {
 
   static String getCurrentUser() => "$baseUrl/users/me";
 
-  static String updateUserProfile() => "$baseUrl/users/update-profile";
+  static String updateUserProfile() => "$baseUrl/users/upload-personal-information";
 
   static String updateProfilePicture() => "$baseUrl/users/profile-picture";
 

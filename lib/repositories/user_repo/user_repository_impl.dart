@@ -8,13 +8,11 @@ abstract class UserRepository {
 
   Future<UserModel> updateUserProfile({
     required String id,
-    required String firstName,
-    required String lastName,
-    required String phoneNumber,
-    required String address,
     required String dateOfBirth,
+    required String maritalStatus,
     required String gender,
-    required String country,
+    required String secondaryPhoneNumber,
+    required String villageName,
     required LocationUserModel location, // New parameter
 
   });

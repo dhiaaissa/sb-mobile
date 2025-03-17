@@ -28,8 +28,14 @@ class UserViewModel extends ChangeNotifier {
 
       final lat = await GlobalPreferences().getLat();
       final lang = await GlobalPreferences().getLng();
+      debugPrint("lat : $lat ");
+      debugPrint("lang : $lang ");
+
 
       _response = ApiResponse.completed(currentUser);
+
+
+
     } catch (e) {
       _response = ApiResponse.error("WRONG DATA");
     } finally {
@@ -43,9 +49,12 @@ class UserViewModel extends ChangeNotifier {
     required String phoneNumber,
     required String address,
     required String dateOfBirth,
+    required String maritalStatus,
     required String gender,
     required String country,
-    required LocationUserModel location, // New dynamic location parameter
+    required String secondaryPhoneNumber,
+    required String villageName,
+    required LocationUserModel location, // dynamic location parameter
   }) async {
     if (currentUser == null) return;
     _response = ApiResponse.loading();
@@ -53,25 +62,26 @@ class UserViewModel extends ChangeNotifier {
     try {
       final updatedUser = await userRepository.updateUserProfile(
         id: currentUser!.id,
-        firstName: firstName,
-        lastName: lastName,
-        phoneNumber: phoneNumber,
-        address: address,
         dateOfBirth: dateOfBirth,
+        maritalStatus: maritalStatus,
         gender: gender,
-        country: country,
-        location: location, // Pass the dynamic location details here
+        secondaryPhoneNumber: secondaryPhoneNumber,
+        villageName: villageName,
+        location: location,
       );
       currentUser = updatedUser;
 
       debugPrint("current user view model $currentUser ");
       _response = ApiResponse.completed(currentUser);
+
+
     } catch (e) {
       _response = ApiResponse.error("WRONG DATA");
     } finally {
       notifyListeners();
     }
   }
+
 
   Future<void> updateProfilePicture(String filePath) async {
     _response = ApiResponse.loading();
