@@ -11,6 +11,8 @@ import '../utils/toast_utils.dart';
 import '../views/auth/auth_page.dart';
 import '../views/home_page/home_view.dart';
 
+
+
 class DrawerNav extends StatefulWidget {
   @override
   _DrawerState createState() => _DrawerState();
@@ -19,8 +21,7 @@ class DrawerNav extends StatefulWidget {
 class _DrawerState extends State<DrawerNav> {
   String userName = "Oussema Sahbeni";
   String userEmail = "oussemas@inspark.tn";
-
-  bool   _isLoading = false;
+  bool  _isLoading = false;
   @override
   void initState() {
     super.initState();
@@ -119,7 +120,6 @@ class _DrawerState extends State<DrawerNav> {
               ],
             ),
           ),
-
           Padding(
             padding: const EdgeInsets.only(right: 20, left: 20, bottom: 28),
             child:  _isLoading ? Center(child: CircularProgressIndicator()):

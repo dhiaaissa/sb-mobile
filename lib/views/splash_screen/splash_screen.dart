@@ -65,6 +65,7 @@ class _SplashScreenState extends State<SplashScreen>
             ? Navigator.pushReplacementNamed(context, '/home')
             : Navigator.pushReplacementNamed(context, '/login');
       }
+
     });
   }
 

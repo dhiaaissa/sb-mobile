@@ -7,17 +7,19 @@ class NetworkApiService extends BaseApiService {
   final Dio _dio = Dio();
 
   @override
-  Future<dynamic> get(String url, {Map<String, String>? headers, Map<String, dynamic>? queryParams}) async {
+  Future<dynamic> get(String url,
+      {Map<String, String>? headers, Map<String, dynamic>? queryParams}) async {
     try {
       queryParams ??= {};
-      Uri finalUri = Uri.parse(url).replace(queryParameters: queryParams.map((key, value) => MapEntry(key, value.toString())));
+      Uri finalUri = Uri.parse(url).replace(
+          queryParameters: queryParams.map((key, value) =>
+              MapEntry(key, value.toString())));
       print("Final URL: $finalUri");
       Response response = await _dio.get(
         finalUri.toString(),
         options: Options(headers: headers),
       );
 
-     // print("Response: ${response.data}");
       return response.data;
     } catch (e) {
       print("Error: $e");
@@ -27,10 +29,13 @@ class NetworkApiService extends BaseApiService {
 
 
   @override
-  Future<dynamic> post(String url, dynamic data, {Map<String, String>? headers,Map<String, dynamic>? queryParams}) async {
+  Future<dynamic> post(String url, dynamic data,
+      {Map<String, String>? headers, Map<String, dynamic>? queryParams}) async {
     try {
       queryParams ??= {};
-      Uri finalUri = Uri.parse(url).replace(queryParameters: queryParams.map((key, value) => MapEntry(key, value.toString())));
+      Uri finalUri = Uri.parse(url).replace(
+          queryParameters: queryParams.map((key, value) =>
+              MapEntry(key, value.toString())));
       print("Final URL: $finalUri");
       Response response = await _dio.post(
         finalUri.toString(),
@@ -58,7 +63,8 @@ class NetworkApiService extends BaseApiService {
 
 
   @override
-  Future<dynamic> put(String url, dynamic data, {Map<String, String>? headers}) async {
+  Future<dynamic> put(String url, dynamic data,
+      {Map<String, String>? headers}) async {
     try {
       Response response = await _dio.put(
         url,
@@ -93,7 +99,8 @@ class NetworkApiService extends BaseApiService {
   }
 
   @override
-  Future<dynamic> patch(String url, dynamic data, {Map<String, String>? headers}) async {
+  Future<dynamic> patch(String url, dynamic data,
+      {Map<String, String>? headers}) async {
     try {
       Response response = await _dio.patch(
         url,
@@ -114,6 +121,28 @@ class NetworkApiService extends BaseApiService {
         debugPrint(" Unknown API Error: ${e.toString()}");
         throw FetchDataException("Unexpected error: ${e.toString()}");
       }
+    }
+  }
+
+
+  @override
+  Future getDirectory(String url,
+      {Map<String, String>? headers, Map<String, dynamic>? queryParams}) async {
+    try {
+      queryParams ??= {};
+      Uri finalUri = Uri.parse(url).replace(
+        queryParameters: queryParams.map((key, value) =>
+            MapEntry(key, value.toString())),
+      );
+      print("Final URL: $finalUri");
+      Response response = await _dio.get(
+        finalUri.toString(),
+        options: Options(headers: headers),
+      );
+      return response.data;
+    } catch (e) {
+      print("Error: $e");
+      throw Exception("Failed to fetch data");
     }
   }
 }

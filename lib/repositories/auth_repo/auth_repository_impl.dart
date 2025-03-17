@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/auth_remote_data_source.dart';
 import 'package:sabeel/data/remote/network/NetworkApiService.dart';
-
 import '../../data/remote/ApiEndPoints.dart';
 import '../../data/remote/network/BaseApiService.dart';
 import '../../view_models/user/user_view_model.dart';
@@ -17,11 +16,13 @@ class AuthRepositoryImpl implements AuthRepository {
   final BaseApiService _apiService = NetworkApiService();
   final ApiEndPoints _apiEndPoints = ApiEndPoints();
 
+
   AuthRepositoryImpl({
     required this.remote,
   });
 
   @override
+
   Future<void> loginWithCode(String code,BuildContext context) async {
     final tokenData = await remote.exchangeCodeForToken(code);
     String idToken = tokenData['id_token'];
@@ -46,6 +47,7 @@ class AuthRepositoryImpl implements AuthRepository {
         debugPrint("Error fetching user: $error");
       });
     });
+
     debugPrint("User ID saved via GlobalPreferences: $userId");
   }
 
@@ -63,6 +65,7 @@ class AuthRepositoryImpl implements AuthRepository {
     await remote.linkPincodeToUser(pinCode, userId);
     debugPrint("PIN linking attempted with PIN: $pinCode");
   }
+
 
   @override
   Future<int> logout() async {

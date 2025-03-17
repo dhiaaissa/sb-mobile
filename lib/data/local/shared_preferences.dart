@@ -1,8 +1,5 @@
-import 'dart:ffi';
-
 import 'package:flutter/cupertino.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import '../../main.dart';
 
 const String prefSelectedLanguageCode = "language";
@@ -10,8 +7,7 @@ const String _keyUserId = "USER_ID";
 const String _keyToken = "USER_TOKEN";
 const String _keyLat = "USER_LAT";
 const String _keyLng = "USER_LNG";
-
- const String _keyEmail = "user_email";
+const String _keyEmail = "user_email";
  const String _keyFullName = "full_name";
  const String _keyProfilePicture = "profile_picture";
  const String _nameKey = "name_key";
@@ -41,7 +37,6 @@ class GlobalPreferences {
     SharedPreferences? prefs = GlobalPreferences().prefs;
     await prefs?.setString(_keyUserId, userId);
   }
-
   Future<void> saveLat(double lat) async {
     SharedPreferences? prefs = GlobalPreferences().prefs;
     await prefs?.setDouble(_keyLat, lat);
@@ -72,9 +67,9 @@ class GlobalPreferences {
     return prefs?.getString(_keyFullName);
   }
 
-
   /// retrieves the stored user id
   /// String? userId = await GlobalPreferences().getUserId();
+
   String? getUserId()  {
     return _prefs?.getString(_keyUserId);
   }

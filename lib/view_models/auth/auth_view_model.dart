@@ -1,4 +1,6 @@
+
 import 'package:flutter/cupertino.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:sabeel/data/remote/ApiResponse.dart';
 import 'package:sabeel/data/remote/Status.dart';
@@ -22,6 +24,7 @@ class AuthViewModel extends ChangeNotifier {
       _response = ApiResponse.loading();
       notifyListeners();
       await authRepository.loginWithCode(code,context);
+
 
       _response = ApiResponse.completed("Login success");
     } catch (e) {
@@ -58,4 +61,5 @@ class AuthViewModel extends ChangeNotifier {
     }
 
   }
+
 }

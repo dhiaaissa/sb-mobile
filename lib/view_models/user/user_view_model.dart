@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/ApiResponse.dart';
 import 'package:sabeel/models/user_model.dart';
+import 'package:sabeel/models/locationModel.dart';
+import 'package:sabeel/models/place_sugg.dart';
+
 import 'package:sabeel/repositories/user_repo/user_repository_impl.dart';
 
 class UserViewModel extends ChangeNotifier {
@@ -41,8 +44,12 @@ class UserViewModel extends ChangeNotifier {
     required String phoneNumber,
     required String address,
     required String dateOfBirth,
+    required String maritalStatus,
     required String gender,
     required String country,
+    required String secondaryPhoneNumber,
+    required String villageName,
+    required LocationUserModel location, // dynamic location parameter
   }) async {
     if (currentUser == null) return;
     _response = ApiResponse.loading();
@@ -50,22 +57,19 @@ class UserViewModel extends ChangeNotifier {
     try {
       final updatedUser = await userRepository.updateUserProfile(
         id: currentUser!.id,
-        firstName: firstName,
-        lastName: lastName,
-        phoneNumber: phoneNumber,
-        address: address,
         dateOfBirth: dateOfBirth,
+        maritalStatus: maritalStatus,
         gender: gender,
-        country: country,
+        secondaryPhoneNumber: secondaryPhoneNumber,
+        villageName: villageName,
+        location: location,
       );
       currentUser = updatedUser;
 
       debugPrint("current user view model $currentUser ");
-      debugPrint("lat ${currentUser?.location?.lat} ");
-
-
-
       _response = ApiResponse.completed(currentUser);
+
+
     } catch (e) {
       _response = ApiResponse.error("WRONG DATA");
     } finally {
@@ -87,5 +91,17 @@ class UserViewModel extends ChangeNotifier {
     } finally {
       notifyListeners();
     }
+  }
+
+  // New methods to handle the location autocomplete APIs
+
+  /// Fetches a list of place suggestions based on user input.
+  Future<List<PlaceSuggestion>> getPlaceSuggestions(String input) async {
+    return await userRepository.getPlaceSuggestions(input);
+  }
+
+  /// Fetches complete location details based on the place ID.
+  Future<LocationUserModel?> getPlaceDetails(String placeId) async {
+    return await userRepository.getPlaceDetails(placeId);
   }
 }

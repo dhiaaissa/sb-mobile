@@ -18,36 +18,66 @@ const Color primary800 = Color(0xFF131349);
 const Color primary900 = Color(0xFF0B0B2F);
 
 /// Secondary Colors (Green/Teal)
-const Color secondary50 = Color(0xFFDEF3EF);
-const Color secondary100 = Color(0xFFBEE5DB);
-const Color secondary200 = Color(0xFF9ED7C7);
-const Color secondary300 = Color(0xFF7DC9B2);
-const Color secondary400 = Color(0xFF5CBB9E);
-const Color secondary500 = Color(0xFF3AAB87);
-const Color secondary600 = Color(0xFF298A6E);
-const Color secondary700 = Color(0xFF1E6A56);
-const Color secondary800 = Color(0xFF134B3E);
-const Color secondary900 = Color(0xFF082D26);
+const Color secondary50 = Color(0xFFE8F5E9);
+const Color secondary100 = Color(0xFFC8E6C9);
+const Color secondary200 = Color(0xFFA5D6A7);
+const Color secondary300 = Color(0xFF81C784);
+const Color secondary400 = Color(0xFF66BB6A);
+const Color secondary500 = Color(0xFF4CAF50);
+const Color secondary600 = Color(0xFF43A047);
+const Color secondary700 = Color(0xFF388E3C);
+const Color secondary800 = Color(0xFF2E7D32);
+const Color secondary900 = Color(0xFF1B5E20);
 
 /// Tertiary Colors (Orange)
-const Color tertiary50 = Color(0xFFFFF4E5);
+const Color tertiary50 = Color(0xFFFCEEDF);
 const Color tertiary100 = Color(0xFFFFE3BF);
-const Color tertiary200 = Color(0xFFFFD29A);
+const Color tertiary200 = Color(0xFFFAD8B3);
 const Color tertiary300 = Color(0xFFFFC275);
 const Color tertiary400 = Color(0xFFFFB151);
-const Color tertiary500 = Color(0xFFFFA12C);
+const Color tertiary500 = Color(0xFFF09125);
 const Color tertiary600 = Color(0xFFCC811F);
 const Color tertiary700 = Color(0xFF995F15);
 const Color tertiary800 = Color(0xFF663E0C);
 
 
 
+const Color red50 = Color(0xFFFFEBEE);
+const Color red100 = Color(0xFFFFCDD2);
+const Color red200 = Color(0xFFEF9A9A);
+const Color red300 = Color(0xFFE57373);
+const Color red400 = Color(0xFFEF5350);
+const Color red500 = Color(0xFFF44336);
+const Color red600 = Color(0xFFE53935);
+const Color red700 = Color(0xFFD32F2F);
+const Color red800 = Color(0xFFC62828);
+const Color red900 = Color(0xFFB71C1C);
 
-const Color pink50 = Color(0xFFF6E0E3);
-const Color pink500 = Color(0xFFD86175);
-const Color pink100 = Color(0xFFECA9B9);
+const Color blue50 = Color(0xFFE3F2FD);
+const Color blue100 = Color(0xFFBBDEFB);
+const Color blue200 = Color(0xFF90CAF9);
+const Color blue300 = Color(0xFF64B5F6);
+const Color blue400 = Color(0xFF42A5F5);
+const Color blue500 = Color(0xFF2196F3);
+const Color blue600 = Color(0xFF1E88E5);
+const Color blue700 = Color(0xFF1976D2);
+const Color blue800 = Color(0xFF1565C0);
+const Color blue900 = Color(0xFF0D47A1);
 
 
+
+
+
+
+const Color pink50 = Color(0xFFF8E3E7);
+const Color pink100 = Color(0xFFEAB0B9);
+const Color pink500 = Color(0xFFED788C);
+
+
+
+const Color Tertiar50 = Color(0xFFDEF1F0);
+const Color Tertiar100 = Color(0xFFB7E4E3);
+const Color Tertiar200 = Color(0xFF11B5AF);
 
 /// Neutral Colors (Grayscale)
 const Color neutral50 = Color(0xFFF7F7F7);

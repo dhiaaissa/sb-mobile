@@ -33,7 +33,8 @@ class ApiEndPoints {
 
   static String getCurrentUser() => "$baseUrl/users/me";
 
-  static String updateUserProfile() => "$baseUrl/users/update-profile";
+
+  static String updateUserProfile() => "$baseUrl/users/upload-personal-information";
 
   static String updateProfilePicture() => "$baseUrl/users/profile-picture";
 
@@ -64,12 +65,28 @@ class ApiEndPoints {
   }) =>
       "$baseUrl/resources/page/financial-support?size=$size&search=$search&page=$page&sort=$sort&sortDirection=$sortDirection";
 
+
+  static String getDirectories() =>
+     "$baseUrl/directories/page";
+
+  static String getPlaceSuggestions()
+    => "$baseUrl/places/autocomplete";
+
+
+  static String getPlaceDetails()
+  => "$baseUrl/places/details";
+
+
+
+
   static String getAllJobOffers() => "$baseUrl/matching/job-offers";
   static String getAllTrainings() => "$baseUrl/trainings/page";
   static String getAllTrainingsWithMatch() => "$baseUrl/matching/trainings";
   static String getAllJobsWithMatch() => "$baseUrl/matching/job-offers";
   static String getTrainingById(String trainingId) => "$baseUrl/trainings/$trainingId";
+
   static String logout() => "$baseUrl/auth/logout";
+
 
 
 

@@ -2,12 +2,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
-
 import '../../../consts/colors.dart';
 import '../../../consts/styles.dart';
 import '../../../data/local/shared_preferences.dart';
 import '../../../languages/language.dart';
 import '../home_view.dart';
+import '../../../languages/language.dart';
+
 
 class CircularProgressWidget extends StatefulWidget {
   const CircularProgressWidget({super.key});
@@ -18,10 +19,12 @@ class CircularProgressWidget extends StatefulWidget {
 
 class _CircularProgressWidgetState extends State<CircularProgressWidget> {
 
+
   @override
   void initState() {
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return  Container(
@@ -59,6 +62,7 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
               children: [
                 Text("50%",style: AppStyles.label_style_w8_22(Color(0XFFF05938)),),
                 Text("مرحباً بك  ${GlobalPreferences().getName()}",style: AppStyles.label_style_w7_14(neutral900),),
+
               ],
             ),
             center: Container(
@@ -80,6 +84,7 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
               ),
             ),
             progressColor: Color(0XFFF05938),
+
             circularStrokeCap: CircularStrokeCap.round,
             animation: true,
           ),
@@ -98,6 +103,7 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
             ),
             onTap: () {
               HomePage(index: 3,).launch(context,isNewTask: true);
+
 
             },
           ),
