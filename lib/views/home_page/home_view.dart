@@ -19,7 +19,6 @@ import 'package:sabeel/views/programme/programme_screen.dart';
 import 'package:sabeel/views/programme/resources/resources_screen.dart';
 import 'package:sabeel/views/survey/circle_quiz_screen.dart';
 import 'package:sabeel/views/survey/survey_page.dart';
-
 import '../../languages/language.dart';
 import '../../shared_widget/drawer.dart';
 import '../../shared_widget/jobCard.dart';
@@ -62,7 +61,7 @@ class _HomePageState extends State<HomePage> {
         setState(() {
 
         });
-         }).catchError((error) {
+      }).catchError((error) {
         debugPrint("Error fetching user: $error");
       });
     });
@@ -125,6 +124,7 @@ class _HomePageState extends State<HomePage> {
                       WidgetsBinding.instance.addPostFrameCallback((_) {
                         _scaffoldKey.currentState?.openEndDrawer();
                       }); // Opens right-side drawer
+
                     })
 
 
@@ -179,6 +179,7 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
+
 class HomeContent extends StatefulWidget {
   const HomeContent({super.key});
 
@@ -217,6 +218,7 @@ bool _isLoading = true;
             CircularProgressWidget(),
             SizedBox(height: 16.0),
             DailyCheckInCard(),
+
             SizedBox(height: 16.0),
             MissionWidget(),
             SizedBox(height: 16.0),

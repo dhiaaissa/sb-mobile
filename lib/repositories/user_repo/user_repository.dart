@@ -1,5 +1,5 @@
+import 'dart:convert';
 import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
@@ -7,6 +7,8 @@ import 'package:sabeel/data/remote/ApiEndPoints.dart';
 import 'package:sabeel/data/remote/AppExceptions.dart';
 import 'package:sabeel/data/remote/network/BaseApiService.dart';
 import 'package:sabeel/data/remote/network/NetworkApiService.dart';
+import 'package:sabeel/models/locationModel.dart';
+import 'package:sabeel/models/place_sugg.dart';
 import 'package:sabeel/models/user_model.dart';
 import 'package:sabeel/repositories/user_repo/user_repository_impl.dart';
 
@@ -37,16 +39,15 @@ class UserRepositoryImpl implements UserRepository {
   @override
   Future<UserModel> updateUserProfile({
     required String id,
-    required String firstName,
-    required String lastName,
-    required String phoneNumber,
-    required String address,
     required String dateOfBirth,
+    required String maritalStatus,
     required String gender,
-    required String country,
+    required String secondaryPhoneNumber,
+    required String villageName,
+    required LocationUserModel location,
   }) async {
     try {
-      final url = ApiEndPoints.updateUserProfile();
+      final url = ApiEndPoints.updateUserProfile(); // Ensure this returns the correct endpoint URL.
       final token = await GlobalPreferences().getToken();
       debugPrint("token for user update $token");
 
@@ -54,19 +55,25 @@ class UserRepositoryImpl implements UserRepository {
         "Content-Type": "application/json",
         "Authorization": "Bearer $token",
       };
-
       final body = {
         "id": id,
-        "firstName": firstName,
-        "lastName": lastName,
-        "phoneNumber": phoneNumber,
-        "address": address,
         "dateOfBirth": dateOfBirth,
+        "maritalStatus": maritalStatus,
         "gender": gender,
-        "country": country,
+        "secondaryPhoneNumber": secondaryPhoneNumber,
+        "villageName": villageName,
+        "location": {
+          "address": location.address,
+          "city": location.city,
+          "state": location.state,
+          "country": location.country,
+          "latitude": location.lat,
+          "longitude": location.lng,
+        }
       };
+      debugPrint("Payload for upload personal information: ${jsonEncode(body)}");
 
-      final response = await _apiService.patch(url, body, headers: headers);
+      final response = await _apiService.post(url, body, headers: headers);
       debugPrint("user update response $response ");
       return UserModel.fromJson(response);
     } on FetchDataException catch (e) {
@@ -92,4 +99,43 @@ class UserRepositoryImpl implements UserRepository {
       rethrow;
     }
   }
+
+
+  @override
+  Future<LocationUserModel?> getPlaceDetails(String placeId) async {
+    final url = ApiEndPoints.getPlaceDetails();
+    final token = await GlobalPreferences().getToken();
+    final headers = {"Authorization": "Bearer $token"};
+    final response = await _apiService.get(
+      url,
+      queryParams: {"placeId": placeId},
+      headers: headers,
+    );
+    if (response != null && response["location"] != null) {
+      return LocationUserModel.fromJson(response["location"]);
+    }
+    return null;
+  }
+
+  @override
+  Future<List<PlaceSuggestion>> getPlaceSuggestions(String input) async {
+    final url = ApiEndPoints.getPlaceSuggestions();
+    final token = await GlobalPreferences().getToken();
+    final headers = {"Authorization": "Bearer $token"};
+    final response = await _apiService.get(
+      url,
+      queryParams: {"input": input},
+      headers: headers,
+    );
+    // Expecting a List response
+    if (response is List) {
+      return response
+          .map((json) => PlaceSuggestion.fromJson(json))
+          .toList();
+    }
+    return [];
+  }
+
+
+
 }

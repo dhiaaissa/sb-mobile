@@ -45,6 +45,7 @@ class LoginScreen extends StatelessWidget {
                 debugPrint("Authorization code received: $code");
                 if (code != null) {
                   await authViewModel.login(code,context);
+
                   //final token = await authViewModel.getToken();
                   //debugPrint("Token after login: $token");
 
@@ -53,6 +54,7 @@ class LoginScreen extends StatelessWidget {
                     if (verifiedPin != null) {
                       await authViewModel.linkPin(verifiedPin);
                       GlobalPreferences().saveIsQrScanned(true);
+
                       debugPrint("Linked verified PIN: $verifiedPin");
                     } else {
                       debugPrint("No verified PIN found!");

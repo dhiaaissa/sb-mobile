@@ -7,8 +7,11 @@ import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/auth_remote_data_source.dart';
 import 'package:sabeel/repositories/auth_repo/auth_repository_impl.dart';
 import 'package:sabeel/repositories/code_pin_repo/code_pin_repository_impl.dart';
+import 'package:sabeel/repositories/directories_repo/directory_repository_impl.dart';
+import 'package:sabeel/repositories/financial_support_repo/fianancial_support_repository_impl.dart';
 import 'package:sabeel/repositories/job_offer_repo/job_offer_imp.dart';
 import 'package:sabeel/repositories/profiling_repo/profiling_repository_impl.dart';
+import 'package:sabeel/repositories/psychological_support_repo/psychological_support_repository_impl.dart';
 import 'package:sabeel/repositories/social_support_repo/social_support_repository.dart';
 import 'package:sabeel/repositories/social_support_repo/social_support_repository_impl.dart';
 import 'package:sabeel/repositories/training_repo/training_repo_imp.dart';
@@ -16,16 +19,16 @@ import 'package:sabeel/repositories/user_repo/user_repository.dart';
 import 'package:sabeel/routes/route_manager.dart';
 import 'package:sabeel/view_models/auth/auth_view_model.dart';
 import 'package:sabeel/view_models/code_pin/code_pin_view_model.dart';
+import 'package:sabeel/view_models/directories/directories_vm.dart';
+import 'package:sabeel/view_models/financial_support/financial_support_vm.dart';
 import 'package:sabeel/view_models/jobOffers/job_offer_vm.dart';
 import 'package:sabeel/view_models/profiling/profiling_view_model.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:sabeel/view_models/psychological_support/psychological_support_vm.dart';
 import 'package:sabeel/view_models/social_support/social_support_vm.dart';
 import 'package:sabeel/view_models/training/training_vm.dart';
 import 'package:sabeel/view_models/user/user_view_model.dart';
-import 'package:sabeel/views/auth/auth_page.dart';
-import 'package:sabeel/views/home_page/home_view.dart';
 import 'package:sabeel/views/splash_screen/splash_screen.dart';
-
 import 'languages/appLocalizationDelegate.dart';
 
 void main() async {
@@ -58,12 +61,21 @@ void main() async {
         ChangeNotifierProvider(
             create: (_) => UserViewModel(UserRepositoryImpl())),
         ChangeNotifierProvider(
-            create: (_) =>
-                AuthViewModel(authRepository: AuthRepositoryImpl(remote: authRemote))),
+            create: (_) => AuthViewModel(
+                authRepository: AuthRepositoryImpl(remote: authRemote))),
         ChangeNotifierProvider(
           create: (_) => SocialSupportViewModel(SocialSupportRepositoryImpl()),
         ),
-
+        ChangeNotifierProvider(
+          create: (_) => FinancialSupportViewModel(FinaSupportReposotoryImpl()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => PsychologicalSupportViewModel(
+              PsychologicalSupportRepositoryImp()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => DirectoryViewModel(DirectoryRepositoryImpl()),
+        ),
       ],
       child: const MyApp(),
     ),
@@ -104,11 +116,11 @@ class MyAppState extends State<MyApp> {
     super.didChangeDependencies();
   }
 
-
   @override
   void initState() {
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -117,8 +129,8 @@ class MyAppState extends State<MyApp> {
       theme: appTheme,
       supportedLocales: const [
         Locale('en', ''), // English
-        Locale('fr', ''),  // French
-        Locale("ar"),      // Arabic
+        Locale('fr', ''), // French
+        Locale("ar"), // Arabic
       ],
       localizationsDelegates: const [
         AppLocalizationsDelegate(), // Custom localization delegate
@@ -135,7 +147,7 @@ class MyAppState extends State<MyApp> {
         }
         return supportedLocales.first;
       },
-      home:SplashScreen(),
+      home: SplashScreen(),
       onGenerateRoute: AppRouter.generateRoute,
     );
   }
