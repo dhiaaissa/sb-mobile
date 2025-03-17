@@ -1,10 +1,100 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/AppExceptions.dart';
 import 'package:sabeel/data/remote/network/BaseApiService.dart';
 
 class NetworkApiService extends BaseApiService {
   final Dio _dio = Dio();
+  final keycloakBaseUrl = dotenv.env['KEYCLOAK_BASE_URL']!;
+
+  NetworkApiService() {
+    _dio.interceptors.add(InterceptorsWrapper(
+      onRequest: (options, handler) async {
+        await _addTokenToRequest(options);
+        return handler.next(options);
+      },
+      onResponse: (response, handler) {
+        return handler.next(response);
+      },
+      onError: (DioException error, handler) async {
+        if (error.response?.statusCode == 401) {
+          debugPrint("401 Error intercepted");
+
+          try {
+            final refreshedToken = await _refreshToken();
+            if (refreshedToken != null) {
+              final requestOptions = error.requestOptions;
+
+              // Retry with new token
+              requestOptions.headers['Authorization'] = 'Bearer $refreshedToken';
+
+              // Use a fresh Dio instance to avoid re-triggering interceptor
+              final freshDio = Dio();
+              final response = await freshDio.fetch(requestOptions);
+              return handler.resolve(response);
+            } else {
+              // Token refresh failed, maybe logout user
+              debugPrint("Token refresh failed. Logging out?");
+              return handler.reject(error);
+            }
+          } catch (e) {
+            debugPrint("Exception during token refresh: $e");
+            return handler.reject(error);
+          }
+        }
+
+        return handler.next(error);
+      },
+    ));
+  }
+
+
+  Future<void> _addTokenToRequest(RequestOptions options) async {
+    final token = await GlobalPreferences().getToken();
+    if (token != null) {
+      options.headers['Authorization'] = 'Bearer $token';
+     // options.headers['Authorization'] = 'Bearer invalid_token';
+      debugPrint('Added token to request');
+    } else {
+      debugPrint('No token found for request.');
+    }
+  }
+  Future<String?> _refreshToken() async {
+    try {
+      // Create a fresh Dio instance WITHOUT interceptors
+      Dio refreshDio = Dio();
+
+      final refreshToken = await GlobalPreferences().getRefreshToken();
+        print("refreshing ????");
+      // Make the request to refresh the token
+      final response = await refreshDio.post(
+        '$keycloakBaseUrl/realms/Sabeel/protocol/openid-connect/token',
+        options: Options(
+          headers: {'Content-Type': 'application/x-www-form-urlencoded'}, // Keycloak usually needs this
+        ),
+        data: {
+          'grant_type': 'refresh_token',
+          'refresh_token': refreshToken,
+          'client_id': "sabeel-mobile-app",
+          'scope':"openid"
+        },
+      );
+
+      final newToken = response.data['access_token'];
+      final newRefreshToken = response.data['refresh_token'];
+
+      // Store the new tokens in storage
+      await GlobalPreferences().saveToken(newToken);
+      await GlobalPreferences().saveRefreshToken(newRefreshToken);
+
+      return newToken;
+    } catch (e) {
+      debugPrint('Failed to refresh token: $e');
+      return null;
+    }
+  }
 
   @override
   Future<dynamic> get(String url,
