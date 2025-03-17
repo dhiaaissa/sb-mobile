@@ -285,6 +285,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
 
       });
     }).catchError((error) {
+      if (!mounted) return;
       setState(() {
         _isLoading = false;
       });

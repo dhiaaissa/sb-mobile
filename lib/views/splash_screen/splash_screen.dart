@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/utils/size_utils.dart';
+
+import '../../view_models/user/user_view_model.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
@@ -15,11 +18,24 @@ class _SplashScreenState extends State<SplashScreen>
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
   late Animation<double> _fadeAnimation;
+  bool isConnected = false;
+  bool isQrScanned = true;
+ void checkUserSession() async {
+    if (GlobalPreferences().getToken() != null) {
+      isConnected = true;
+    }
+    if (GlobalPreferences().getIsQrScanned() == null ||GlobalPreferences().getIsQrScanned() == false){
+
+      isQrScanned = false;
+    }
+    print("is qr scanned $isQrScanned");
+  }
+
 
   @override
   void initState() {
     super.initState();
-
+    checkUserSession();
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 2),
@@ -42,8 +58,13 @@ class _SplashScreenState extends State<SplashScreen>
     _controller.forward();
 
     Future.delayed(const Duration(seconds: 2), () async {
-
+      if (!isQrScanned) {
         Navigator.pushReplacementNamed(context, '/onboarding');
+      } else {
+        isConnected && isQrScanned
+            ? Navigator.pushReplacementNamed(context, '/home')
+            : Navigator.pushReplacementNamed(context, '/login');
+      }
     });
   }
 

@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
+import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/utils/toast_utils.dart';
 import 'package:sabeel/view_models/code_pin/code_pin_view_model.dart';
 import 'package:sabeel/views/auth/auth_page.dart';
+
+import '../../shared_widget/alert_dialog.dart';
 
 class QRScanner extends StatefulWidget {
   const QRScanner({Key? key}) : super(key: key);
@@ -58,7 +61,7 @@ class _QRScannerState extends State<QRScanner> {
       if (viewModel.response.status == Status.completed) {
         ToastUtils.showToast(
           context: context,
-          message: " QR Code Verified!",
+          message: "تم التحقق من رمز الاستجابة سجل روحك",
           status: "success",
         );
 
@@ -70,15 +73,28 @@ class _QRScannerState extends State<QRScanner> {
           );
         });
       } else {
-        throw Exception("Invalid QR Code");
+        GlobalPreferences().saveIsQrScanned(false);
+        showAdaptiveDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (BuildContext context) {
+            return AlertDialogWithMultipleButtons(
+              alertName: "",
+              alertDescription: "رمز الاستجابة السريعة غير صالح",
+              leftButton: "حاول مرة أخرى ",
+              isPositiveResponse: false,
+              onTapLeftButton: () {
+                Navigator.pop(context,true);
+                scannerController.start();
+              },
+              buttonNumber: 1,
+            );
+          },
+        );
       }
     } catch (e) {
-      ToastUtils.showToast(
-        context: context,
-        message: "Invalid QR Code",
-        status: "failure",
-      );
-      scannerController.start();
+
+
     }
   }
 

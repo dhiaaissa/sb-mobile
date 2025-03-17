@@ -28,11 +28,6 @@ class UserRepositoryImpl implements UserRepository {
         },
 
       );
-      UserModel userModel = UserModel.fromJson(response);
-      GlobalPreferences().saveFullName(userModel.fullName ?? "null");
-      GlobalPreferences().saveUserEmail(userModel.email ?? "null");
-      GlobalPreferences().saveProfilePicture(userModel.profilePicture ?? "null");
-      GlobalPreferences().saveName(userModel.firstName ?? "null");
       return UserModel.fromJson(response);
     } on FetchDataException catch (e) {
       rethrow;

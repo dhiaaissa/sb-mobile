@@ -22,6 +22,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:sabeel/view_models/social_support/social_support_vm.dart';
 import 'package:sabeel/view_models/training/training_vm.dart';
 import 'package:sabeel/view_models/user/user_view_model.dart';
+import 'package:sabeel/views/auth/auth_page.dart';
+import 'package:sabeel/views/home_page/home_view.dart';
+import 'package:sabeel/views/splash_screen/splash_screen.dart';
 
 import 'languages/appLocalizationDelegate.dart';
 
@@ -101,6 +104,11 @@ class MyAppState extends State<MyApp> {
     super.didChangeDependencies();
   }
 
+
+  @override
+  void initState() {
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -127,7 +135,7 @@ class MyAppState extends State<MyApp> {
         }
         return supportedLocales.first;
       },
-      initialRoute: AppRouter.splash,
+      home:SplashScreen(),
       onGenerateRoute: AppRouter.generateRoute,
     );
   }

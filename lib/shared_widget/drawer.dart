@@ -33,9 +33,15 @@ class _DrawerState extends State<DrawerNav> {
     Provider.of<AuthViewModel>(context, listen: false)
         .logout().then((statusCode){
           if (statusCode == 200){
+            setState(() {
+              _isLoading = false;
+            });
             LoginScreen().launch(isNewTask: true,context,pageRouteAnimation: PageRouteAnimation.Slide);
           }
           else if (statusCode == 400){
+            setState(() {
+              _isLoading = false;
+            });
             ToastUtils.showToast(
               context: context,
               message: "UserId expired",
@@ -43,15 +49,16 @@ class _DrawerState extends State<DrawerNav> {
             );
           }
           else {
+            setState(() {
+              _isLoading = false;
+            });
             ToastUtils.showToast(
               context: context,
               message: "Server Error",
               status: "failure",
             );
           }
-          setState(() {
-            _isLoading = false;
-          });
+
     });
   }
   @override
@@ -69,7 +76,7 @@ class _DrawerState extends State<DrawerNav> {
                 Flexible(
                   flex: 10,
                   child: Text(
-                    GlobalPreferences().getFullName()!,
+                    GlobalPreferences().getFullName() ?? "",
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,

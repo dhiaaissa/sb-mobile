@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:nb_utils/nb_utils.dart';
+import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
@@ -22,6 +23,7 @@ import 'package:sabeel/views/survey/survey_page.dart';
 import '../../languages/language.dart';
 import '../../shared_widget/drawer.dart';
 import '../../shared_widget/jobCard.dart';
+import '../../view_models/user/user_view_model.dart';
 
 class HomePage extends StatefulWidget {
 
@@ -36,11 +38,10 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   int _currentIndex = 0;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  List<Widget> _pages = [];
-
+  late final List<Widget> _pages;
   @override
   void initState() {
-
+    fetchCurrentUser();
     if (widget.index != null){
       _currentIndex = widget.index!;
     }
@@ -53,6 +54,18 @@ class _HomePageState extends State<HomePage> {
       MultiFormPage(),
     ];
     super.initState();
+  }
+  Future<void> fetchCurrentUser() async {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final userVM = context.read<UserViewModel>();
+      userVM.fetchCurrentUser().then((_) {
+        setState(() {
+
+        });
+         }).catchError((error) {
+        debugPrint("Error fetching user: $error");
+      });
+    });
   }
   @override
   Widget build(BuildContext context) {
@@ -109,7 +122,9 @@ class _HomePageState extends State<HomePage> {
                       ],
                     ),
                     SvgPicture.asset("assets/svg_icons/menu.svg",height: 30,width: 30,).onTap((){
-                      _scaffoldKey.currentState?.openEndDrawer(); // Opens right-side drawer
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        _scaffoldKey.currentState?.openEndDrawer();
+                      }); // Opens right-side drawer
                     })
 
 
@@ -128,7 +143,7 @@ class _HomePageState extends State<HomePage> {
                           style: AppStyles.label_style_w5_26(primary40),
                         ),
                         TextSpan(
-                            text: GlobalPreferences().getFullName() ?? "",
+                            text:GlobalPreferences().getFullName() ?? "",
                             style:AppStyles.label_style_w7_26(primary40)
                         ),
                       ],
@@ -164,9 +179,31 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-class HomeContent extends StatelessWidget {
+class HomeContent extends StatefulWidget {
   const HomeContent({super.key});
 
+  @override
+  _HomeContentState createState() => _HomeContentState();
+}
+
+class _HomeContentState extends State<HomeContent> {
+
+bool _isLoading = true;
+  @override
+  void initState() {
+    super.initState();
+    isLoaded();
+    print(GlobalPreferences().getLat());
+    print(GlobalPreferences().getLng());
+  }
+
+  void isLoaded() {
+    Future.delayed(Duration(seconds:1),() {
+      setState(() {
+        _isLoading = false;
+      });
+    },);
+  }
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -176,7 +213,7 @@ class HomeContent extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(height: 16.0),
-
+            _isLoading ? CircularProgressIndicator():
             CircularProgressWidget(),
             SizedBox(height: 16.0),
             DailyCheckInCard(),
@@ -187,7 +224,6 @@ class HomeContent extends StatelessWidget {
             SizedBox(height: 16.0),
             EmploiCard(label:"الوظايف"),
             SizedBox(height: 16.0),
-
             // Add more cards here
           ],
         ),
@@ -195,3 +231,4 @@ class HomeContent extends StatelessWidget {
     );
   }
 }
+

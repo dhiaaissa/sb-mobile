@@ -17,6 +17,11 @@ class CircularProgressWidget extends StatefulWidget {
 }
 
 class _CircularProgressWidgetState extends State<CircularProgressWidget> {
+
+  @override
+  void initState() {
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return  Container(

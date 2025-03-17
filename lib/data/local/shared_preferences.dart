@@ -15,6 +15,7 @@ const String _keyLng = "USER_LNG";
  const String _keyFullName = "full_name";
  const String _keyProfilePicture = "profile_picture";
  const String _nameKey = "name_key";
+ const String _isQrScannedKey = "is_qr_scanned";
 
 
 
@@ -37,25 +38,34 @@ class GlobalPreferences {
   SharedPreferences? get prefs => _prefs;
   /// stores the user id
   Future<void> saveUserId(String userId) async {
-    await _prefs?.setString(_keyUserId, userId);
+    SharedPreferences? prefs = GlobalPreferences().prefs;
+    await prefs?.setString(_keyUserId, userId);
   }
 
   Future<void> saveLat(double lat) async {
-    await _prefs?.setDouble(_keyLat, lat);
+    SharedPreferences? prefs = GlobalPreferences().prefs;
+    await prefs?.setDouble(_keyLat, lat);
   }
 
+  Future<void> saveIsQrScanned(bool isQrScanned) async {
+    await _prefs?.setBool(_isQrScannedKey, isQrScanned);
+  }
+  bool? getIsQrScanned()  {
+    SharedPreferences? prefs = GlobalPreferences().prefs;
+    return prefs?.getBool(_isQrScannedKey);
+  }
   Future<void> saveLng(double lng) async {
     await _prefs?.setDouble(_keyLng, lng);
   }
 
   double? getLat()  {
     SharedPreferences? prefs = GlobalPreferences().prefs;
-    return prefs!.getDouble(_keyLat)!;
+    return prefs?.getDouble(_keyLat);
   }
   /// Retrieves the stored longitude
   double? getLng()  {
     SharedPreferences? prefs = GlobalPreferences().prefs;
-    return prefs!.getDouble(_keyLng)!;
+    return prefs?.getDouble(_keyLng);
   }
   String? getFullName() {
     SharedPreferences? prefs = GlobalPreferences().prefs;
@@ -80,8 +90,9 @@ class GlobalPreferences {
   }
 
   /// retrieves the stored token
-  Future<String?> getToken() async {
-    return _prefs?.getString(_keyToken);
+ String? getToken()  {
+   SharedPreferences? prefs = GlobalPreferences().prefs;
+   return prefs?.getString(_keyToken);
   }
 
   /// clears the stored token
@@ -142,6 +153,18 @@ class GlobalPreferences {
   // Retrieve profile picture URL
   String? getProfilePicture() {
     return _prefs?.getString(_keyProfilePicture);
+  }
+
+  Future<void> clearPrefs() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_keyUserId);
+    await prefs.remove(_keyToken);
+    await prefs.remove(_keyLat);
+    await prefs.remove(_keyLng);
+    await prefs.remove(_keyEmail);
+    await prefs.remove(_keyFullName);
+    await prefs.remove(_keyProfilePicture);
+    await prefs.remove(_nameKey);
   }
 
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:sabeel/data/remote/ApiResponse.dart';
 import 'package:sabeel/data/remote/Status.dart';
@@ -16,11 +17,11 @@ class AuthViewModel extends ChangeNotifier {
   bool get isCompleted => _response.status == Status.completed;
 
 
-  Future<void> login(String code) async {
+  Future<void> login(String code,BuildContext context) async {
     try {
       _response = ApiResponse.loading();
       notifyListeners();
-      await authRepository.loginWithCode(code);
+      await authRepository.loginWithCode(code,context);
 
       _response = ApiResponse.completed("Login success");
     } catch (e) {
