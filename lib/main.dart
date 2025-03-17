@@ -39,7 +39,6 @@ void main() async {
 
   // Debug: retrieve and print token if it exists
   String? token = await GlobalPreferences().getToken();
-  debugPrint(" Token in main.dart: $token");
 
   // Load environment variables
   await dotenv.load(fileName: ".env");

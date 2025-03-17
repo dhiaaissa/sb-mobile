@@ -31,12 +31,8 @@ class JobOfferIMP implements JobOfferRepo {
   @override
   Future<JobOfferPaginationModel> getAllJobOffersWithMatch(Map<String,dynamic> queryParams) async {
     final String url = ApiEndPoints.getAllJobsWithMatch();
-    String? token = await GlobalPreferences().getToken();
-    final headers = {
-      'Authorization': 'Bearer $token',
-    };
     try {
-      final response = await _apiService.get(url, queryParams: queryParams,headers: headers);
+      final response = await _apiService.get(url, queryParams: queryParams);
       print("Response: $response");
 
       return JobOfferPaginationModel.fromJson(response);

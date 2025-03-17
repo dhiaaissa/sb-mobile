@@ -27,6 +27,7 @@ class AuthRepositoryImpl implements AuthRepository {
     final tokenData = await remote.exchangeCodeForToken(code);
     String idToken = tokenData['id_token'];
     GlobalPreferences().saveToken(idToken);
+    GlobalPreferences().saveRefreshToken(tokenData['refresh_token']);
     print("Tok: $idToken");
     if (idToken == null) {
       throw Exception('No id_token found in the response');

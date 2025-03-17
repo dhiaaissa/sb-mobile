@@ -5,6 +5,7 @@ import '../../main.dart';
 const String prefSelectedLanguageCode = "language";
 const String _keyUserId = "USER_ID";
 const String _keyToken = "USER_TOKEN";
+const String _keyRefreshToken = "REFRESH_TOKEN";
 const String _keyLat = "USER_LAT";
 const String _keyLng = "USER_LNG";
 const String _keyEmail = "user_email";
@@ -82,6 +83,14 @@ class GlobalPreferences {
   /// stores the user token
   Future<void> saveToken(String token) async {
     await _prefs?.setString(_keyToken, token);
+  }
+  /// stores the refresh token
+  Future<void> saveRefreshToken(String refreshToken) async {
+    await _prefs?.setString(_keyRefreshToken, refreshToken);
+  }
+  String? getRefreshToken()  {
+    SharedPreferences? prefs = GlobalPreferences().prefs;
+    return prefs?.getString(_keyRefreshToken);
   }
 
   /// retrieves the stored token
