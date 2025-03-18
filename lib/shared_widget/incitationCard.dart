@@ -6,12 +6,14 @@ import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/views/programme/resources/directories/psy_detail_screen.dart';
 
 class Incitationcard extends StatelessWidget {
+  final String id;
   final String title;
   final String points;
   final String address;
   final String description;
   const Incitationcard({
     super.key,
+    required this.id,
     required this.title,
     required this.address,
     required this.description,
@@ -102,23 +104,11 @@ class Incitationcard extends StatelessWidget {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => IncitationDetailScreen(
-                                    resourceType: "دليل ",
-                                    name: title,
-                                    points: points,
-                                    description: description,
-                                    target: "الشباب والعائلات",
-                                    accessMethod: "بموعد مسبق",
-                                    contact: "123456789",
-                                    address: address,
-                                    region: "نابل",
-                                    phone: "987654321",
-                                    email: "contact@example.com",
-                                    specialty: "علاج سلوكي معرفي",
-                                    pricing: "مجاني",
+                                    builder: (context) => IncitationDetailScreen(psyId: id),
+
                                   ),
-                                ),
-                              );
+                                );
+
                             },
                           ),
                         ),

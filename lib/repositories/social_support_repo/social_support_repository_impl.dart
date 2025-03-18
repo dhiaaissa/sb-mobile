@@ -35,4 +35,23 @@ class SocialSupportRepositoryImpl implements SocialSupportRepository {
             (item) => Supportsocialmodel.fromJson(item),
       );
   }
-}
+
+  @override
+  Future<Supportsocialmodel> getSocialSupporttById(String id)
+    async {
+      final token = await GlobalPreferences().getToken();
+      // Build the URL for a single item
+      final url = ApiEndPoints.getSinglesocialsocialSupport(id);
+      debugPrint("Fetching single financial resource: $url");
+
+      final response = await _apiService.get(
+        url,
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer $token",
+        },
+      );
+
+      return Supportsocialmodel.fromJson(response);
+    }
+  }

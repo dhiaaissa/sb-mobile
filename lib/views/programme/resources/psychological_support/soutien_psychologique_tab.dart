@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/shared_widget/psychologieCard.dart';
+import 'package:sabeel/shared_widget/shimmer_widget.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/psychological_support/psychological_support_vm.dart';
 import 'package:sabeel/data/remote/Status.dart';
@@ -14,6 +15,7 @@ class SoutienPsychologiqueTab extends StatefulWidget {
 
 class _SoutienPsychologiqueTabState extends State<SoutienPsychologiqueTab> {
   final ScrollController _scrollController = ScrollController();
+  bool _isLoading = false;
 
   @override
   void initState() {
@@ -29,10 +31,37 @@ class _SoutienPsychologiqueTabState extends State<SoutienPsychologiqueTab> {
         "sortDirection": "ASC",
       });
     });
+    _scrollController.addListener(_scrollListener);
+  }
+
+  void _scrollListener() {
+    final vm = Provider.of<PsychologicalSupportViewModel>(context, listen: false);
+    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent &&
+        !_isLoading) {
+      if (vm.response.data != null && !vm.response.data!.isLast) {
+        setState(() {
+          _isLoading = true;
+        });
+        vm.loadPsychologicaltResources(
+          page: vm.currentPage + 1,
+          size: 10,
+        ).then((_) {
+          setState(() {
+            _isLoading = false;
+          });
+        }).catchError((error) {
+          setState(() {
+            _isLoading = false;
+          });
+          print("Error loading more psychological resources: $error");
+        });
+      }
+    }
   }
 
   @override
   void dispose() {
+    _scrollController.removeListener(_scrollListener);
     _scrollController.dispose();
     super.dispose();
   }
@@ -44,7 +73,7 @@ class _SoutienPsychologiqueTabState extends State<SoutienPsychologiqueTab> {
         final apiResponse = vm.response;
         switch (apiResponse.status) {
           case Status.loading:
-            return const Center(child: CircularProgressIndicator());
+            return ShimmerWidget();
           case Status.error:
             return Center(child: Text('Error: ${apiResponse.message}'));
           case Status.completed:
@@ -60,45 +89,27 @@ class _SoutienPsychologiqueTabState extends State<SoutienPsychologiqueTab> {
                       shrinkWrap: true,
                       physics: const ScrollPhysics(),
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,      // Two items per row
-                        mainAxisSpacing: 20.v,  // Vertical spacing between rows
+                        crossAxisCount: 2,
+                        mainAxisSpacing: 20.v,
                         mainAxisExtent: 159.v,
-                        crossAxisSpacing: 12,   // Horizontal spacing between items
+                        crossAxisSpacing: 12,
                         childAspectRatio: 0.48,
                       ),
                       itemCount: data.content.length,
                       itemBuilder: (context, index) {
                         final resource = data.content[index];
                         return Psychologiecard(
+                          id: resource.id,
                           title: resource.name,
                           description: resource.description,
                         );
                       },
                     ),
                   ),
-                  // Show "Load More" button if more pages are available.
-                  if (!data.isLast)
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: ElevatedButton(
-                        onPressed: () async {
-                          await vm.loadPsychologicaltResources(
-                            page: vm.currentPage + 1,
-                            size: 10,
-                          );
-                          // Delay to allow the UI to update.
-                          await Future.delayed(const Duration(milliseconds: 300));
-                          // Automatically scroll to the bottom.
-                          if (_scrollController.hasClients) {
-                            _scrollController.animateTo(
-                              _scrollController.position.maxScrollExtent,
-                              duration: const Duration(milliseconds: 500),
-                              curve: Curves.easeOut,
-                            );
-                          }
-                        },
-                        child: const Text('Load More'),
-                      ),
+                  if (_isLoading)
+                    const Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: CircularProgressIndicator(),
                     ),
                 ],
               );

@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:sabeel/data/remote/ApiResponse.dart';
 import 'package:sabeel/models/financialsupportModel.dart';
 import 'package:sabeel/models/paginated_response.dart';
+import 'package:sabeel/models/psysupportModel.dart';
 import 'package:sabeel/models/supportSocialModel.dart';
 import 'package:sabeel/repositories/psychological_support_repo/psychological_support_repository.dart';
 
@@ -9,8 +10,11 @@ class PsychologicalSupportViewModel extends ChangeNotifier{
 
   final PsychologicalSupportRepository _reposotory;
 
-  ApiResponse<PaginatedResponse<FinancialResource>> _response = ApiResponse.loading();
-  ApiResponse<PaginatedResponse<FinancialResource>> get response => _response;
+  ApiResponse<PaginatedResponse<PsychologicalSupport>> _response = ApiResponse.loading();
+  ApiResponse<PaginatedResponse<PsychologicalSupport>> get response => _response;
+  ApiResponse<PsychologicalSupport> _singleResponse = ApiResponse.idle();
+  ApiResponse<PsychologicalSupport> get singleResponse => _singleResponse;
+
 
   int currentPage = 0;
   int pageSize = 10;
@@ -38,7 +42,7 @@ class PsychologicalSupportViewModel extends ChangeNotifier{
   }) async{
     final bool isLoadMore = (page != null && page > 0);
 
-    List<FinancialResource> oldContent =[];
+    List<PsychologicalSupport> oldContent =[];
     if (isLoadMore && _response.data != null) {
       oldContent = List.from(_response.data!.content);
     }
@@ -66,7 +70,7 @@ class PsychologicalSupportViewModel extends ChangeNotifier{
       if (isLoadMore && _response.data != null) {
         oldContent.addAll(newPage.content);
 
-        final mergedResponse = PaginatedResponse<FinancialResource>(
+        final mergedResponse = PaginatedResponse<PsychologicalSupport>(
           content: oldContent,
           totalElements: newPage.totalElements,
           totalPages: newPage.totalPages,
@@ -84,6 +88,18 @@ class PsychologicalSupportViewModel extends ChangeNotifier{
     }
     catch (e) {
       _response = ApiResponse.error(e.toString());
+    }
+    notifyListeners();
+  }
+
+  Future<void> fetchSinglePsychologicalSupport(String id) async {
+    _singleResponse = ApiResponse.loading();
+    notifyListeners();
+    try {
+      final resource = await _reposotory.getPsychologicalSupportById(id);
+      _singleResponse = ApiResponse.completed(resource);
+    } catch (e) {
+      _singleResponse = ApiResponse.error(e.toString());
     }
     notifyListeners();
   }

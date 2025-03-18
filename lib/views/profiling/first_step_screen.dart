@@ -10,64 +10,94 @@ class UpdateProfileStep extends StatefulWidget {
   const UpdateProfileStep({Key? key}) : super(key: key);
 
   @override
-  State<UpdateProfileStep> createState() => _UpdateProfileStepState();
+  State<UpdateProfileStep> createState() => UpdateProfileStepState();
 }
 
-class _UpdateProfileStepState extends State<UpdateProfileStep> {
-  // Controllers for user fields
+class UpdateProfileStepState extends State<UpdateProfileStep> {
+  // Controllers for form fields
   final TextEditingController firstNameController = TextEditingController();
-  final TextEditingController lastNameController  = TextEditingController();
-  final TextEditingController phoneController     = TextEditingController();
-  final TextEditingController addressController   = TextEditingController();
-  final TextEditingController dobController       = TextEditingController();
-  final TextEditingController countryController   = TextEditingController();
+  final TextEditingController lastNameController = TextEditingController();
+  final TextEditingController phoneController = TextEditingController();
+  final TextEditingController addressController = TextEditingController();
+  final TextEditingController dobController = TextEditingController();
+  final TextEditingController countryController = TextEditingController();
+  final TextEditingController locationController = TextEditingController();
 
-  // For marital status (الحالة الاجتماعية), we’ll use a dropdown.
   final List<String> maritalStatuses = ["SINGLE", "MARRIED", "DIVORCED"];
   String selectedMaritalStatus = "SINGLE";
+  String gender = "MALE"; // Default to Male
 
-  // For gender (الجنس)
-  String gender = "MALE"; // "MALE" or "FEMALE"
-
-  // Location autocomplete
-  final TextEditingController locationController = TextEditingController();
   List<PlaceSuggestion> suggestions = [];
   LocationUserModel? selectedLocation;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final userVM = context.read<UserViewModel>();
-      userVM.fetchCurrentUser().then((_) {
-        final user = userVM.currentUser;
-        if (user != null) {
-          setState(() {
-            firstNameController.text = user.firstName;
-            lastNameController.text  = user.lastName;
-            phoneController.text     = user.phoneNumber ?? "";
-            addressController.text   = user.location?.address ?? "";
-            countryController.text   = user.location?.country ?? "";
-            dobController.text       = "";
-            gender = "MALE";
-            // location field prefill
-            locationController.text  = user.location?.city ?? "";
-          });
-        }
-      });
+
+    // Fetch user data on widget load
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await _loadUserData();
     });
   }
 
-  @override
-  void dispose() {
-    firstNameController.dispose();
-    lastNameController.dispose();
-    phoneController.dispose();
-    addressController.dispose();
-    dobController.dispose();
-    countryController.dispose();
-    locationController.dispose();
-    super.dispose();
+  /// Fetches and fills user data into the fields
+  Future<void> _loadUserData() async {
+    final userVM = context.read<UserViewModel>();
+    await userVM.fetchCurrentUser();
+    final user = userVM.currentUser;
+
+    if (user != null) {
+      setState(() {
+        firstNameController.text = user.firstName;
+        lastNameController.text = user.lastName;
+        phoneController.text = user.phoneNumber ?? "";
+        addressController.text = user.location?.address ?? "";
+        countryController.text = user.location?.country ?? "";
+        dobController.text = ""; // Add user.dateOfBirth if available
+        gender =  "MALE";
+        selectedMaritalStatus = "SINGLE";
+        locationController.text = user.location?.city ?? "";
+      });
+
+      print("User Data Loaded: ${user.toJson()}");
+    } else {
+      print("Error: Failed to fetch user data.");
+    }
+  }
+
+  /// Updates user profile data
+  Future<void> submitStep() async {
+    final userVM = context.read<UserViewModel>();
+
+    // Ensure the user selects a valid location
+    if (selectedLocation == null) {
+      throw Exception("الرجاء اختيار الموقع الجغرافي من الاقتراحات");
+    }
+
+    print("Sending Profile Update Request...");
+
+    try {
+      final response = await userVM.updateProfile(
+        firstName: firstNameController.text.trim(),
+        lastName: lastNameController.text.trim(),
+        phoneNumber: phoneController.text.trim(),
+        address: addressController.text.trim(),
+        dateOfBirth: dobController.text.trim(),
+        maritalStatus: selectedMaritalStatus,
+        gender: gender,
+        country: countryController.text.trim(),
+        secondaryPhoneNumber: phoneController.text.trim(),
+        villageName: "Dar Chaabane",
+        location: selectedLocation!,
+      );
+
+
+      // Refresh user data
+      await _loadUserData();
+    } catch (error) {
+      print("Profile Update Failed: $error");
+      throw Exception("تعذر تحديث الملف الشخصي");
+    }
   }
 
   @override
@@ -75,11 +105,10 @@ class _UpdateProfileStepState extends State<UpdateProfileStep> {
     final userVM = context.watch<UserViewModel>();
     final response = userVM.response;
 
-    // If loading, show spinner
+    // Show loading spinner while fetching data
     if (response.status == Status.loading) {
       return const Center(child: CircularProgressIndicator());
     }
-    // If error, show error text
     if (response.status == Status.error) {
       return Center(
         child: Text(
@@ -88,80 +117,52 @@ class _UpdateProfileStepState extends State<UpdateProfileStep> {
         ),
       );
     }
-    // If data is loaded, show form
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Step indicator at the top
+          // Step indicator
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 "1/5",
-                style: GoogleFonts.roboto(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: GoogleFonts.roboto(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               Text(
                 "Profiling (إنشاء حساب شخصي)",
-                style: GoogleFonts.roboto(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                ),
+                style: GoogleFonts.roboto(fontSize: 14),
               ),
             ],
           ),
           const SizedBox(height: 16),
 
-          // Title
           Text(
             "معلومات شخصية",
-            style: GoogleFonts.roboto(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
+            style: GoogleFonts.roboto(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
 
-          // First Name + Last Name
           _buildTextField("الاسم", firstNameController),
           _buildTextField("اللقب", lastNameController),
-          _buildTextField("العمر", dobController), // or DatePicker if you prefer
+          _buildTextField("العمر", dobController),
           _buildTextField("الهاتف", phoneController),
-          // Possibly an email field or address if needed
           _buildTextField("العنوان", addressController),
 
-          // Gender
-          Text(
-            "الجنس",
-            style: GoogleFonts.roboto(fontWeight: FontWeight.bold),
-          ),
+          // Gender selection
+          Text("الجنس", style: GoogleFonts.roboto(fontWeight: FontWeight.bold)),
           Row(
             children: [
-              Radio<String>(
-                value: "MALE",
-                groupValue: gender,
-                onChanged: (value) => setState(() => gender = value!),
-              ),
-              const Text("ذكر"),
-              Radio<String>(
-                value: "FEMALE",
-                groupValue: gender,
-                onChanged: (value) => setState(() => gender = value!),
-              ),
-              const Text("أنثى"),
+              _buildRadio("ذكر", "MALE"),
+              _buildRadio("أنثى", "FEMALE"),
             ],
           ),
           const SizedBox(height: 8),
 
-          // Marital Status Dropdown
-          Text(
-            "الحالة الاجتماعية",
-            style: GoogleFonts.roboto(fontWeight: FontWeight.bold),
-          ),
+          // Marital status dropdown
+          Text("الحالة الاجتماعية", style: GoogleFonts.roboto(fontWeight: FontWeight.bold)),
           DropdownButton<String>(
             isExpanded: true,
             value: selectedMaritalStatus,
@@ -171,93 +172,36 @@ class _UpdateProfileStepState extends State<UpdateProfileStep> {
                 child: Text(status),
               );
             }).toList(),
-            onChanged: (value) {
-              setState(() => selectedMaritalStatus = value!);
-            },
+            onChanged: (value) => setState(() => selectedMaritalStatus = value!),
           ),
           const SizedBox(height: 16),
 
-          // Location (autocomplete)
-          Text(
-            "الموقع الجغرافي",
-            style: GoogleFonts.roboto(fontWeight: FontWeight.bold),
-          ),
+          // Location
+          Text("الموقع الجغرافي", style: GoogleFonts.roboto(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           _buildLocationField(),
 
-          // Show suggestions if any
+          // Location suggestions
           if (suggestions.isNotEmpty)
-            Container(
-              margin: const EdgeInsets.only(top: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                border: Border.all(color: Colors.grey.shade300),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: ListView.builder(
-                shrinkWrap: true,
-                itemCount: suggestions.length,
-                itemBuilder: (context, index) {
-                  final suggestion = suggestions[index];
-                  return ListTile(
-                    title: Text(suggestion.description),
-                    onTap: () async {
-                      final details = await userVM.getPlaceDetails(suggestion.placeId);
-                      if (details != null) {
-                        setState(() {
-                          selectedLocation = details;
-                          locationController.text = suggestion.description;
-                          suggestions = [];
-                        });
-                      }
-                    },
-                  );
-                },
-              ),
-            ),
-          const SizedBox(height: 16),
-
-          // Continue / Update button
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () async {
-                // Validate required fields, e.g. check if selectedLocation != null
-                if (selectedLocation == null) {
-                  _showDialog(context, "تنبيه", "الرجاء اختيار الموقع الجغرافي");
-                  return;
-                }
-
-                // Attempt to update
-                try {
-                  await userVM.updateProfile(
-                    firstName: firstNameController.text,
-                    lastName: lastNameController.text,
-                    phoneNumber: phoneController.text,
-                    address: addressController.text,
-                    dateOfBirth: dobController.text,
-                    maritalStatus: selectedMaritalStatus,
-                    gender: gender,
-                    country: countryController.text,
-                    secondaryPhoneNumber: phoneController.text,
-                    villageName: "Dar Chaabane", // Or from user input
-                    location: selectedLocation!,
-                  );
-                  _showDialog(context, "تم بنجاح", "تم تحديث حسابك الشخصي بنجاح!");
-                } catch (e) {
-                  _showDialog(context, "خطأ", "حدث خطأ أثناء التحديث: $e");
+            ...suggestions.map((suggestion) => ListTile(
+              title: Text(suggestion.description),
+              onTap: () async {
+                final details = await userVM.getPlaceDetails(suggestion.placeId);
+                if (details != null) {
+                  setState(() {
+                    selectedLocation = details;
+                    locationController.text = suggestion.description;
+                    suggestions = [];
+                  });
                 }
               },
-              child: const Text("واصل"),
-            ),
-          ),
+            )),
         ],
       ),
     );
   }
 
-  // A text field for everything except location
+  // Helper function to create a text field
   Widget _buildTextField(String label, TextEditingController controller) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -266,63 +210,41 @@ class _UpdateProfileStepState extends State<UpdateProfileStep> {
         style: GoogleFonts.roboto(),
         decoration: InputDecoration(
           labelText: label,
-          labelStyle: GoogleFonts.roboto(),
           filled: true,
           fillColor: Colors.grey.shade200,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: BorderSide.none,
-          ),
+          contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide.none),
         ),
       ),
     );
   }
 
-  // A specialized text field for location that triggers autocomplete on text change
+  // Gender radio button builder
+  Widget _buildRadio(String text, String value) {
+    return Row(
+      children: [
+        Radio<String>(
+          value: value,
+          groupValue: gender,
+          onChanged: (value) => setState(() => gender = value!),
+        ),
+        Text(text),
+      ],
+    );
+  }
+
+  // Location input field
   Widget _buildLocationField() {
     return TextField(
       controller: locationController,
-      style: GoogleFonts.roboto(),
-      decoration: InputDecoration(
-        hintText: "اكتب اسم المدينة...",
-        hintStyle: GoogleFonts.roboto(),
-        filled: true,
-        fillColor: Colors.grey.shade200,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide.none,
-        ),
-      ),
+      decoration: InputDecoration(hintText: "اكتب اسم المدينة...", filled: true, fillColor: Colors.grey.shade200),
       onChanged: (value) async {
-        if (value.trim().length > 1) {
+        if (value.trim().isNotEmpty) {
           final userVM = context.read<UserViewModel>();
-          final result = await userVM.getPlaceSuggestions(value.trim());
-          setState(() {
-            suggestions = result;
-          });
-        } else {
-          setState(() {
-            suggestions = [];
-          });
+          suggestions = await userVM.getPlaceSuggestions(value.trim());
+          setState(() {});
         }
       },
-    );
-  }
-
-  // Simple helper to show an alert dialog
-  void _showDialog(BuildContext context, String title, String message) {
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: Text(title, style: GoogleFonts.roboto()),
-        content: Text(message, style: GoogleFonts.roboto()),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text("حسناً"),
-          ),
-        ],
-      ),
     );
   }
 }

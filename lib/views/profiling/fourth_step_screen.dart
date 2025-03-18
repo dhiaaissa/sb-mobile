@@ -11,15 +11,15 @@ class FourthStep extends StatefulWidget {
   const FourthStep({Key? key}) : super(key: key);
 
   @override
-  _FourthStepState createState() => _FourthStepState();
+  FourthStepState createState() => FourthStepState();
 }
 
-class _FourthStepState extends State<FourthStep> {
+class FourthStepState extends State<FourthStep> {
   String? _selectedSecteur;
   bool _hasWorkExperience = false;
   DateTime? _startDate;
   DateTime? _endDate;
-  bool _hasRelatedTraining = false; // Replaces _isYesSelected
+  bool _hasRelatedTraining = false;
   TextEditingController _relatedTrainingController = TextEditingController();
 
   final Map<String, List<String>> _secteurs = {
@@ -72,7 +72,83 @@ class _FourthStepState extends State<FourthStep> {
     ],
   };
 
-  // Show Bottom Sheet for Category Selection
+  @override
+  void initState() {
+    super.initState();
+    _fetchExistingData();
+  }
+
+  void _fetchExistingData() async {
+    String? userId = await GlobalPreferences().getUserId();
+    if (userId != null) {
+      final viewModel = Provider.of<ProfilingViewModel>(context, listen: false);
+      await viewModel.fetchWorkexperience(userId);
+
+      if (viewModel.response.status == Status.completed) {
+        final data = viewModel.response.data;
+        setState(() {
+          _hasWorkExperience = data?['hasWorkExperience'] ?? false;
+          _selectedSecteur = data?['workCategory'];
+          _startDate = data?['startYear'] != null
+              ? DateTime.parse(data['startYear'])
+              : null;
+          _endDate = data?['endYear'] != null
+              ? DateTime.parse(data['endYear'])
+              : null;
+          _hasRelatedTraining = data?['hasRelatedWorkTraining'] ?? false;
+          _relatedTrainingController.text = data?['relatedWorkTraining'] ?? "";
+        });
+      }
+    }
+  }
+
+  // ------------------ MAIN SUBMISSION METHOD ------------------
+  Future<void> submitStep() async {
+    if (_hasWorkExperience && _selectedSecteur == null) {
+      throw Exception("الرجاء اختيار مجال العمل");
+    }
+
+    String? userId = await GlobalPreferences().getUserId();
+    if (userId == null) {
+      throw Exception("حدث خطأ في جلب معرف المستخدم");
+    }
+
+    Map<String, dynamic> workExperienceData = {
+      "hasWorkExperience": _hasWorkExperience,
+      "workCategory": _hasWorkExperience ? _selectedSecteur : null,
+      "startYear": _startDate?.toIso8601String(),
+      "endYear": _endDate?.toIso8601String(),
+      "hasRelatedWorkTraining": _hasRelatedTraining,
+      "relatedWorkTraining":
+      _hasRelatedTraining ? _relatedTrainingController.text : null,
+    };
+
+    final viewModel = Provider.of<ProfilingViewModel>(context, listen: false);
+    await viewModel.uploadWorkexperience(userId, workExperienceData);
+  }
+  // -----------------------------------------------------------
+
+  Future<void> _selectDate(BuildContext context, bool isStartDate) async {
+    DateTime initialDate = DateTime.now();
+    DateTime? selectedDate = await showDatePicker(
+      context: context,
+      initialDate: isStartDate
+          ? (_startDate ?? initialDate)
+          : (_endDate ?? initialDate),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2101),
+    );
+    if (selectedDate != null) {
+      setState(() {
+        if (isStartDate) {
+          _startDate = selectedDate;
+        } else {
+          _endDate = selectedDate;
+        }
+      });
+    }
+  }
+
   void _showCategoryPicker() {
     showModalBottomSheet(
       context: context,
@@ -83,7 +159,7 @@ class _FourthStepState extends State<FourthStep> {
       builder: (context) {
         return Container(
           padding: EdgeInsets.all(16.h),
-          height: 400.v, // Responsive height
+          height: 400.v,
           child: ListView(
             children: _secteurs.entries.map((entry) {
               return Column(
@@ -128,100 +204,6 @@ class _FourthStepState extends State<FourthStep> {
   }
 
   @override
-  void initState() {
-    super.initState();
-    _fetchExistingData();
-  }
-
-  void _fetchExistingData() async {
-    String? userId = await GlobalPreferences().getUserId();
-    if (userId != null) {
-      final viewModel = Provider.of<ProfilingViewModel>(context, listen: false);
-      await viewModel.fetchWorkexperience(userId);
-
-      if (viewModel.response.status == Status.completed) {
-        final data = viewModel.response.data;
-        setState(() {
-          _hasWorkExperience = data?['hasWorkExperience'] ?? false;
-          _selectedSecteur = data?['workCategory'];
-          _startDate = data?['startYear'] != null
-              ? DateTime.parse(data['startYear'])
-              : null;
-          _endDate = data?['endYear'] != null
-              ? DateTime.parse(data['endYear'])
-              : null;
-          _hasRelatedTraining = data?['hasRelatedWorkTraining'] ?? false;
-          _relatedTrainingController.text = data?['relatedWorkTraining'] ?? "";
-        });
-      }
-    }
-  }
-
-  // Submit logic (single version)
-  void _submitWorkExperienceData() async {
-    if (_hasWorkExperience && _selectedSecteur == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("الرجاء اختيار مجال العمل"),
-          backgroundColor: Colors.red,
-        ),
-      );
-      return;
-    }
-
-    String? userId = await GlobalPreferences().getUserId();
-    if (userId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("حدث خطأ في جلب معرف المستخدم"),
-          backgroundColor: Colors.red,
-        ),
-      );
-      return;
-    }
-
-    Map<String, dynamic> workExperienceData = {
-      "hasWorkExperience": _hasWorkExperience,
-      "workCategory": _hasWorkExperience ? _selectedSecteur : null,
-      "startYear": _startDate?.toIso8601String(),
-      "endYear": _endDate?.toIso8601String(),
-      "hasRelatedWorkTraining": _hasRelatedTraining,
-      "relatedWorkTraining":
-      _hasRelatedTraining ? _relatedTrainingController.text : null,
-    };
-
-    await Provider.of<ProfilingViewModel>(context, listen: false)
-        .uploadWorkexperience(userId, workExperienceData);
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text("تم تحديث البيانات بنجاح"),
-        backgroundColor: Colors.green,
-      ),
-    );
-  }
-
-  Future<void> _selectDate(BuildContext context, bool isStartDate) async {
-    DateTime initialDate = DateTime.now();
-    DateTime? selectedDate = await showDatePicker(
-      context: context,
-      initialDate:
-      isStartDate ? (_startDate ?? initialDate) : (_endDate ?? initialDate),
-      firstDate: DateTime(2000),
-      lastDate: DateTime(2101),
-    );
-    if (selectedDate != null) {
-      setState(() {
-        if (isStartDate) {
-          _startDate = selectedDate;
-        } else {
-          _endDate = selectedDate;
-        }
-      });
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.all(10.h),
@@ -229,57 +211,49 @@ class _FourthStepState extends State<FourthStep> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // First question: Do you have work experience? Yes/No
+            // Has Work Experience?
             Text(
               "هل لديك خبرة عمل سابقة؟",
               style: GoogleFonts.roboto(fontSize: 16.fSize),
             ),
-            SizedBox(height: 8.v),
+            SizedBox(height: 8),
             Row(
-              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Radio<bool>(
                   value: false,
                   groupValue: _hasWorkExperience,
                   onChanged: (value) {
-                    setState(() {
-                      _hasWorkExperience = value!;
-                    });
+                    setState(() => _hasWorkExperience = value!);
                   },
                   activeColor: neutral900,
                 ),
                 Text("لا", style: GoogleFonts.roboto(fontSize: 16.fSize)),
-                SizedBox(width: 20.h),
+                SizedBox(width: 20),
                 Radio<bool>(
                   value: true,
                   groupValue: _hasWorkExperience,
                   onChanged: (value) {
-                    setState(() {
-                      _hasWorkExperience = value!;
-                    });
+                    setState(() => _hasWorkExperience = value!);
                   },
                   activeColor: neutral900,
                 ),
                 Text("نعم", style: GoogleFonts.roboto(fontSize: 16.fSize)),
               ],
             ),
-
-            // If user has experience, show fields
             if (_hasWorkExperience) ...[
-              SizedBox(height: 16.v),
+              SizedBox(height: 16),
               Text(
                 "في أي مجال عملت؟",
                 style: GoogleFonts.roboto(fontSize: 16.fSize),
               ),
-              SizedBox(height: 8.v),
+              SizedBox(height: 8),
               GestureDetector(
                 onTap: _showCategoryPicker,
                 child: Container(
-                  padding:
-                  EdgeInsets.symmetric(horizontal: 12.h, vertical: 16.v),
+                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 16),
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.grey),
-                    borderRadius: BorderRadius.circular(8.h),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -296,23 +270,20 @@ class _FourthStepState extends State<FourthStep> {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      Icon(Icons.arrow_drop_down, size: 24.h),
+                      const Icon(Icons.arrow_drop_down),
                     ],
                   ),
                 ),
               ),
-
-              // Start Date Picker
-              SizedBox(height: 16.h),
+              SizedBox(height: 16),
               Text("تاريخ البدء", style: GoogleFonts.roboto(fontSize: 16.fSize)),
               GestureDetector(
                 onTap: () => _selectDate(context, true),
                 child: Container(
-                  padding:
-                  EdgeInsets.symmetric(horizontal: 12.h, vertical: 16.v),
+                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 16),
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.grey),
-                    borderRadius: BorderRadius.circular(8.h),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -323,24 +294,21 @@ class _FourthStepState extends State<FourthStep> {
                             : "${_startDate!.toLocal()}".split(' ')[0],
                         style: GoogleFonts.roboto(fontSize: 16.fSize),
                       ),
-                      Icon(Icons.calendar_today, size: 24.h),
+                      const Icon(Icons.calendar_today),
                     ],
                   ),
                 ),
               ),
-
-              // End Date Picker
-              SizedBox(height: 16.h),
+              SizedBox(height: 16),
               Text("تاريخ الانتهاء",
                   style: GoogleFonts.roboto(fontSize: 16.fSize)),
               GestureDetector(
                 onTap: () => _selectDate(context, false),
                 child: Container(
-                  padding:
-                  EdgeInsets.symmetric(horizontal: 12.h, vertical: 16.v),
+                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 16),
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.grey),
-                    borderRadius: BorderRadius.circular(8.h),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -351,77 +319,57 @@ class _FourthStepState extends State<FourthStep> {
                             : "${_endDate!.toLocal()}".split(' ')[0],
                         style: GoogleFonts.roboto(fontSize: 16.fSize),
                       ),
-                      Icon(Icons.calendar_today, size: 24.h),
+                      const Icon(Icons.calendar_today),
                     ],
                   ),
                 ),
               ),
-
-              // Related Training? Radio
-              SizedBox(height: 16.h),
+              SizedBox(height: 16),
               Text(
                 "هل لديك تدريب مرتبط بهذا المجال؟",
                 style: GoogleFonts.roboto(fontSize: 16.fSize),
               ),
               Row(
-                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Radio<bool>(
                     value: false,
                     groupValue: _hasRelatedTraining,
                     onChanged: (value) {
-                      setState(() {
-                        _hasRelatedTraining = value!;
-                      });
+                      setState(() => _hasRelatedTraining = value!);
                     },
                     activeColor: neutral900,
                   ),
                   Text("لا", style: GoogleFonts.roboto(fontSize: 16.fSize)),
-                  SizedBox(width: 20.h),
+                  SizedBox(width: 20),
                   Radio<bool>(
                     value: true,
                     groupValue: _hasRelatedTraining,
                     onChanged: (value) {
-                      setState(() {
-                        _hasRelatedTraining = value!;
-                      });
+                      setState(() => _hasRelatedTraining = value!);
                     },
                     activeColor: neutral900,
                   ),
                   Text("نعم", style: GoogleFonts.roboto(fontSize: 16.fSize)),
                 ],
               ),
-
-              // Input field if Yes
               if (_hasRelatedTraining)
                 Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8.h),
+                  padding: const EdgeInsets.symmetric(vertical: 8),
                   child: TextField(
                     controller: _relatedTrainingController,
                     decoration: InputDecoration(
                       filled: true,
                       border: OutlineInputBorder(),
                       hintText: "أدخل التفاصيل",
-                      hintStyle: TextStyle(color: neutral300),
+                      hintStyle: const TextStyle(color: neutral300),
                       fillColor: primary40,
+                      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
                     ),
                   ),
                 ),
             ],
-
-            SizedBox(height: 24.h),
-
-            // Submit Button
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: _submitWorkExperienceData,
-                child: Text(
-                  "حفظ البيانات",
-                  style: GoogleFonts.roboto(fontSize: 16.fSize),
-                ),
-              ),
-            ),
+            const SizedBox(height: 24),
+            // Removed local "update" button. Parent calls submitStep().
           ],
         ),
       ),

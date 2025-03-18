@@ -74,7 +74,17 @@ class ApiEndPoints {
   static String getPlaceDetails()
   => "$baseUrl/places/details";
 
+  static String getSingleFinancialSupport(String id) =>
+      "$baseUrl/resources/financial-support/$id";
+  static String getSinglepsychologicalSupport(String id) =>
+      "$baseUrl/resources/psychological-support/$id";
+  static String getSinglesocialsocialSupport(String id) =>
+      "$baseUrl/resources/social-support/$id";
 
+
+
+  static String getSingledirectories(String id) =>
+      "$baseUrl/directories/$id";
 
 
   static String getAllJobOffers() => "$baseUrl/matching/job-offers";

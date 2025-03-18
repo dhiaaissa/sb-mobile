@@ -12,4 +12,7 @@ abstract class DirectoryRepository {
     String sortDirection,
     String? type,
 });
+
+  Future<DirectoryModel> getDirectoriesSupportById(String id);
+
 }

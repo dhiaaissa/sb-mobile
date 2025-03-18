@@ -12,16 +12,15 @@ class ThirdStep extends StatefulWidget {
   const ThirdStep({super.key});
 
   @override
-  State<ThirdStep> createState() => _ThirdStepState();
+  State<ThirdStep> createState() => ThirdStepState();
 }
 
-class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMixin {
+class ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMixin {
   String? _selectedField;
   Map<String, dynamic>? _existingTrainingData;
 
   bool _hasTraining = true;
   bool _hasDesiredTraining = true;
-
   TextEditingController _trainingNameController = TextEditingController();
 
   late AnimationController _controller;
@@ -47,7 +46,14 @@ class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMix
     _fetchExistingData();
   }
 
-  void  _fetchExistingData() async {
+  @override
+  void dispose() {
+    _controller.dispose();
+    _trainingNameController.dispose();
+    super.dispose();
+  }
+
+  void _fetchExistingData() async {
     String? userId = await GlobalPreferences().getUserId();
     if (userId != null) {
       final viewModel = Provider.of<ProfilingViewModel>(context, listen: false);
@@ -65,26 +71,15 @@ class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMix
     }
   }
 
-  void _submitTrainingData() async {
+  // ------------------ MAIN SUBMISSION METHOD ------------------
+  Future<void> submitStep() async {
     if (_hasDesiredTraining && _selectedField == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("الرجاء اختيار مجال التدريب"),
-          backgroundColor: Colors.red,
-        ),
-      );
-      return;
+      throw Exception("الرجاء اختيار مجال التدريب");
     }
 
     String? userId = await GlobalPreferences().getUserId();
     if (userId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("حدث خطأ في جلب معرف المستخدم"),
-          backgroundColor: Colors.red,
-        ),
-      );
-      return;
+      throw Exception("حدث خطأ في جلب معرف المستخدم");
     }
 
     Map<String, dynamic> trainingData = {
@@ -94,16 +89,10 @@ class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMix
       "desiredTrainingName": _hasDesiredTraining ? _selectedField : "",
     };
 
-    await Provider.of<ProfilingViewModel>(context, listen: false)
-        .uploadUserTraining(userId, trainingData);
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text("تم تحديث البيانات بنجاح"),
-        backgroundColor: Colors.green,
-      ),
-    );
+    final viewModel = Provider.of<ProfilingViewModel>(context, listen: false);
+    await viewModel.uploadUserTraining(userId, trainingData);
   }
+  // -----------------------------------------------------------
 
   void _showFields() {
     showModalBottomSheet(
@@ -151,12 +140,13 @@ class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMix
               Text(
                 Languages.of(context)!.TrainingtitleText1,
                 style: GoogleFonts.roboto(
-                  fontSize: 18.fSize,
+                  fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 24),
-              Text( Languages.of(context)!.TrainingtitleText2, style: GoogleFonts.roboto(fontSize: 16)),
+              Text(Languages.of(context)!.TrainingtitleText2,
+                  style: GoogleFonts.roboto(fontSize: 16)),
               Row(
                 children: [
                   Radio<bool>(
@@ -167,8 +157,9 @@ class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMix
                     },
                     activeColor: neutral900,
                   ),
-                  Text(Languages.of(context)!.No, style: GoogleFonts.roboto(fontSize: 16.fSize)),
-                  SizedBox(width: 20.h),
+                  Text(Languages.of(context)!.No,
+                      style: GoogleFonts.roboto(fontSize: 16)),
+                  const SizedBox(width: 20),
                   Radio<bool>(
                     value: true,
                     groupValue: _hasTraining,
@@ -177,27 +168,29 @@ class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMix
                     },
                     activeColor: neutral900,
                   ),
-                  Text( Languages.of(context)!.Yes, style: GoogleFonts.roboto(fontSize: 16.fSize)),
+                  Text(Languages.of(context)!.Yes,
+                      style: GoogleFonts.roboto(fontSize: 16)),
                 ],
               ),
-
               if (_hasTraining)
                 Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8.h),
+                  padding: const EdgeInsets.symmetric(vertical: 8),
                   child: TextField(
                     controller: _trainingNameController,
                     decoration: InputDecoration(
                       filled: true,
                       border: OutlineInputBorder(),
                       hintText: Languages.of(context)!.TraininghintText1,
-                      hintStyle: TextStyle(color: neutral300),
+                      hintStyle: const TextStyle(color: neutral300),
                       fillColor: primary40,
+                      contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
                     ),
                   ),
                 ),
 
-
-              Text(Languages.of(context)!.TrainingtitleText3, style: GoogleFonts.roboto(fontSize: 16)),
+              const SizedBox(height: 16),
+              Text(Languages.of(context)!.TrainingtitleText3,
+                  style: GoogleFonts.roboto(fontSize: 16)),
               Row(
                 children: [
                   Radio<bool>(
@@ -208,8 +201,9 @@ class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMix
                     },
                     activeColor: neutral900,
                   ),
-                  Text(Languages.of(context)!.No, style: GoogleFonts.roboto(fontSize: 16.fSize)),
-                  SizedBox(width: 20.h),
+                  Text(Languages.of(context)!.No,
+                      style: GoogleFonts.roboto(fontSize: 16)),
+                  const SizedBox(width: 20),
                   Radio<bool>(
                     value: true,
                     groupValue: _hasDesiredTraining,
@@ -218,18 +212,18 @@ class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMix
                     },
                     activeColor: neutral900,
                   ),
-                  Text(Languages.of(context)!.Yes, style: GoogleFonts.roboto(fontSize: 16.fSize)),
+                  Text(Languages.of(context)!.Yes,
+                      style: GoogleFonts.roboto(fontSize: 16)),
                 ],
               ),
-
               if (_hasDesiredTraining)
                 GestureDetector(
                   onTap: _showFields,
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 12.h, vertical: 16.v),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
                     decoration: BoxDecoration(
                       border: Border.all(color: Colors.grey),
-                      borderRadius: BorderRadius.circular(8.h),
+                      borderRadius: BorderRadius.circular(8),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -238,25 +232,20 @@ class _ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMix
                           child: Text(
                             _selectedField ?? Languages.of(context)!.TraininghintText2,
                             style: GoogleFonts.roboto(
-                              fontSize: 16.fSize,
+                              fontSize: 16,
                               color: _selectedField == null ? Colors.grey : Colors.black,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        Icon(Icons.arrow_drop_down, size: 24.h),
+                        const Icon(Icons.arrow_drop_down, size: 24),
                       ],
                     ),
                   ),
                 ),
 
               const SizedBox(height: 24),
-
-              // Submit button
-              ElevatedButton(
-                onPressed: _submitTrainingData,
-                child: Text("Mettre à jour", style: GoogleFonts.roboto(fontSize: 16)),
-              ),
+              // Removed local "update" button. Parent calls submitStep().
             ],
           ),
         ),

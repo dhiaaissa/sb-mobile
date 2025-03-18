@@ -9,6 +9,9 @@ class SocialSupportViewModel extends ChangeNotifier {
 
   ApiResponse<PaginatedResponse<Supportsocialmodel>> _response = ApiResponse.loading();
   ApiResponse<PaginatedResponse<Supportsocialmodel>> get response => _response;
+  ApiResponse<Supportsocialmodel> _singleResponse = ApiResponse.idle();
+  ApiResponse<Supportsocialmodel> get singleResponse => _singleResponse;
+
 
   int currentPage = 0;
   int pageSize = 10;
@@ -91,6 +94,18 @@ class SocialSupportViewModel extends ChangeNotifier {
       }
     } catch (e) {
       _response = ApiResponse.error(e.toString());
+    }
+    notifyListeners();
+  }
+
+  Future<void> fetchSingleFinancialSupport(String id) async {
+    _singleResponse = ApiResponse.loading();
+    notifyListeners();
+    try {
+      final resource = await _repository.getSocialSupporttById(id);
+      _singleResponse = ApiResponse.completed(resource);
+    } catch (e) {
+      _singleResponse = ApiResponse.error(e.toString());
     }
     notifyListeners();
   }

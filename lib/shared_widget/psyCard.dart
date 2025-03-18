@@ -2,15 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/views/programme/resources/directories/psy_detail_screen.dart';
+import 'package:sabeel/views/programme/resources/psychological_support/detail_psy_screen.dart';
 
 class PsyCard extends StatelessWidget {
+  final String id ;
   final String? name;
   final String? address;
   final String? city;
   final String? phoneNumber;
 
   const PsyCard({
-    Key? key,  this.name,  this.address,  this.city, this.phoneNumber,
+    Key? key,  this.name,  this.address,  this.city, this.phoneNumber, required this.id,
 
   }) : super(key: key);
 
@@ -97,7 +100,12 @@ class PsyCard extends StatelessWidget {
                     borderSide: BorderSide.none
                 ),
                 onTap: () {
-
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => IncitationDetailScreen(psyId: id),
+                    ),
+                  );
                 },
               ),
             ],

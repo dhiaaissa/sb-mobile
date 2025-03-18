@@ -30,5 +30,24 @@ class FinaSupportReposotoryImpl implements FinancialSupportReposotory{
       );
   }
 
+  @override
+  Future<FinancialResource> getFinancialSupportById(String id) async {
+    final token = await GlobalPreferences().getToken();
+    // Build the URL for a single item
+    final url = ApiEndPoints.getSingleFinancialSupport(id);
+    debugPrint("Fetching single financial resources 1111: $url");
 
+    final response = await _networkApiService.get(
+      url,
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $token",
+      },
+    );
+
+    // Since this is just a single object, parse it directly
+    return FinancialResource.fromJson(response);
+  }
 }
+
+

@@ -58,4 +58,26 @@ class DirectoryRepositoryImpl implements DirectoryRepository{
     );
   }
 
+  @override
+  Future<DirectoryModel> getDirectoriesSupportById(String id)async {
+    final token = await GlobalPreferences().getToken();
+    final url = ApiEndPoints.getSingledirectories(id);
+
+    debugPrint("Making GET request to: $url");
+
+    debugPrint("Fetching sgetDirectoriesSupportById: $url");
+
+    final response = await _networkApiService.get(
+      url,
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $token",
+      },
+    );
+
+
+
+    return DirectoryModel.fromJson(response);
+  }
+
 }
