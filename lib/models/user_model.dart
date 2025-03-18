@@ -14,8 +14,12 @@ class UserModel {
   final bool enabled;
   final bool emailVerified;
   final LocationUserModel? location;
-
   final DateTime? createdAt;
+
+  // Fields related to personal information upload:
+  final String? dateOfBirth;
+  final String? gender;
+  final String? maritalStatus;
 
   UserModel({
     required this.id,
@@ -32,6 +36,9 @@ class UserModel {
     required this.emailVerified,
     this.location,
     this.createdAt,
+    this.dateOfBirth,
+    this.gender,
+    this.maritalStatus,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -49,10 +56,10 @@ class UserModel {
       enabled: json['enabled'] ?? false,
       emailVerified: json['emailVerified'] ?? false,
       location: json['location'] != null ? LocationUserModel.fromJson(json['location']) : null,
-
-      createdAt: json['createdAt'] != null
-          ? DateTime.parse(json['createdAt'])
-          : null,
+      createdAt: json['createdAt'] != null ? DateTime.parse(json['createdAt']) : null,
+      dateOfBirth: json['dateOfBirth'],
+      gender: json['gender'],
+      maritalStatus: json['maritalStatus'],
     );
   }
 
@@ -71,17 +78,26 @@ class UserModel {
       "enabled": enabled,
       "emailVerified": emailVerified,
       "createdAt": createdAt?.toIso8601String(),
+      "dateOfBirth": dateOfBirth,
+      "gender": gender,
+      "maritalStatus": maritalStatus,
     };
   }
 
+  // copyWith allows you to create a modified copy of this instance.
   UserModel copyWith({
     String? profilePicture,
+    String? firstName,
+    String? lastName,
+    String? dateOfBirth,
+    String? gender,
+    String? maritalStatus,
   }) {
     return UserModel(
       id: id,
       email: email,
-      firstName: firstName,
-      lastName: lastName,
+      firstName: firstName ?? this.firstName,
+      lastName: lastName ?? this.lastName,
       fullName: fullName,
       username: username,
       roles: roles,
@@ -90,7 +106,11 @@ class UserModel {
       profilePicture: profilePicture ?? this.profilePicture,
       enabled: enabled,
       emailVerified: emailVerified,
+      location: location,
       createdAt: createdAt,
+      dateOfBirth: dateOfBirth ?? this.dateOfBirth,
+      gender: gender ?? this.gender,
+      maritalStatus: maritalStatus ?? this.maritalStatus,
     );
   }
 }

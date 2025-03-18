@@ -15,20 +15,24 @@ class SocialSupportRepositoryImpl implements SocialSupportRepository {
     String search = "",
     String sort = "id",
     String sortDirection = "ASC",}) async {
-      final url = ApiEndPoints.getSocialSupportResources(
-        page: page,
-        size: size,
-        search: search,
-        sort: sort,
-        sortDirection: sortDirection,
-      );
+      final url = ApiEndPoints.getSocialSupportResources();
+      final queryParams = <String, dynamic>{
+        "page": page,
+        "size": size,
+        "search": search,
+        "sort": sort,
+        "sortDirection": sortDirection,
+      };
       final token = await GlobalPreferences().getToken();
       final response = await _apiService.get(
         url,
         headers: {
         "Content-Type": "application/json",
         "Authorization": "Bearer $token",
-      },);
+      },
+        queryParams: queryParams,
+
+      );
       debugPrint("resposne repo $response");
 
       return PaginatedResponse<Supportsocialmodel>.fromJson(

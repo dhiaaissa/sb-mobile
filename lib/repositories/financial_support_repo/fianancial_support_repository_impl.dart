@@ -12,6 +12,13 @@ class FinaSupportReposotoryImpl implements FinancialSupportReposotory{
   @override
   Future<PaginatedResponse<FinancialResource>> getFinanacialSupport({required int page, required int size, String search = "",String sort = "id",  String sortDirection = "ASC"}) async {
       final url = ApiEndPoints.getFinancialSupportResources();
+      final queryParams = <String, dynamic>{
+        "page": page,
+        "size": size,
+        "search": search,
+        "sort": sort,
+        "sortDirection": sortDirection,
+      };
       final token = await GlobalPreferences().getToken();
       debugPrint("token fiance $token");
 
@@ -21,7 +28,9 @@ class FinaSupportReposotoryImpl implements FinancialSupportReposotory{
           headers: {
             "Content-Type" :"application/json",
             "Authorization" :"Bearer $token",
-          }
+          },
+        queryParams: queryParams,
+
       );
       debugPrint("finance repo response $response");
       return PaginatedResponse<FinancialResource>.fromJson(

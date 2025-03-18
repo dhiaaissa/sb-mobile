@@ -12,7 +12,6 @@ import 'package:sabeel/models/place_sugg.dart';
 import 'package:sabeel/models/user_model.dart';
 import 'package:sabeel/repositories/user_repo/user_repository_impl.dart';
 
-
 class UserRepositoryImpl implements UserRepository {
   final BaseApiService _apiService = NetworkApiService();
 
@@ -28,7 +27,6 @@ class UserRepositoryImpl implements UserRepository {
           "Content-Type": "application/json",
           "Authorization": "Bearer $token",
         },
-
       );
       return UserModel.fromJson(response);
     } on FetchDataException catch (e) {
@@ -47,14 +45,18 @@ class UserRepositoryImpl implements UserRepository {
     required LocationUserModel location,
   }) async {
     try {
-      final url = ApiEndPoints.updateUserProfile(); // Ensure this returns the correct endpoint URL.
+      // Use the endpoint for uploading personal information
+      final url = ApiEndPoints.updateUserProfile();
       final token = await GlobalPreferences().getToken();
-      debugPrint("token for user update $token");
+      debugPrint("Token for user update: $token");
 
       final headers = {
         "Content-Type": "application/json",
         "Authorization": "Bearer $token",
       };
+
+      // Build payload following the API documentation exactly:
+
       final body = {
         "id": id,
         "dateOfBirth": dateOfBirth,
@@ -71,10 +73,10 @@ class UserRepositoryImpl implements UserRepository {
           "longitude": location.lng,
         }
       };
-      debugPrint("Payload for upload personal information: ${jsonEncode(body)}");
+      debugPrint("Payload for user profile update: ${jsonEncode(body)}");
 
       final response = await _apiService.post(url, body, headers: headers);
-      debugPrint("user update response $response ");
+      debugPrint("User update response: $response");
       return UserModel.fromJson(response);
     } on FetchDataException catch (e) {
       rethrow;
@@ -86,7 +88,6 @@ class UserRepositoryImpl implements UserRepository {
     try {
       final url = ApiEndPoints.updateProfilePicture();
       final headers = <String, String>{};
-
 
       final file = await MultipartFile.fromFile(filePath, filename: "profile.jpg");
       final formData = FormData.fromMap({
@@ -127,15 +128,9 @@ class UserRepositoryImpl implements UserRepository {
       queryParams: {"input": input},
       headers: headers,
     );
-    // Expecting a List response
     if (response is List) {
-      return response
-          .map((json) => PlaceSuggestion.fromJson(json))
-          .toList();
+      return response.map((json) => PlaceSuggestion.fromJson(json)).toList();
     }
     return [];
   }
-
-
-
 }

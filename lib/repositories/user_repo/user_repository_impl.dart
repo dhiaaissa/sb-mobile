@@ -12,7 +12,7 @@ abstract class UserRepository {
     required String gender,
     required String secondaryPhoneNumber,
     required String villageName,
-    required LocationUserModel location, // New parameter
+    required LocationUserModel location,
   });
   Future<String> updateUserProfilePicture({required String filePath});
   Future<List<PlaceSuggestion>> getPlaceSuggestions(String input);

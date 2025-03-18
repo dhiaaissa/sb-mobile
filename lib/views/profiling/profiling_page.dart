@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/data/remote/Status.dart';
-// Replace with your own imports for your view models and models:
 import 'package:sabeel/models/locationModel.dart';
 import 'package:sabeel/models/place_sugg.dart';
 import 'package:sabeel/view_models/user/user_view_model.dart';
@@ -37,16 +36,15 @@ class _MultiFormPageState extends State<MultiFormPage> {
 
 
   final _updateProfileKey = GlobalKey<UpdateProfileStepState>();
-
   final _secondStepKey = GlobalKey<SecondStepState>();
-   final _thirdStepKey = GlobalKey<ThirdStepState>();
+  final _thirdStepKey = GlobalKey<ThirdStepState>();
   final _fourthStepKey = GlobalKey<FourthStepState>();
 
-  // List of steps – here we only include UpdateProfileStep.
+  // List of steps – UpdateProfileStep is the first.
   List<Widget> get steps => [
     UpdateProfileStep(key: _updateProfileKey),
-     SecondStep(key: _secondStepKey),
-     ThirdStep(key: _thirdStepKey),
+    SecondStep(key: _secondStepKey),
+    ThirdStep(key: _thirdStepKey),
     FourthStep(key: _fourthStepKey),
   ];
 
@@ -147,14 +145,13 @@ class _MultiFormPageState extends State<MultiFormPage> {
                 // Trigger submission logic for the current step
                 if (currentStep == 0) {
                   await _updateProfileKey.currentState?.submitStep();
-                }
-                 else if (currentStep == 1) {
-                   await _secondStepKey.currentState?.submitStep();
+                } else if (currentStep == 1) {
+                  await _secondStepKey.currentState?.submitStep();
                 } else if (currentStep == 2) {
-                   await _thirdStepKey.currentState?.submitStep();
-                 } else if (currentStep == 3) {
-                   await _fourthStepKey.currentState?.submitStep();
-                 }
+                  await _thirdStepKey.currentState?.submitStep();
+                } else if (currentStep == 3) {
+                  await _fourthStepKey.currentState?.submitStep();
+                }
 
                 // Navigate to next step (or finish)
                 if (isLastStep) {
@@ -163,7 +160,7 @@ class _MultiFormPageState extends State<MultiFormPage> {
                   setState(() => currentStep += 1);
                 }
               } catch (e) {
-                // Show any errors (for example, field validation errors)
+                // Show any errors (e.g., field validation errors)
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(e.toString()),
@@ -220,6 +217,7 @@ class _MultiFormPageState extends State<MultiFormPage> {
   }
 }
 
+/// ------------------ UPDATE PROFILE STEP ------------------
 class UpdateProfileStep extends StatefulWidget {
   const UpdateProfileStep({Key? key}) : super(key: key);
 
@@ -228,26 +226,27 @@ class UpdateProfileStep extends StatefulWidget {
 }
 
 class UpdateProfileStepState extends State<UpdateProfileStep> {
-  // Controllers for various text fields
+  // UI controllers (some fields might be used just for display)
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController  = TextEditingController();
   final TextEditingController phoneController     = TextEditingController();
   final TextEditingController addressController   = TextEditingController();
   final TextEditingController dobController       = TextEditingController();
   final TextEditingController countryController   = TextEditingController();
+  final TextEditingController locationController  = TextEditingController();
 
+  // For dropdown selection – these fields are relevant to the API payload.
   final List<String> maritalStatuses = ["SINGLE", "MARRIED", "DIVORCED"];
   String selectedMaritalStatus = "SINGLE";
   String gender = "MALE";
 
-  final TextEditingController locationController = TextEditingController();
   List<PlaceSuggestion> suggestions = [];
   LocationUserModel? selectedLocation;
 
   @override
   void initState() {
     super.initState();
-    // Fetch current user data after the first frame to pre-fill fields.
+    // Pre-fill fields with current user data
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final userVM = context.read<UserViewModel>();
       await userVM.fetchCurrentUser();
@@ -260,9 +259,10 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
           phoneController.text     = user.phoneNumber ?? "";
           addressController.text   = user.location?.address ?? "";
           countryController.text   = user.location?.country ?? "";
-          dobController.text       = "";
-          gender = "MALE";
-          selectedMaritalStatus = "SINGLE";
+          // For this API endpoint, only dateOfBirth, maritalStatus, and gender are used
+          dobController.text       = user.dateOfBirth ?? "2000-01-01";
+          gender                   = (user.gender ?? "MALE").toUpperCase();
+          selectedMaritalStatus    = user.maritalStatus ?? "SINGLE";
           locationController.text  = user.location?.city ?? "";
         });
       }
@@ -284,39 +284,34 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
   Future<void> submitStep() async {
     final userVM = context.read<UserViewModel>();
 
-    print("🚀 Sending Profile Update Request...");
-
-    // Ensure the user has selected a location
+    // Validate that a location has been selected
     if (selectedLocation == null) {
-      print("❌ Error: No location selected.");
       throw Exception("الرجاء اختيار الموقع الجغرافي من الاقتراحات");
     }
 
+    // Format gender value
+    final String genderValue = gender.trim().isEmpty ? "MALE" : gender.toUpperCase();
+
     try {
-      final response = await userVM.updateProfile(
-        firstName: firstNameController.text.trim().isEmpty ? " " : firstNameController.text.trim(),
-        lastName: lastNameController.text.trim().isEmpty ? " " : lastNameController.text.trim(),
-        phoneNumber: phoneController.text.trim().isEmpty ? " " : phoneController.text.trim(),
-        address: addressController.text.trim().isEmpty ? " " : addressController.text.trim(),
+      // IMPORTANT:
+      // Call updateProfile with only the fields required by the API.
+      await userVM.updateProfile(
         dateOfBirth: dobController.text.trim().isEmpty ? "2000-01-01" : dobController.text.trim(),
         maritalStatus: selectedMaritalStatus,
-        gender: gender,
-        country: countryController.text.trim().isEmpty ? " " : countryController.text.trim(),
+        gender: genderValue,
         secondaryPhoneNumber: phoneController.text.trim(),
         villageName: "Dar Chaabane",
-        location: selectedLocation!, // Now we are sure it's not null
+        location: selectedLocation!,
       );
 
-
-      // Refresh user data
+      // Optionally, refresh user data:
       await userVM.fetchCurrentUser();
+      debugPrint("🔄 UI Updated with latest user data!");
     } catch (error) {
-      print("❌ Profile Update Failed: $error");
-      throw Exception("تعذر تحديث الملف الشخصي");
+      debugPrint("❌ Profile Update Failed: $error");
+      throw Exception("تعذر تحديث الملف الشخصي: $error");
     }
   }
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -340,37 +335,30 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Step indicator (for example, "1/5")
+          // Step indicator (e.g., "1/5")
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 "1/5",
-                style: GoogleFonts.roboto(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: GoogleFonts.roboto(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               Text(
                 "Profiling (إنشاء حساب شخصي)",
-                style: GoogleFonts.roboto(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                ),
+                style: GoogleFonts.roboto(fontSize: 14, fontWeight: FontWeight.w400),
               ),
             ],
           ),
           const SizedBox(height: 16),
           Text(
             "معلومات شخصية",
-            style: GoogleFonts.roboto(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
+            style: GoogleFonts.roboto(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
+          // These fields are displayed for the user even though they are not sent by this endpoint.
           _buildTextField("الاسم", firstNameController),
           _buildTextField("اللقب", lastNameController),
+          // The following fields are used by the API:
           _buildTextField("العمر", dobController),
           _buildTextField("الهاتف", phoneController),
           _buildTextField("العنوان", addressController),
@@ -424,7 +412,7 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
           ),
           const SizedBox(height: 8),
           _buildLocationField(),
-          // Display suggestions (if any)
+          // Display suggestions if available
           if (suggestions.isNotEmpty)
             Container(
               margin: const EdgeInsets.only(top: 8),
@@ -442,9 +430,8 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
                   return ListTile(
                     title: Text(suggestion.description),
                     onTap: () async {
-                      // When a suggestion is tapped, fetch detailed location info.
-                      final details =
-                      await userVM.getPlaceDetails(suggestion.placeId);
+                      // Fetch detailed location info when a suggestion is tapped.
+                      final details = await userVM.getPlaceDetails(suggestion.placeId);
                       if (details != null) {
                         setState(() {
                           selectedLocation = details;
@@ -462,7 +449,7 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
     );
   }
 
-  // A helper method to build a text field with extra padding.
+  // Helper method to build a text field with padding.
   Widget _buildTextField(String label, TextEditingController controller) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -484,7 +471,7 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
     );
   }
 
-  // A helper method to build the location field.
+  // Helper method to build the location input field.
   Widget _buildLocationField() {
     return TextField(
       controller: locationController,
