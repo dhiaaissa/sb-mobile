@@ -103,7 +103,7 @@ class NetworkApiService extends BaseApiService {
 
   @override
   Future<dynamic> get(String url,
-      {Map<String, String>? headers, Map<String, dynamic>? queryParams}) async {
+      {Map<String, String>? headers, Map<String, dynamic>? queryParams,Options? options}) async {
     try {
       queryParams ??= {};
       Uri finalUri = Uri.parse(url).replace(
@@ -125,7 +125,7 @@ class NetworkApiService extends BaseApiService {
 
   @override
   Future<dynamic> post(String url, dynamic data,
-      {Map<String, String>? headers, Map<String, dynamic>? queryParams}) async {
+      {Map<String, String>? headers, Map<String, dynamic>? queryParams,Options? options}) async {
     try {
       queryParams ??= {};
       Uri finalUri = Uri.parse(url).replace(
@@ -136,7 +136,7 @@ class NetworkApiService extends BaseApiService {
         finalUri.toString(),
         data: data,
         queryParameters: queryParams,
-        options: Options(headers: headers),
+        options:options != null ? options: Options(headers: headers),
       );
       debugPrint(" API Response: ${response.statusCode}");
       debugPrint(" API Response: ${response.data}");
@@ -159,12 +159,12 @@ class NetworkApiService extends BaseApiService {
 
   @override
   Future<dynamic> put(String url, dynamic data,
-      {Map<String, String>? headers}) async {
+      {Map<String, String>? headers,Options? options}) async {
     try {
       Response response = await _dio.put(
         url,
         data: data,
-        options: Options(headers: headers),
+        options:options != null ? options: Options(headers: headers),
       );
       debugPrint(" API Response: ${response.data}");
       return response.data;
@@ -184,7 +184,7 @@ class NetworkApiService extends BaseApiService {
   }
 
   @override
-  Future<dynamic> delete(String url) async {
+  Future<dynamic> delete(String url,Options? options) async {
     try {
       Response response = await _dio.delete(url);
       return response.data;
@@ -195,12 +195,12 @@ class NetworkApiService extends BaseApiService {
 
   @override
   Future<dynamic> patch(String url, dynamic data,
-      {Map<String, String>? headers}) async {
+      {Map<String, String>? headers,Options? options}) async {
     try {
       Response response = await _dio.patch(
         url,
         data: data,
-        options: Options(headers: headers),
+        options:options != null ? options: Options(headers: headers),
       );
       debugPrint(" API Response: ${response.data}");
       return response.data;
@@ -222,7 +222,7 @@ class NetworkApiService extends BaseApiService {
 
   @override
   Future getDirectory(String url,
-      {Map<String, String>? headers, Map<String, dynamic>? queryParams}) async {
+      {Map<String, String>? headers, Map<String, dynamic>? queryParams,Options? options}) async {
     try {
       queryParams ??= {};
       Uri finalUri = Uri.parse(url).replace(
@@ -232,7 +232,7 @@ class NetworkApiService extends BaseApiService {
       print("Final URL: $finalUri");
       Response response = await _dio.get(
         finalUri.toString(),
-        options: Options(headers: headers),
+        options:options != null ? options: Options(headers: headers),
       );
       return response.data;
     } catch (e) {
