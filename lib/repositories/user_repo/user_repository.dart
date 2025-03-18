@@ -38,10 +38,10 @@ class UserRepositoryImpl implements UserRepository {
   Future<UserModel> updateUserProfile({
     required String id,
     required String dateOfBirth,
-    required String maritalStatus,
+    required String firstName,
     required String gender,
-    required String secondaryPhoneNumber,
-    required String villageName,
+    required String phoneNumber,
+    required String lastName,
     required LocationUserModel location,
   }) async {
     try {
@@ -59,11 +59,11 @@ class UserRepositoryImpl implements UserRepository {
 
       final body = {
         "id": id,
+        "firstName": firstName,
+        "lastName": lastName,
         "dateOfBirth": dateOfBirth,
-        "maritalStatus": maritalStatus,
         "gender": gender,
-        "secondaryPhoneNumber": secondaryPhoneNumber,
-        "villageName": villageName,
+        "phoneNumber": phoneNumber,
         "location": {
           "address": location.address,
           "city": location.city,
@@ -73,9 +73,10 @@ class UserRepositoryImpl implements UserRepository {
           "longitude": location.lng,
         }
       };
+
       debugPrint("Payload for user profile update: ${jsonEncode(body)}");
 
-      final response = await _apiService.post(url, body, headers: headers);
+      final response = await _apiService.patch(url, body, headers: headers);
       debugPrint("User update response: $response");
       return UserModel.fromJson(response);
     } on FetchDataException catch (e) {

@@ -49,8 +49,8 @@ class _HomePageState extends State<HomePage> {
       ProgrammeScreen(selectedIndex: widget.tabBarIndex ?? null,),
       ResourcesScreen(),
       //CircleQuizScreen()
-      SurveyPage(),
-      //MultiFormPage(),
+      //SurveyPage(),
+      MultiFormPage(),
     ];
     super.initState();
   }

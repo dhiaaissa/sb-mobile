@@ -41,10 +41,10 @@ class UserViewModel extends ChangeNotifier {
 
   Future<void> updateProfile({
     required String dateOfBirth,
-    required String maritalStatus,
+    required String firstName,
     required String gender,
-    required String secondaryPhoneNumber,
-    required String villageName,
+    required String phoneNumber,
+    required String lastName,
     required LocationUserModel location,
   }) async {
     if (currentUser == null) return;
@@ -56,10 +56,10 @@ class UserViewModel extends ChangeNotifier {
       final updatedUser = await userRepository.updateUserProfile(
         id: currentUser!.id,
         dateOfBirth: dateOfBirth,
-        maritalStatus: maritalStatus,
+        firstName: firstName,
         gender: gender,
-        secondaryPhoneNumber: secondaryPhoneNumber,
-        villageName: villageName,
+        phoneNumber: phoneNumber,
+        lastName: lastName,
         location: location,
       );
 

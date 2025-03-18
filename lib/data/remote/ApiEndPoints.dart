@@ -13,7 +13,7 @@ class ApiEndPoints {
 
   static String uploadUserWorkexperience (String userId) => "$baseUrl/users/profile/work-experience?userId=$userId";
 
-  static String uploadUserConstraints (String userId) => "$baseUrl/users/profile/training?userId=$userId";
+  static String uploadUserConstraints (String userId) => "$baseUrl/users/profile/user-constraint?userId=$userId";
 
   static String uploadEducationLevel(String userId) => "$baseUrl/users/profile/education?userId=$userId";
 
@@ -22,9 +22,9 @@ class ApiEndPoints {
   /// profiling get
   static String getUserTraining (String userId) => "$baseUrl/users/profile/training/$userId";
 
-  static String getUserWorkexperience (String userId) => "$baseUrl/users/profile/workexperience/$userId";
+  static String getUserWorkexperience (String userId) => "$baseUrl/users/profile/work-experience/$userId";
 
-  static String getUserConstraints (String userId) => "$baseUrl/users/profile/training/$userId";
+  static String getUserConstraints (String userId) => "$baseUrl/users/profile/user-constraint/$userId";
 
   static String getEducationLevel(String userId) => "$baseUrl/users/profile/education/$userId";
 
@@ -34,7 +34,7 @@ class ApiEndPoints {
   static String getCurrentUser() => "$baseUrl/users/me";
 
 
-  static String updateUserProfile() => "$baseUrl/users/upload-personal-information";
+  static String updateUserProfile() => "$baseUrl/users/update-profile";
 
   static String updateProfilePicture() => "$baseUrl/users/profile-picture";
 

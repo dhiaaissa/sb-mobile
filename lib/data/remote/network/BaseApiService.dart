@@ -8,6 +8,4 @@ abstract class BaseApiService {
   Future<dynamic> put(String url, dynamic data, {Map<String, String>? headers,Options? options});
   Future<dynamic> delete(String url,Options? options);
   Future<dynamic> patch(String url, dynamic data, {Map<String, String>? headers,Options? options});
-
-
 }

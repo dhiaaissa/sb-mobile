@@ -4,7 +4,9 @@ import 'package:provider/provider.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/models/locationModel.dart';
 import 'package:sabeel/models/place_sugg.dart';
+import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/user/user_view_model.dart';
+import 'package:sabeel/views/profiling/fifth_step_screen.dart';
 import 'package:sabeel/views/profiling/fourth_step_screen.dart';
 import 'package:sabeel/views/profiling/second_step_screen.dart';
 import 'package:sabeel/views/profiling/third_step_screen.dart';
@@ -39,6 +41,7 @@ class _MultiFormPageState extends State<MultiFormPage> {
   final _secondStepKey = GlobalKey<SecondStepState>();
   final _thirdStepKey = GlobalKey<ThirdStepState>();
   final _fourthStepKey = GlobalKey<FourthStepState>();
+  final _fifthStepKey = GlobalKey<FifthStepState>(); // <-- Add this
 
   // List of steps – UpdateProfileStep is the first.
   List<Widget> get steps => [
@@ -46,6 +49,8 @@ class _MultiFormPageState extends State<MultiFormPage> {
     SecondStep(key: _secondStepKey),
     ThirdStep(key: _thirdStepKey),
     FourthStep(key: _fourthStepKey),
+    FifthStep(key: _fifthStepKey),
+
   ];
 
   bool get isFirstStep => currentStep == 0;
@@ -85,20 +90,11 @@ class _MultiFormPageState extends State<MultiFormPage> {
               ),
               const SizedBox(height: 24.0),
               Expanded(
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    return SingleChildScrollView(
-                      clipBehavior: Clip.none,
-                      child: ConstrainedBox(
-                        constraints:
-                        BoxConstraints(minHeight: constraints.maxHeight),
-                        // Display the current step’s widget
-                        child: steps[currentStep],
-                      ),
-                    );
-                  },
+                child: SingleChildScrollView(
+                  child: steps[currentStep],
                 ),
               ),
+
               const SizedBox(height: 20.0),
               _buildContinueButton(),
               const SizedBox(height: 20.0),
@@ -152,8 +148,11 @@ class _MultiFormPageState extends State<MultiFormPage> {
                 } else if (currentStep == 3) {
                   await _fourthStepKey.currentState?.submitStep();
                 }
+                else if (currentStep == 4) {
+                  //  <-- The new step
+                  await _fifthStepKey.currentState?.submitStep();
+                }
 
-                // Navigate to next step (or finish)
                 if (isLastStep) {
                   _finishForm();
                 } else {
@@ -217,7 +216,6 @@ class _MultiFormPageState extends State<MultiFormPage> {
   }
 }
 
-/// ------------------ UPDATE PROFILE STEP ------------------
 class UpdateProfileStep extends StatefulWidget {
   const UpdateProfileStep({Key? key}) : super(key: key);
 
@@ -259,10 +257,8 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
           phoneController.text     = user.phoneNumber ?? "";
           addressController.text   = user.location?.address ?? "";
           countryController.text   = user.location?.country ?? "";
-          // For this API endpoint, only dateOfBirth, maritalStatus, and gender are used
           dobController.text       = user.dateOfBirth ?? "2000-01-01";
           gender                   = (user.gender ?? "MALE").toUpperCase();
-          selectedMaritalStatus    = user.maritalStatus ?? "SINGLE";
           locationController.text  = user.location?.city ?? "";
         });
       }
@@ -284,31 +280,36 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
   Future<void> submitStep() async {
     final userVM = context.read<UserViewModel>();
 
-    // Validate that a location has been selected
+    // Check if the location is set
     if (selectedLocation == null) {
-      throw Exception("الرجاء اختيار الموقع الجغرافي من الاقتراحات");
+      // Show pop-up dialog to clarify that location is required
+      await showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('تنبيه'),
+          content: const Text('الرجاء التأكد من اختيار الموقع الجغرافي.'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('حسناً'),
+            ),
+          ],
+        ),
+      );
+      return; // Prevent further execution until location is set
     }
 
-    // Format gender value
-    final String genderValue = gender.trim().isEmpty ? "MALE" : gender.toUpperCase();
-
     try {
-      // IMPORTANT:
-      // Call updateProfile with only the fields required by the API.
       await userVM.updateProfile(
-        dateOfBirth: dobController.text.trim().isEmpty ? "2000-01-01" : dobController.text.trim(),
-        maritalStatus: selectedMaritalStatus,
-        gender: genderValue,
-        secondaryPhoneNumber: phoneController.text.trim(),
-        villageName: "Dar Chaabane",
+        dateOfBirth: dobController.text.trim(),
+        firstName: firstNameController.text,
+        gender: gender,
+        phoneNumber: phoneController.text.trim(),
+        lastName: lastNameController.text,
         location: selectedLocation!,
       );
-
-      // Optionally, refresh user data:
       await userVM.fetchCurrentUser();
-      debugPrint("🔄 UI Updated with latest user data!");
     } catch (error) {
-      debugPrint("❌ Profile Update Failed: $error");
       throw Exception("تعذر تحديث الملف الشخصي: $error");
     }
   }
@@ -336,32 +337,16 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Step indicator (e.g., "1/5")
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                "1/5",
-                style: GoogleFonts.roboto(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
-              Text(
-                "Profiling (إنشاء حساب شخصي)",
-                style: GoogleFonts.roboto(fontSize: 14, fontWeight: FontWeight.w400),
-              ),
-            ],
-          ),
           const SizedBox(height: 16),
           Text(
             "معلومات شخصية",
             style: GoogleFonts.roboto(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-          // These fields are displayed for the user even though they are not sent by this endpoint.
-          _buildTextField("الاسم", firstNameController),
-          _buildTextField("اللقب", lastNameController),
-          // The following fields are used by the API:
-          _buildTextField("العمر", dobController),
-          _buildTextField("الهاتف", phoneController),
-          _buildTextField("العنوان", addressController),
+          _buildTextField("الاسم", firstNameController,""),
+          _buildTextField("اللقب", lastNameController,""),
+          _buildTextField("العمر", dobController,""),
+          _buildTextField("الهاتف", phoneController,""),
           // Gender selection
           Text(
             "الجنس",
@@ -384,28 +369,8 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
             ],
           ),
           const SizedBox(height: 8),
-          // Marital status dropdown
-          Text(
-            "الحالة الاجتماعية",
-            style: GoogleFonts.roboto(fontWeight: FontWeight.bold),
-          ),
-          DropdownButton<String>(
-            isExpanded: true,
-            value: selectedMaritalStatus,
-            items: maritalStatuses
-                .map((status) => DropdownMenuItem<String>(
-              value: status,
-              child: Text(status),
-            ))
-                .toList(),
-            onChanged: (value) {
-              setState(() {
-                selectedMaritalStatus = value!;
-              });
-            },
-          ),
+
           const SizedBox(height: 16),
-          // Location field with suggestions
           Text(
             "الموقع الجغرافي",
             style: GoogleFonts.roboto(fontWeight: FontWeight.bold),
@@ -430,7 +395,6 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
                   return ListTile(
                     title: Text(suggestion.description),
                     onTap: () async {
-                      // Fetch detailed location info when a suggestion is tapped.
                       final details = await userVM.getPlaceDetails(suggestion.placeId);
                       if (details != null) {
                         setState(() {
@@ -450,20 +414,19 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
   }
 
   // Helper method to build a text field with padding.
-  Widget _buildTextField(String label, TextEditingController controller) {
+  Widget _buildTextField(String label, TextEditingController controller,String hintText) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: EdgeInsets.only(bottom: 12.v),
       child: TextField(
         controller: controller,
-        style: GoogleFonts.roboto(),
         decoration: InputDecoration(
           labelText: label,
-          labelStyle: GoogleFonts.roboto(),
+          hintText: hintText,
+          hintStyle: GoogleFonts.roboto(color: Colors.grey),
           filled: true,
-          fillColor: Colors.grey.shade200,
-          contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+          fillColor: textFieldColor,
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide.none,
           ),
         ),

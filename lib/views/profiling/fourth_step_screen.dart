@@ -126,7 +126,6 @@ class FourthStepState extends State<FourthStep> {
     final viewModel = Provider.of<ProfilingViewModel>(context, listen: false);
     await viewModel.uploadWorkexperience(userId, workExperienceData);
   }
-  // -----------------------------------------------------------
 
   Future<void> _selectDate(BuildContext context, bool isStartDate) async {
     DateTime initialDate = DateTime.now();
