@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
@@ -26,7 +27,9 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> loginWithCode(String code,BuildContext context) async {
     final tokenData = await remote.exchangeCodeForToken(code);
     String idToken = tokenData['id_token'];
-    GlobalPreferences().saveToken(idToken);
+    String accessToken = tokenData['access_token'];
+    GlobalPreferences().saveToken(accessToken);
+    GlobalPreferences().saveIdToken(idToken);
     GlobalPreferences().saveRefreshToken(tokenData['refresh_token']);
     print("Tok: $idToken");
     if (idToken == null) {
@@ -71,16 +74,13 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<int> logout() async {
     try {
-      final String url = ApiEndPoints.logout();
-      String? userId =  GlobalPreferences().getUserId();
-      String? token = await GlobalPreferences().getToken();
-      final headers = {
-        'Authorization': 'Bearer $token',
-      };
+      final url = dotenv.env['KEYCLOAK_BASE_URL']!+ApiEndPoints.logout();
+
       Map<String,dynamic> queryParams = {
-        "id" : "${userId}"
+          "client_id" : dotenv.env['CLIENT_ID'],
+          "id_token_hint" :GlobalPreferences().getIdToken()
       };
-      final response = await _apiService.post(url,null,headers: headers,queryParams: queryParams);
+      final response = await _apiService.post(url,null,queryParams: queryParams);
       if (response.statusCode == 200){
         GlobalPreferences().clearPrefs();
       }
