@@ -22,10 +22,10 @@ class UserViewModel extends ChangeNotifier {
     try {
       currentUser = await userRepository.getCurrentUser();
 
-      if (currentUser?.location?.latitude != null &&
-          currentUser?.location?.longitude != null) {
-        await GlobalPreferences().saveLat(currentUser!.location!.latitude!);
-        await GlobalPreferences().saveLng(currentUser!.location!.longitude!);
+      if (currentUser?.location?.lat != null &&
+          currentUser?.location?.lng != null) {
+        await GlobalPreferences().saveLat(currentUser!.location!.lat!);
+        await GlobalPreferences().saveLng(currentUser!.location!.lng!);
       }
       await GlobalPreferences().saveName(currentUser!.firstName);
       await GlobalPreferences().saveFullName(currentUser!.fullName! );
