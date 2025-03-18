@@ -37,13 +37,9 @@ class TrainingRepoIMP implements TrainingRepo {
   @override
   Future<TrainingModelPaginated> getAllTrainingsWithMatch(Map<String,dynamic> queryParams) async {
     final String url = ApiEndPoints.getAllTrainingsWithMatch();
-    String? token = await GlobalPreferences().getToken();
-    final headers = {
-      'Authorization': 'Bearer $token',
-    };
     print("my query params $queryParams");
     try {
-      final response = await _apiService.get(url, headers: headers,queryParams: queryParams);
+      final response = await _apiService.get(url,queryParams: queryParams);
       return TrainingModelPaginated.fromJson(response);
     } catch (e) {
       print("error $e");

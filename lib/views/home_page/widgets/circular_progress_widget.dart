@@ -2,10 +2,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
-
 import '../../../consts/colors.dart';
 import '../../../consts/styles.dart';
+import '../../../data/local/shared_preferences.dart';
 import '../../../languages/language.dart';
+import '../home_view.dart';
+import '../../../languages/language.dart';
+
 
 class CircularProgressWidget extends StatefulWidget {
   const CircularProgressWidget({super.key});
@@ -15,6 +18,13 @@ class CircularProgressWidget extends StatefulWidget {
 }
 
 class _CircularProgressWidgetState extends State<CircularProgressWidget> {
+
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return  Container(
@@ -42,7 +52,7 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
             radius: 60.0,
             lineWidth: 10.0,
             percent: 50 / 100,
-            arcBackgroundColor: light_purple_color,
+            arcBackgroundColor: Color(0XFFFBD0C6),
             animationDuration: 1000,
             curve: Curves.easeInOut,
             arcType: ArcType.FULL,
@@ -50,8 +60,9 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text("50%",style: AppStyles.label_style_w8_22(neutral900),),
-                Text("مرحباً بك مريم",style: AppStyles.label_style_w6_12(neutral900),),
+                Text("50%",style: AppStyles.label_style_w8_22(Color(0XFFF05938)),),
+                Text("مرحباً بك  ${GlobalPreferences().getName()}",style: AppStyles.label_style_w7_14(neutral900),),
+
               ],
             ),
             center: Container(
@@ -72,7 +83,8 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
                 ),
               ),
             ),
-            progressColor: primary500,
+            progressColor: Color(0XFFF05938),
+
             circularStrokeCap: CircularStrokeCap.round,
             animation: true,
           ),
@@ -81,7 +93,7 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
             width: MediaQuery.sizeOf(context).width,
             height: 40,
             padding: EdgeInsets.zero,
-            text: Languages.of(context)!.markdayText,
+            text:"أكمل ملفك الشخصي",
             enableScaleAnimation: true,
             elevation: 0,
             color: primary500,
@@ -90,6 +102,8 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
                 borderRadius: BorderRadius.circular(9)
             ),
             onTap: () {
+              HomePage(index: 3,).launch(context,isNewTask: true);
+
 
             },
           ),

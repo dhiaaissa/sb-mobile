@@ -15,6 +15,7 @@ class UpdateProfileStep extends StatefulWidget {
 
 class UpdateProfileStepState extends State<UpdateProfileStep> {
   // Controllers for form fields
+
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
@@ -105,7 +106,7 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
     final userVM = context.watch<UserViewModel>();
     final response = userVM.response;
 
-    // Show loading spinner while fetching data
+    // If loading, show spinner
     if (response.status == Status.loading) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -201,7 +202,7 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
     );
   }
 
-  // Helper function to create a text field
+
   Widget _buildTextField(String label, TextEditingController controller) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),

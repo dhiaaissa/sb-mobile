@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:sabeel/view_models/auth/auth_view_model.dart';
 import 'package:sabeel/view_models/code_pin/code_pin_view_model.dart';
+import '../../data/local/shared_preferences.dart';
 import '../home_page/home_view.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -43,7 +44,8 @@ class LoginScreen extends StatelessWidget {
                 final code = Uri.parse(url).queryParameters['code'];
                 debugPrint("Authorization code received: $code");
                 if (code != null) {
-                  await authViewModel.login(code);
+                  await authViewModel.login(code,context);
+
                   //final token = await authViewModel.getToken();
                   //debugPrint("Token after login: $token");
 
@@ -51,6 +53,8 @@ class LoginScreen extends StatelessWidget {
                     final verifiedPin = codePinViewModel.verifiedPinCode;
                     if (verifiedPin != null) {
                       await authViewModel.linkPin(verifiedPin);
+                      GlobalPreferences().saveIsQrScanned(true);
+
                       debugPrint("Linked verified PIN: $verifiedPin");
                     } else {
                       debugPrint("No verified PIN found!");

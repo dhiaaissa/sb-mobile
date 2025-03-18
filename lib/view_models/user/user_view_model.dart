@@ -4,6 +4,7 @@ import 'package:sabeel/data/remote/ApiResponse.dart';
 import 'package:sabeel/models/user_model.dart';
 import 'package:sabeel/models/locationModel.dart';
 import 'package:sabeel/models/place_sugg.dart';
+
 import 'package:sabeel/repositories/user_repo/user_repository_impl.dart';
 
 class UserViewModel extends ChangeNotifier {
@@ -20,21 +21,16 @@ class UserViewModel extends ChangeNotifier {
     notifyListeners();
     try {
       currentUser = await userRepository.getCurrentUser();
-
-      if (currentUser?.location?.latitude != null && currentUser?.location?.longitude != null) {
-        await GlobalPreferences().saveLat(currentUser!.location!.latitude!);
-        await GlobalPreferences().saveLng(currentUser!.location!.longitude!);
+      debugPrint(" lat: ${currentUser?.location?.lat}, lng: ${currentUser?.location?.lng}");
+      if (currentUser?.location?.lat != null && currentUser?.location?.lng != null) {
+        await GlobalPreferences().saveLat(currentUser!.location!.lat!);
+        await GlobalPreferences().saveLng(currentUser!.location!.lng!);
       }
-
-      final lat = await GlobalPreferences().getLat();
-      final lang = await GlobalPreferences().getLng();
-      debugPrint("lat : $lat ");
-      debugPrint("lang : $lang ");
-
+      await GlobalPreferences().saveName(currentUser!.firstName);
+      await GlobalPreferences().saveFullName(currentUser!.fullName! );
+      await GlobalPreferences().saveUserEmail(currentUser!.email!);
+      await GlobalPreferences().saveProfilePicture(currentUser!.profilePicture ?? "null");
       _response = ApiResponse.completed(currentUser);
-
-
-
     } catch (e) {
       _response = ApiResponse.error("WRONG DATA");
     } finally {
@@ -80,7 +76,6 @@ class UserViewModel extends ChangeNotifier {
       notifyListeners();
     }
   }
-
 
   Future<void> updateProfilePicture(String filePath) async {
     _response = ApiResponse.loading();
