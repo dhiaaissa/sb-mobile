@@ -6,6 +6,7 @@ import '../../../consts/colors.dart';
 import '../../../consts/styles.dart';
 import '../../../data/local/shared_preferences.dart';
 import '../../../languages/language.dart';
+import '../../profiling/profiling_page.dart';
 import '../home_view.dart';
 import '../../../languages/language.dart';
 
@@ -102,9 +103,7 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
                 borderRadius: BorderRadius.circular(9)
             ),
             onTap: () {
-              HomePage(index: 3,).launch(context,isNewTask: true);
-
-
+              MultiFormPage().launch(context);
             },
           ),
 

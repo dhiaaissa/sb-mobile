@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/models/locationModel.dart';
@@ -8,6 +9,8 @@ import 'package:sabeel/view_models/user/user_view_model.dart';
 import 'package:sabeel/views/profiling/fourth_step_screen.dart';
 import 'package:sabeel/views/profiling/second_step_screen.dart';
 import 'package:sabeel/views/profiling/third_step_screen.dart';
+
+import '../home_page/home_view.dart';
 
 
 // Colors and constants
@@ -59,11 +62,11 @@ class _MultiFormPageState extends State<MultiFormPage> {
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,
         elevation: 0,
-        leading:isFirstStep ? Container(): IconButton(
+        leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
             if (isFirstStep) {
-              Navigator.pop(context);
+              HomePage(index: 1,).launch(context,isNewTask: true);
             } else {
               setState(() => currentStep -= 1);
             }
