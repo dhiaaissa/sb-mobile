@@ -103,53 +103,20 @@ class _DetailPsyState extends State<DetailPsy> {
       children: [
         const SizedBox(height: 10.0),
         Text(
-          "المساعدة المصممة خصيصًا لتلبية احتياجاتك",
+          resource.name!,
           style: AppStyles.label_style_w6_16(neutral900),
           textAlign: TextAlign.right,
         ),
-        const SizedBox(height: 6),
-        _buildFramedRow("النقاط",  '0', isPointsRow: true),
         const SizedBox(height: 16),
-        Container(
-          margin: const EdgeInsets.only(bottom: 16, top: 16),
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: tertiary50,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "ملفك الشخصي غير مكتمل! أضف معلوماتك لتتمكن من التقديم.",
-                style: AppStyles.label_style_w7_30(neutral900),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
-              GestureDetector(
-                onTap: () {
-                  // Navigate to profile completion page.
-                },
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  decoration: BoxDecoration(
-                    color: tertiary200,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    'أكمل ملف التعريف الخاص بي',
-                    style: AppStyles.label_style_w7_30(tertiary500),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+        _buildFramedRow("المكان", resource.city ),
+        resource.address == null ? Container(): const SizedBox(height: 16),
+        resource.address == null ? Container():  _buildFramedRow("العنوان الكامل", resource.address! ),
+        resource.address == null ? Container(): const SizedBox(height: 16),
+        resource.link == null ? Container(): _buildFramedRow("رابط", resource.link ?? ''),
         const SizedBox(height: 16),
-        _buildFramedRow("المدة ", resource.link ?? '12/05/2020 إلى 10/09/2020'),
-        _buildFramedRow("رابط", resource.link ?? ''),
+        _buildFramedRow("المستهدف", resource.target ?? ''),
+        const SizedBox(height: 16),
+        _buildFramedRow("المنظم", resource.responsible ?? ''),
         const SizedBox(height: 16),
         Container(
           margin: const EdgeInsets.only(bottom: 12),

@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/shared_widget/communicationCard.dart';
 import 'package:sabeel/shared_widget/shimmer_widget.dart';
 import 'package:sabeel/view_models/social_support/social_support_vm.dart';
 import 'package:sabeel/utils/size_utils.dart';
+
+import 'details_com_screen.dart';
 
 class CommunicationTab extends StatefulWidget {
   const CommunicationTab({Key? key}) : super(key: key);
@@ -103,7 +106,14 @@ class _CommunicationTabState extends State<CommunicationTab> {
                           name: resource.partner?.name,
                           city: resource.partner?.location?.city,
                           description: resource.description,
-                        );
+                        ).onTap((){
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => DetailsCom(ComId: resource.id),
+                            ),
+                          );
+                        });
                       },
                     ),
                   ),

@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/shared_widget/psychologieCard.dart';
 import 'package:sabeel/shared_widget/shimmer_widget.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/psychological_support/psychological_support_vm.dart';
 import 'package:sabeel/data/remote/Status.dart';
+
+import 'detail_psy_screen.dart';
 
 
 class SoutienPsychologiqueTab extends StatefulWidget {
@@ -105,7 +108,14 @@ class _SoutienPsychologiqueTabState extends State<SoutienPsychologiqueTab> {
                           city: resource.city,
                           type: resource.target,
                           description: resource.description,
-                        );
+                        ).onTap((){
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => DetailPsy(PsyId: resource.id),
+                            ),
+                          );
+                        });
                       },
                     ),
                   ),
