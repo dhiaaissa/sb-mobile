@@ -3,17 +3,18 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/Status.dart';
-import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/profiling/profiling_view_model.dart';
+import 'package:sabeel/utils/size_utils.dart';
 
 class SecondStep extends StatefulWidget {
   const SecondStep({Key? key}) : super(key: key);
 
   @override
-  _SecondStepState createState() => _SecondStepState();
+  State<SecondStep> createState() => SecondStepState();
 }
 
-class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateMixin {
+class SecondStepState extends State<SecondStep>
+    with SingleTickerProviderStateMixin {
   String? _selectedLevel;
   String? _selectedType;
 
@@ -36,7 +37,6 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
     "Doctorat",
   ];
 
-
   @override
   void initState() {
     super.initState();
@@ -47,7 +47,12 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
     _animation = Tween<double>(begin: 0, end: 1).animate(_controller);
     _controller.forward();
     _fetchExistingData();
+  }
 
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   void _fetchExistingData() async {
@@ -57,49 +62,25 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
       await viewModel.fetchEducationData(userId);
 
       if (viewModel.response.status == Status.completed) {
-        print("Fetched Data: ${viewModel.response.data}");
-
         setState(() {
           _existingEducationData = viewModel.response.data;
           _selectedLevel = _existingEducationData?['levelOfEducation'];
           _selectedType = _existingEducationData?['typeOfEducation'];
         });
-      } else {
-        print("Failed to fetch data. Status: ${viewModel.response.status}");
       }
     }
   }
 
-
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-
-
-  void _submitEducationData() async {
+  // ------------------ MAIN SUBMISSION METHOD ------------------
+  Future<void> submitStep() async {
+    // Validate
     if (_selectedLevel == null || _selectedType == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("الرجاء اختيار المستوى التعليمي ونوع التعليم"),
-          backgroundColor: Colors.red,
-        ),
-      );
-      return;
+      throw Exception("الرجاء اختيار المستوى التعليمي ونوع التعليم");
     }
 
     String? userId = await GlobalPreferences().getUserId();
     if (userId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("حدث خطأ في جلب معرف المستخدم"),
-          backgroundColor: Colors.red,
-        ),
-      );
-      return;
+      throw Exception("حدث خطأ في جلب معرف المستخدم");
     }
 
     Map<String, dynamic> educationData = {
@@ -107,18 +88,10 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
       "typeOfEducation": _selectedType,
     };
 
-
-    await Provider.of<ProfilingViewModel>(context, listen: false)
-        .uploadEducationLevel(userId, educationData);
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text("تم تحديث البيانات بنجاح"),
-        backgroundColor: Colors.green,
-      ),
-    );
+    final viewModel = Provider.of<ProfilingViewModel>(context, listen: false);
+    await viewModel.uploadEducationLevel(userId, educationData);
   }
-
+  // -----------------------------------------------------------
 
   void _showLevelPicker() {
     showModalBottomSheet(
@@ -130,7 +103,7 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
       builder: (context) {
         return Container(
           padding: EdgeInsets.all(16.h),
-          height: 400.v, // Responsive height
+          height: 400.v,
           child: ListView(
             children: _educationLevels.map((level) {
               return ListTile(
@@ -163,7 +136,7 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
       builder: (context) {
         return Container(
           padding: EdgeInsets.all(16.h),
-          height: 400.v, // Responsive height
+          height: 400.v,
           child: ListView(
             children: _educationTypes.map((type) {
               return ListTile(
@@ -202,7 +175,7 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
               ),
               const SizedBox(height: 24),
 
-              // LEVEL OF EDUCATION - Bottom sheet picker
+              // LEVEL OF EDUCATION
               Text("اختر المستوى التعليمي", style: GoogleFonts.roboto(fontSize: 16)),
               const SizedBox(height: 8),
               GestureDetector(
@@ -233,7 +206,7 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
               ),
               const SizedBox(height: 24),
 
-              // TYPE OF EDUCATION - Bottom sheet picker
+              // TYPE OF EDUCATION
               Text("نوع التعليم", style: GoogleFonts.roboto(fontSize: 16)),
               const SizedBox(height: 8),
               GestureDetector(
@@ -264,17 +237,7 @@ class _SecondStepState extends State<SecondStep> with SingleTickerProviderStateM
               ),
               const SizedBox(height: 24),
 
-              // SUBMIT BUTTON
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 24),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                onPressed: _submitEducationData,
-                child: Text("تحديث البيانات", style: GoogleFonts.roboto(fontSize: 16)),
-              ),
+              // The local "update" button is removed. The parent now calls submitStep().
             ],
           ),
         ),

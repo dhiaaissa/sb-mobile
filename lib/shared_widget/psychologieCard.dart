@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/views/programme/resources/psychological_support/detail_psy_screen.dart';
 
 class Psychologiecard extends StatelessWidget {
+  final String id;
   String? title;
   String? points;
   String? address;
@@ -14,6 +16,7 @@ class Psychologiecard extends StatelessWidget {
     this.title,
     this.address,
     this.description,
+     required this.id,
   });
 
 
@@ -76,7 +79,12 @@ class Psychologiecard extends StatelessWidget {
                     borderSide: BorderSide.none
                 ),
                 onTap: () {
-
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => DetailPsy(PsyId: id),
+                    ),
+                  );
                 },
               ),
             ],

@@ -11,6 +11,11 @@ class FinancialSupportViewModel extends ChangeNotifier {
   ApiResponse<PaginatedResponse<FinancialResource>> _response = ApiResponse.loading();
   ApiResponse<PaginatedResponse<FinancialResource>> get response => _response;
 
+
+  ApiResponse<FinancialResource> _singleResponse = ApiResponse.idle();
+  ApiResponse<FinancialResource> get singleResponse => _singleResponse;
+
+
   int currentPage = 0;
   int pageSize = 10;
   String searchQuery = "";
@@ -92,4 +97,18 @@ class FinancialSupportViewModel extends ChangeNotifier {
     }
     notifyListeners();
   }
+
+  Future<void> fetchSingleFinancialSupport(String id) async {
+    _singleResponse = ApiResponse.loading();
+    notifyListeners();
+    try {
+      final resource = await _reposotory.getFinancialSupportById(id);
+      _singleResponse = ApiResponse.completed(resource);
+    } catch (e) {
+      _singleResponse = ApiResponse.error(e.toString());
+    }
+    notifyListeners();
+  }
+
+
 }

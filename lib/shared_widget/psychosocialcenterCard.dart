@@ -2,16 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/views/programme/resources/directories/psychosocialcenter_detail_screen.dart';
 
 
 class PsychosocialcenterCard extends StatelessWidget {
+  final String id ;
   final String? name;
   final String? address;
   final String? city;
   final String? phoneNumber;
 
   const PsychosocialcenterCard({
-    Key? key,  this.name,  this.address,  this.city, this.phoneNumber,
+    Key? key,  this.name,  this.address,  this.city, this.phoneNumber, required this.id,
 
   }) : super(key: key);
 
@@ -96,7 +98,12 @@ class PsychosocialcenterCard extends StatelessWidget {
                     borderSide: BorderSide.none
                 ),
                 onTap: () {
-
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => PsycenterDetailScreen(psycenterId: id),
+                    ),
+                  );
                 },
               ),
             ],

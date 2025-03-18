@@ -10,4 +10,6 @@ abstract class SocialSupportRepository {
     String sortDirection,
   });
 
+  Future<Supportsocialmodel> getSocialSupporttById(String id);
+
 }

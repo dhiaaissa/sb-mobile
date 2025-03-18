@@ -1,41 +1,44 @@
 import 'package:sabeel/models/partnerModel.dart';
 
 class Supportsocialmodel {
-   String? id;
-   String? name;
-   String? description;
-   String? city;
-   String? offeredServices;
-   String? organizer;
-   String? address;
-   String? link;
-   DateTime? date;
-   PartnerModel? partner;
+  final String id;
+  final String name;
+  final String description;
+  final String link;
+  final String type; // e.g. "FACILITY"
+  final String city;
+  final String offeredServices; // Can be processed into a List<String> if needed.
+  final String organizer;
+  final String address;
+  final DateTime date;
+  final PartnerModel partner;
 
-   Supportsocialmodel({
-     this.id,
-     this.name,
-     this.description,
-     this.city,
-     this.offeredServices,
-     this.organizer,
-     this.address,
-     this.link,
-     this.date,
-     this.partner,
+  Supportsocialmodel({
+    required this.id,
+    required this.name,
+    required this.description,
+    required this.link,
+    required this.type,
+    required this.city,
+    required this.offeredServices,
+    required this.organizer,
+    required this.address,
+    required this.date,
+    required this.partner,
   });
 
   factory Supportsocialmodel.fromJson(Map<String, dynamic> json) {
     return Supportsocialmodel(
-      id: json['id'] as String?,
-      name: json['name'] as String?,
-      description: json['description'] as String?,
-      city: json['city'] as String?,
-      offeredServices: json['offeredServices'] as String?,
-      organizer: json['organizer'] as String?,
-      address: json['address'] as String?,
-      link: json['link'] as String?,
-      date: DateTime.parse(json['date'] as String),
+      id: json['id'] as String? ?? '',
+      name: json['name'] as String? ?? '',
+      description: json['description'] as String? ?? '',
+      link: json['link'] as String? ?? '',
+      type: json['type'] as String? ?? '',
+      city: json['city'] as String? ?? '',
+      offeredServices: json['offeredServices'] as String? ?? '',
+      organizer: json['organizer'] as String? ?? '',
+      address: json['address'] as String? ?? '',
+      date: json['date'] != null ? DateTime.parse(json['date'] as String) : DateTime.now(),
       partner: PartnerModel.fromJson(json['partner'] as Map<String, dynamic>),
     );
   }

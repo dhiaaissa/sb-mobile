@@ -4,7 +4,7 @@ class FinancialResource {
   final String id;
   final String name;
   final String description;
-  final String type;          // "SCHOLARSHIP"
+  final String type; // e.g. "DONATION"
   final DateTime startDate;
   final DateTime endDate;
   final String link;
@@ -23,19 +23,15 @@ class FinancialResource {
 
   factory FinancialResource.fromJson(Map<String, dynamic> json) {
     return FinancialResource(
-      id: (json['id'] as String?) ?? '',
-      name: (json['name'] as String?) ?? '',
-      description: (json['description'] as String?) ?? '',
-      type: (json['type'] as String?) ?? '',
-      startDate: json['startDate'] != null
-          ? DateTime.parse(json['startDate'] as String)
-          : DateTime.now(),
-      endDate: json['endDate'] != null
-          ? DateTime.parse(json['endDate'] as String)
-          : DateTime.now(),
-      link: (json['link'] as String?) ?? '',
+      id: json['id'] as String? ?? '',
+      name: json['name'] as String? ?? '',
+      description: json['description'] as String? ?? '',
+      type: json['type'] as String? ?? '',
+      startDate: json['startDate'] != null ? DateTime.parse(json['startDate'] as String) : DateTime.now(),
+      endDate: json['endDate'] != null ? DateTime.parse(json['endDate'] as String) : DateTime.now(),
+      link: json['link'] as String? ?? '',
       partner: PartnerModel.fromJson(json['partner'] as Map<String, dynamic>),
-
     );
   }
+
 }

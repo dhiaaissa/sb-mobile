@@ -11,4 +11,7 @@ abstract class FinancialSupportReposotory {
 
 });
 
+  Future<FinancialResource> getFinancialSupportById(String id);
+
+
 }

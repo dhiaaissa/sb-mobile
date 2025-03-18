@@ -1,5 +1,3 @@
-// lib/views/directory/psychosocialcenter_tab.dart
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/data/remote/Status.dart';
@@ -9,6 +7,7 @@ import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/directories/directories_vm.dart';
 
 class PsychosocialcenterTab extends StatefulWidget {
+
   const PsychosocialcenterTab({super.key});
 
   @override
@@ -17,6 +16,7 @@ class PsychosocialcenterTab extends StatefulWidget {
 
 class _PsychosocialcenterTabState extends State<PsychosocialcenterTab> {
   final ScrollController _scrollController = ScrollController();
+  bool _isLoading = false;
 
   @override
   void initState() {
@@ -29,10 +29,39 @@ class _PsychosocialcenterTabState extends State<PsychosocialcenterTab> {
         type: "PSYCHOLOGY_CENTER",
       );
     });
+    _scrollController.addListener(_scrollListener);
+  }
+
+  void _scrollListener() {
+    final vm = Provider.of<DirectoryViewModel>(context, listen: false);
+    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent &&
+        !_isLoading) {
+      final data = vm.response.data;
+      if (data != null && !data.isLast) {
+        setState(() {
+          _isLoading = true;
+        });
+        vm.loadDirectories(
+          page: vm.currentPage + 1,
+          size: 10,
+          type: "PSYCHOLOGY_CENTER",
+        ).then((_) {
+          setState(() {
+            _isLoading = false;
+          });
+        }).catchError((error) {
+          setState(() {
+            _isLoading = false;
+          });
+          print("Error loading more psychology centers: $error");
+        });
+      }
+    }
   }
 
   @override
   void dispose() {
+    _scrollController.removeListener(_scrollListener);
     _scrollController.dispose();
     super.dispose();
   }
@@ -42,23 +71,19 @@ class _PsychosocialcenterTabState extends State<PsychosocialcenterTab> {
     return Consumer<DirectoryViewModel>(
       builder: (context, vm, child) {
         final apiResponse = vm.response;
-
         switch (apiResponse.status) {
           case Status.loading:
             if (apiResponse.data == null) {
               return const Center(child: CircularProgressIndicator());
             }
             break;
-
           case Status.error:
             return Center(child: Text('Error: ${apiResponse.message}'));
-
           case Status.completed:
             if (apiResponse.data == null || apiResponse.data!.content.isEmpty) {
               return const Center(child: Text('No data available'));
             }
             break;
-
           default:
             return const SizedBox();
         }
@@ -88,37 +113,16 @@ class _PsychosocialcenterTabState extends State<PsychosocialcenterTab> {
                 itemBuilder: (context, index) {
                   final directory = directories[index];
                   return PsychosocialcenterCard(
-                      name: directory.name,
-                      city: directory.city,
-                      phoneNumber: directory.phoneNumber,
-                      address: directory.address
+                    id: directory.id!,
+                    name: directory.name,
+                    city: directory.city,
+                    phoneNumber: directory.phoneNumber,
+                    address: directory.address,
                   );
                 },
               ),
             ),
-            if (!data.isLast)
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: ElevatedButton(
-                  onPressed: () async {
-                    await vm.loadDirectories(
-                      page: vm.currentPage + 1,
-                      size: vm.pageSize,
-                      type: "PSYCHOLOGY_CENTER",
-                    );
-                    await Future.delayed(const Duration(milliseconds: 300));
-                    if (_scrollController.hasClients) {
-                      _scrollController.animateTo(
-                        _scrollController.position.maxScrollExtent,
-                        duration: const Duration(milliseconds: 500),
-                        curve: Curves.easeOut,
-                      );
-                    }
-                  },
-                  child: const Text('Load More'),
-                ),
-              ),
-            if (apiResponse.status == Status.loading && data.content.isNotEmpty)
+            if (_isLoading)
               const Padding(
                 padding: EdgeInsets.all(8.0),
                 child: CircularProgressIndicator(),

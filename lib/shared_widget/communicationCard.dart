@@ -6,6 +6,7 @@ import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/views/programme/resources/social_support/details_com_screen.dart';
 
 class CommunicationCard extends StatelessWidget {
+  final String id;
   final String? type;
   final String? name;
   final String? city;
@@ -13,6 +14,7 @@ class CommunicationCard extends StatelessWidget {
 
   const CommunicationCard({
     super.key,
+    required this.id,
     this.type,
     this.name,
     this.city,
@@ -89,7 +91,12 @@ class CommunicationCard extends StatelessWidget {
                     borderSide: BorderSide.none
                 ),
                 onTap: () {
-
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => DetailsCom(ComId: id),
+                    ),
+                  );
                 },
               ),
             ],

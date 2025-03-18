@@ -13,6 +13,9 @@ class DirectoryViewModel extends ChangeNotifier {
   ApiResponse<PaginatedResponse<DirectoryModel>> _response = ApiResponse.loading();
   ApiResponse<PaginatedResponse<DirectoryModel>> get response => _response;
 
+  ApiResponse<DirectoryModel> _singleResponse = ApiResponse.idle();
+  ApiResponse<DirectoryModel> get singleResponse => _singleResponse;
+
   int currentPage = 0;
   int pageSize = 10;
   String searchQuery = "";
@@ -96,4 +99,20 @@ class DirectoryViewModel extends ChangeNotifier {
     }
     notifyListeners();
   }
+
+
+  Future<void> fetchSingleDirectory(String id) async {
+    _singleResponse = ApiResponse.loading();
+    notifyListeners();
+    try {
+      final resource = await _repository.getDirectoriesSupportById(id);
+      print("Received resource: $resource");
+
+      _singleResponse = ApiResponse.completed(resource);
+    } catch (e ) {
+      _singleResponse = ApiResponse.error(e.toString());
+    }
+    notifyListeners();
+  }
+
 }

@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/views/programme/resources/financial_support/details_finance_screen.dart';
 
 class Financecard extends StatelessWidget {
+  final String id;
   final String? type;
   final String? name;
   final String? city;
@@ -12,6 +14,7 @@ class Financecard extends StatelessWidget {
 
   const Financecard({
     super.key,
+    required this.id,
     this.type,
     this.name,
     this.city,
@@ -86,8 +89,13 @@ class Financecard extends StatelessWidget {
                   borderSide: BorderSide.none,
                 ),
                 onTap: () {
-                  // Add your onTap action here.
-                },
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => DetailsFinance(financialId: id),
+                    ),
+                  );
+                  },
               ),
             ],
           ),
