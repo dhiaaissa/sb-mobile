@@ -87,60 +87,34 @@ class _DetailsFinanceState extends State<DetailsFinance> {
     );
   }
 
+  String formatDate(DateTime parsedDate) {
+    try {
+      // Manually format the date as "YYYY-MM-DD"
+      String formattedDate = '${parsedDate.year.toString().padLeft(4, '0')}-'
+          '${parsedDate.month.toString().padLeft(2, '0')}-'
+          '${parsedDate.day.toString().padLeft(2, '0')}';
+      return formattedDate;
+    } catch (e) {
+      print("Error formatting date: $e");
+      return "";  // Return empty string if formatting fails
+    }
+  }
   Widget _buildDetailBody(FinancialResource resource) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 10.0),
         Text(
-          "المساعدة المصممة خصيصًا لتلبية احتياجاتك",
+          resource.name,
           style: AppStyles.label_style_w6_16(neutral900),
           textAlign: TextAlign.right,
-        ),
-        const SizedBox(height: 6),
-        _buildFramedRow("النقاط",  '0', isPointsRow: true),
-        const SizedBox(height: 16),
-        Container(
-          margin: const EdgeInsets.only(bottom: 16, top: 16),
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: tertiary50,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "ملفك الشخصي غير مكتمل! أضف معلوماتك لتتمكن من التقديم.",
-                style: AppStyles.label_style_w7_30(neutral900),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
-              GestureDetector(
-                onTap: () {
-                  // Navigate to profile completion page.
-                },
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  decoration: BoxDecoration(
-                    color: tertiary200,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    'أكمل ملف التعريف الخاص بي',
-                    style: AppStyles.label_style_w7_30(tertiary500),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ),
-            ],
-          ),
         ),
         const SizedBox(height: 16),
         _buildFramedRow("الخدمات المقدمة", resource.type ?? ''),
         _buildFramedRow("هدف", resource.partner.category ?? ''),
-        _buildFramedRow("وضع الوصول", resource.partner.contactOccupation ?? ''),
+        _buildFramedRow("تاريخ البدء", formatDate(resource.startDate) ?? ''),
+        formatDate(resource.startDate) == formatDate(resource.endDate) ? Container():
+        _buildFramedRow("تاريخ البدء", formatDate(resource.endDate) ?? ''),
         const SizedBox(height: 16),
         Container(
           margin: const EdgeInsets.only(bottom: 12),

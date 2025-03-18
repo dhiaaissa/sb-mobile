@@ -94,54 +94,14 @@ class _DetailsComState extends State<DetailsCom> {
       children: [
         const SizedBox(height: 10.0),
         Text(
-          "المساعدة المصممة خصيصًا لتلبية احتياجاتك",
+          resource.name,
           style: AppStyles.label_style_w6_16(neutral900),
           textAlign: TextAlign.right,
         ),
-        const SizedBox(height: 6),
-        _buildFramedRow("النقاط", '0', isPointsRow: true),
         const SizedBox(height: 16),
-        Container(
-          margin: const EdgeInsets.only(bottom: 16, top: 16),
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: very_light_green,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "ملفك الشخصي غير مكتمل! أضف معلوماتك لتتمكن من التقديم.",
-                style: AppStyles.label_style_w7_30(neutral900),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
-              GestureDetector(
-                onTap: () {
-                  // Navigate to profile completion page.
-                },
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  decoration: BoxDecoration(
-                    color: light_green_container,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    'أكمل ملف التعريف الخاص بي',
-                    style: AppStyles.label_style_w7_30(light_green),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 16),
-        _buildFramedRow("الخدمات المقدمة", resource.type ?? ''),
-        _buildFramedRow("هدف", resource.partner.category ?? ''),
-        _buildFramedRow("وضع الوصول", resource.partner.contactOccupation ?? ''),
+        _buildFramedRow(" مدينة", resource.city?? ''),
+        _buildFramedRowExpanded(" العنوان", resource.address?? ''),
+        _buildFramedRow("المنظم", resource.organizer ?? ''),
         const SizedBox(height: 16),
         Container(
           margin: const EdgeInsets.only(bottom: 12),
@@ -287,9 +247,10 @@ class _DetailsComState extends State<DetailsCom> {
           Expanded(
             flex: 50
             ,child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Flexible(
-                flex: 2
+                flex: 50
                 ,child: Text(
                 value,
                 style: AppStyles.label_style_w5_31(neutral600),
@@ -355,4 +316,5 @@ class _DetailsComState extends State<DetailsCom> {
       ),
     );
   }
+
 }

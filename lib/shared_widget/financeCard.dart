@@ -87,12 +87,12 @@ class Financecard extends StatelessWidget {
                 borderSide: BorderSide.none,
               ),
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => DetailsFinance(financialId: id),
-                  ),
-                );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => DetailsFinance(financialId: id),
+                    ),
+                  );
                 },
             ),
           ],
