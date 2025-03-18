@@ -38,31 +38,13 @@ class ApiEndPoints {
   static String updateProfilePicture() => "$baseUrl/users/profile-picture";
 
   ///RESOURCES
-  static String getSocialSupportResources({
-    int size = 10,
-    String search = "",
-    int page = 0,
-    String sort = "id",
-    String sortDirection = "ASC",
-  }) =>
-      "$baseUrl/resources/page/social-support?size=$size&search=$search&page=$page&sort=$sort&sortDirection=$sortDirection";
+  static String getSocialSupportResources() =>
+      "$baseUrl/resources/page/social-support";
 
-  static String getPsychologicalSupportResources({
-    int size = 10,
-    String search = "",
-    int page = 0,
-    String sort = "id",
-    String sortDirection = "ASC",
-  }) =>
-      "$baseUrl/resources/page/psychological-support?size=$size&search=$search&page=$page&sort=$sort&sortDirection=$sortDirection";
-  static String getFinancialSupportResources({
-    int size = 10,
-    String search = "",
-    int page = 0,
-    String sort = "id",
-    String sortDirection = "ASC",
-  }) =>
-      "$baseUrl/resources/page/financial-support?size=$size&search=$search&page=$page&sort=$sort&sortDirection=$sortDirection";
+  static String getPsychologicalSupportResources() =>
+      "$baseUrl/resources/page/psychological-support";
+  static String getFinancialSupportResources() =>
+      "$baseUrl/resources/page/financial-support";
 
   static String getDirectories() =>
      "$baseUrl/directories/page";

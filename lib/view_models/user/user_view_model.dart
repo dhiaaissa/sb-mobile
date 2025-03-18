@@ -4,6 +4,7 @@ import 'package:sabeel/data/remote/ApiResponse.dart';
 import 'package:sabeel/models/user_model.dart';
 import 'package:sabeel/models/locationModel.dart';
 import 'package:sabeel/models/place_sugg.dart';
+import 'package:sabeel/repositories/user_repo/user_repository.dart';
 import 'package:sabeel/repositories/user_repo/user_repository_impl.dart';
 
 class UserViewModel extends ChangeNotifier {
@@ -21,7 +22,8 @@ class UserViewModel extends ChangeNotifier {
     try {
       currentUser = await userRepository.getCurrentUser();
 
-      if (currentUser?.location?.latitude != null && currentUser?.location?.longitude != null) {
+      if (currentUser?.location?.latitude != null &&
+          currentUser?.location?.longitude != null) {
         await GlobalPreferences().saveLat(currentUser!.location!.latitude!);
         await GlobalPreferences().saveLng(currentUser!.location!.longitude!);
       }
@@ -32,9 +34,6 @@ class UserViewModel extends ChangeNotifier {
       debugPrint("lang : $lang ");
 
       _response = ApiResponse.completed(currentUser);
-
-
-
     } catch (e) {
       _response = ApiResponse.error("WRONG DATA");
     } finally {
@@ -43,21 +42,18 @@ class UserViewModel extends ChangeNotifier {
   }
 
   Future<void> updateProfile({
-    required String firstName,
-    required String lastName,
-    required String phoneNumber,
-    required String address,
     required String dateOfBirth,
     required String maritalStatus,
     required String gender,
-    required String country,
     required String secondaryPhoneNumber,
     required String villageName,
-    required LocationUserModel location, // dynamic location parameter
+    required LocationUserModel location,
   }) async {
     if (currentUser == null) return;
+
     _response = ApiResponse.loading();
     notifyListeners();
+
     try {
       final updatedUser = await userRepository.updateUserProfile(
         id: currentUser!.id,
@@ -68,19 +64,15 @@ class UserViewModel extends ChangeNotifier {
         villageName: villageName,
         location: location,
       );
+
       currentUser = updatedUser;
-
-      debugPrint("current user view model $currentUser ");
       _response = ApiResponse.completed(currentUser);
-
-
     } catch (e) {
       _response = ApiResponse.error("WRONG DATA");
     } finally {
       notifyListeners();
     }
   }
-
 
   Future<void> updateProfilePicture(String filePath) async {
     _response = ApiResponse.loading();
@@ -98,14 +90,11 @@ class UserViewModel extends ChangeNotifier {
     }
   }
 
-  // New methods to handle the location autocomplete APIs
-
-  /// Fetches a list of place suggestions based on user input.
+  // Location suggestions and details:
   Future<List<PlaceSuggestion>> getPlaceSuggestions(String input) async {
     return await userRepository.getPlaceSuggestions(input);
   }
 
-  /// Fetches complete location details based on the place ID.
   Future<LocationUserModel?> getPlaceDetails(String placeId) async {
     return await userRepository.getPlaceDetails(placeId);
   }

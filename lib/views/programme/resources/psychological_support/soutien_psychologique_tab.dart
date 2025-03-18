@@ -100,7 +100,9 @@ class _SoutienPsychologiqueTabState extends State<SoutienPsychologiqueTab> {
                         final resource = data.content[index];
                         return Psychologiecard(
                           id: resource.id,
-                          title: resource.name,
+                          name: resource.name,
+                          city: resource.city,
+                          type: resource.target,
                           description: resource.description,
                         );
                       },

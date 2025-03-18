@@ -7,15 +7,16 @@ import 'package:sabeel/views/programme/resources/psychological_support/detail_ps
 
 class Psychologiecard extends StatelessWidget {
   final String id;
-  String? title;
-  String? points;
-  String? address;
-  String? description;
+  final String? type;
+  final String? name;
+  final String? city;
+  final String? description;
    Psychologiecard({
     super.key,
-    this.title,
-    this.address,
-    this.description,
+     this.type,
+     this.name,
+     this.city,
+     this.description,
      required this.id,
   });
 
@@ -38,11 +39,24 @@ class Psychologiecard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
+
+              Container(
+                padding: const EdgeInsets.symmetric(
+                    vertical: 4.0, horizontal: 8.0),
+                decoration: BoxDecoration(
+                  color: primary40,
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: Text(
+                    type ?? '',
+                    style: AppStyles.label_style_w4_10(tertiary500)
+                ),
+              ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Text(
-                    "aaaaa",
+                    name ?? "",
                     style: AppStyles.label_style_w4_10(neutral900),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -52,14 +66,14 @@ class Psychologiecard extends StatelessWidget {
                 ],
               ),
               Text(
-                address ?? "no data",
+                city ?? "no data",
                 style: AppStyles.label_style_w4_10(neutral300),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
               SizedBox(height: 8,),
               Text(
-                title ?? "no data",
+                description ?? "no data",
                 style: AppStyles.label_style_w6_12(neutral900),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

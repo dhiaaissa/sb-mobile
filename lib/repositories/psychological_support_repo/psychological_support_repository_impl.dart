@@ -14,13 +14,14 @@ class PsychologicalSupportRepositoryImp implements PsychologicalSupportRepositor
   Future<PaginatedResponse<PsychologicalSupport>> getPsychologicalSupportResources({required int page, required int size,  String search = "",
     String sort = "id",
     String sortDirection = "ASC",}) async {
-    final url = ApiEndPoints.getPsychologicalSupportResources(
-      page: page,
-      size: size,
-      search: search,
-      sort: sort,
-      sortDirection: sortDirection,
-    );
+    final url = ApiEndPoints.getPsychologicalSupportResources();
+    final queryParams = <String, dynamic>{
+      "page": page,
+      "size": size,
+      "search": search,
+      "sort": sort,
+      "sortDirection": sortDirection,
+    };
     final token = await GlobalPreferences().getToken();
     final response = await _networkApiService.get(
       url,
@@ -28,6 +29,8 @@ class PsychologicalSupportRepositoryImp implements PsychologicalSupportRepositor
         "Content-Type" :"application/json",
         "Authorization" :"Bearer $token",
       },
+      queryParams: queryParams,
+
     );
     return PaginatedResponse<PsychologicalSupport>.fromJson(
       response,
