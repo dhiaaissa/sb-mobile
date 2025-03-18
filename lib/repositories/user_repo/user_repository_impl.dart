@@ -14,9 +14,7 @@ abstract class UserRepository {
     required String villageName,
     required LocationUserModel location,
   });
-
   Future<String> updateUserProfilePicture({required String filePath});
-
   Future<List<PlaceSuggestion>> getPlaceSuggestions(String input);
   Future<LocationUserModel?> getPlaceDetails(String placeId);
 }

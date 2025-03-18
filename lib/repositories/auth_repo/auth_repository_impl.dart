@@ -1,16 +1,21 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
+import 'package:provider/provider.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/auth_remote_data_source.dart';
 import 'package:sabeel/data/remote/network/NetworkApiService.dart';
-
+import '../../data/remote/ApiEndPoints.dart';
+import '../../data/remote/network/BaseApiService.dart';
+import '../../view_models/user/user_view_model.dart';
 import 'auth_repository.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource remote;
 
-  final NetworkApiService _apiService = NetworkApiService();
+  final BaseApiService _apiService = NetworkApiService();
+  final ApiEndPoints _apiEndPoints = ApiEndPoints();
 
 
   AuthRepositoryImpl({
@@ -18,11 +23,14 @@ class AuthRepositoryImpl implements AuthRepository {
   });
 
   @override
-  Future<void> loginWithCode(String code) async {
+
+  Future<void> loginWithCode(String code,BuildContext context) async {
     final tokenData = await remote.exchangeCodeForToken(code);
-    debugPrint("code keycloak : $tokenData");
     String idToken = tokenData['id_token'];
-    GlobalPreferences().saveToken(idToken);
+    String accessToken = tokenData['access_token'];
+    GlobalPreferences().saveToken(accessToken);
+    GlobalPreferences().saveIdToken(idToken);
+    GlobalPreferences().saveRefreshToken(tokenData['refresh_token']);
     print("Tok: $idToken");
     if (idToken == null) {
       throw Exception('No id_token found in the response');
@@ -36,6 +44,14 @@ class AuthRepositoryImpl implements AuthRepository {
 
     // Save the user ID using GlobalPreferences.
     await GlobalPreferences().saveUserId(userId);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final userVM = context.read<UserViewModel>();
+      userVM.fetchCurrentUser().then((_) {
+      }).catchError((error) {
+        debugPrint("Error fetching user: $error");
+      });
+    });
+
     debugPrint("User ID saved via GlobalPreferences: $userId");
   }
 
@@ -52,5 +68,26 @@ class AuthRepositoryImpl implements AuthRepository {
     // Call the remote method to link the PIN code.
     await remote.linkPincodeToUser(pinCode, userId);
     debugPrint("PIN linking attempted with PIN: $pinCode");
+  }
+
+
+  @override
+  Future<int> logout() async {
+    try {
+      final url = dotenv.env['KEYCLOAK_BASE_URL']!+ApiEndPoints.logout();
+
+      Map<String,dynamic> queryParams = {
+          "client_id" : dotenv.env['CLIENT_ID'],
+          "id_token_hint" :GlobalPreferences().getIdToken()
+      };
+      final response = await _apiService.post(url,null,queryParams: queryParams);
+      if (response.statusCode == 200){
+        GlobalPreferences().clearPrefs();
+      }
+      return response.statusCode;
+    }catch(e) {
+      print(e);
+      return 500;
+    }
   }
 }

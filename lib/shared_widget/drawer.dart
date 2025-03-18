@@ -1,8 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nb_utils/nb_utils.dart';
+import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/data/local/shared_preferences.dart';
+import 'package:sabeel/view_models/auth/auth_view_model.dart';
+
+import '../utils/toast_utils.dart';
+import '../views/auth/auth_page.dart';
+import '../views/home_page/home_view.dart';
+
+
 
 class DrawerNav extends StatefulWidget {
   @override
@@ -12,7 +21,47 @@ class DrawerNav extends StatefulWidget {
 class _DrawerState extends State<DrawerNav> {
   String userName = "Oussema Sahbeni";
   String userEmail = "oussemas@inspark.tn";
+  bool  _isLoading = false;
+  @override
+  void initState() {
+    super.initState();
+  }
 
+  void logout(){
+    setState(() {
+      _isLoading = true;
+    });
+    Provider.of<AuthViewModel>(context, listen: false)
+        .logout().then((statusCode){
+          if (statusCode == 200){
+            setState(() {
+              _isLoading = false;
+            });
+            LoginScreen().launch(isNewTask: true,context,pageRouteAnimation: PageRouteAnimation.Slide);
+          }
+          else if (statusCode == 400){
+            setState(() {
+              _isLoading = false;
+            });
+            ToastUtils.showToast(
+              context: context,
+              message: "UserId expired",
+              status: "failure",
+            );
+          }
+          else {
+            setState(() {
+              _isLoading = false;
+            });
+            ToastUtils.showToast(
+              context: context,
+              message: "Server Error",
+              status: "failure",
+            );
+          }
+
+    });
+  }
   @override
   Widget build(BuildContext context) {
     return Drawer(
@@ -21,16 +70,19 @@ class _DrawerState extends State<DrawerNav> {
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Padding(
-            padding: const EdgeInsets.only(top: 80, right: 50),
+            padding: const EdgeInsets.only(top: 80, right: 50,left: 50),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Text(
-                  "مريم عيسى",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
+                Flexible(
+                  flex: 10,
+                  child: Text(
+                    GlobalPreferences().getFullName() ?? "",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
                   ),
                 ),
                 SizedBox(
@@ -70,7 +122,8 @@ class _DrawerState extends State<DrawerNav> {
           ),
           Padding(
             padding: const EdgeInsets.only(right: 20, left: 20, bottom: 28),
-            child: AppButton(
+            child:  _isLoading ? Center(child: CircularProgressIndicator()):
+            AppButton(
               color: primary50,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -92,7 +145,7 @@ class _DrawerState extends State<DrawerNav> {
                 borderSide: BorderSide.none
               ),
               onTap: () {
-                //todo logout
+                logout();
               },
               height: 40,
               padding: EdgeInsets.zero,
@@ -132,7 +185,8 @@ class _DrawerState extends State<DrawerNav> {
         ),
         leading: Icon(Icons.arrow_back_ios,size: 15,),
         onTap: () {
-          // Handle navigation
+          HomePage(index: 3,).launch(context,isNewTask: true);
+
         },
       ),
     );

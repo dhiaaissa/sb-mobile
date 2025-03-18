@@ -28,7 +28,7 @@ import 'package:sabeel/view_models/psychological_support/psychological_support_v
 import 'package:sabeel/view_models/social_support/social_support_vm.dart';
 import 'package:sabeel/view_models/training/training_vm.dart';
 import 'package:sabeel/view_models/user/user_view_model.dart';
-
+import 'package:sabeel/views/splash_screen/splash_screen.dart';
 import 'languages/appLocalizationDelegate.dart';
 
 void main() async {
@@ -39,7 +39,6 @@ void main() async {
 
   // Debug: retrieve and print token if it exists
   String? token = await GlobalPreferences().getToken();
-  debugPrint(" Token in main.dart: $token");
 
   // Load environment variables
   await dotenv.load(fileName: ".env");
@@ -61,28 +60,21 @@ void main() async {
         ChangeNotifierProvider(
             create: (_) => UserViewModel(UserRepositoryImpl())),
         ChangeNotifierProvider(
-            create: (_) =>
-                AuthViewModel(authRepository: AuthRepositoryImpl(remote: authRemote))),
+            create: (_) => AuthViewModel(
+                authRepository: AuthRepositoryImpl(remote: authRemote))),
         ChangeNotifierProvider(
           create: (_) => SocialSupportViewModel(SocialSupportRepositoryImpl()),
-
         ),
         ChangeNotifierProvider(
           create: (_) => FinancialSupportViewModel(FinaSupportReposotoryImpl()),
-
         ),
-
         ChangeNotifierProvider(
-          create: (_) => PsychologicalSupportViewModel(PsychologicalSupportRepositoryImp()),
-
+          create: (_) => PsychologicalSupportViewModel(
+              PsychologicalSupportRepositoryImp()),
         ),
-
         ChangeNotifierProvider(
           create: (_) => DirectoryViewModel(DirectoryRepositoryImpl()),
-
         ),
-
-
       ],
       child: const MyApp(),
     ),
@@ -124,6 +116,11 @@ class MyAppState extends State<MyApp> {
   }
 
   @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return MaterialApp(
       navigatorKey: MyApp.navigatorKey,
@@ -131,8 +128,8 @@ class MyAppState extends State<MyApp> {
       theme: appTheme,
       supportedLocales: const [
         Locale('en', ''), // English
-        Locale('fr', ''),  // French
-        Locale("ar"),      // Arabic
+        Locale('fr', ''), // French
+        Locale("ar"), // Arabic
       ],
       localizationsDelegates: const [
         AppLocalizationsDelegate(), // Custom localization delegate
@@ -149,7 +146,7 @@ class MyAppState extends State<MyApp> {
         }
         return supportedLocales.first;
       },
-      initialRoute: AppRouter.splash,
+      home: SplashScreen(),
       onGenerateRoute: AppRouter.generateRoute,
     );
   }

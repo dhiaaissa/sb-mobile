@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
@@ -57,6 +56,7 @@ class UserRepositoryImpl implements UserRepository {
       };
 
       // Build payload following the API documentation exactly:
+
       final body = {
         "id": id,
         "dateOfBirth": dateOfBirth,
@@ -69,8 +69,8 @@ class UserRepositoryImpl implements UserRepository {
           "city": location.city,
           "state": location.state,
           "country": location.country,
-          "latitude": location.latitude,
-          "longitude": location.longitude,
+          "latitude": location.lat,
+          "longitude": location.lng,
         }
       };
       debugPrint("Payload for user profile update: ${jsonEncode(body)}");
@@ -100,6 +100,7 @@ class UserRepositoryImpl implements UserRepository {
       rethrow;
     }
   }
+
 
   @override
   Future<LocationUserModel?> getPlaceDetails(String placeId) async {

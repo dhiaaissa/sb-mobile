@@ -7,6 +7,7 @@ import 'package:sabeel/repositories/social_support_repo/social_support_repositor
 class SocialSupportViewModel extends ChangeNotifier {
   final SocialSupportRepository _repository;
 
+
   ApiResponse<PaginatedResponse<Supportsocialmodel>> _response = ApiResponse.loading();
   ApiResponse<PaginatedResponse<Supportsocialmodel>> get response => _response;
   ApiResponse<Supportsocialmodel> _singleResponse = ApiResponse.idle();
@@ -20,6 +21,7 @@ class SocialSupportViewModel extends ChangeNotifier {
   String sortDirection = "ASC";
 
   SocialSupportViewModel(this._repository);
+
 
   /// This method acts as an entry point (like JobOfferVM's getAllJobOffersWithMatch).
   Future<void> getAllSocialSupport(Map<String, dynamic> queryParams) async {
@@ -54,6 +56,7 @@ class SocialSupportViewModel extends ChangeNotifier {
     searchQuery = search ?? searchQuery;
     sortField = sort ?? sortField;
     this.sortDirection = sortDirection ?? this.sortDirection;
+
 
     // For an initial load, set a full-screen loader.
     if (!isLoadMore) {

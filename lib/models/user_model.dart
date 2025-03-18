@@ -2,7 +2,7 @@ import 'package:sabeel/models/locationModel.dart';
 
 class UserModel {
   final String id;
-  final String email;
+  final String? email;
   final String firstName;
   final String lastName;
   final String? fullName;
@@ -23,7 +23,7 @@ class UserModel {
 
   UserModel({
     required this.id,
-    required this.email,
+     this.email,
     required this.firstName,
     required this.lastName,
     this.fullName,

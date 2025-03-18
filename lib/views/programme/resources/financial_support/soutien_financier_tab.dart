@@ -6,6 +6,7 @@ import 'package:sabeel/shared_widget/shimmer_widget.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/financial_support/financial_support_vm.dart';
 
+
 class SoutienFinancierTab extends StatefulWidget {
   const SoutienFinancierTab({super.key});
 
@@ -14,6 +15,7 @@ class SoutienFinancierTab extends StatefulWidget {
 }
 
 class _SoutienFinancierTabState extends State<SoutienFinancierTab> {
+
   final ScrollController _scrollController = ScrollController();
   bool _isLoading = false;
 
@@ -132,3 +134,4 @@ class _SoutienFinancierTabState extends State<SoutienFinancierTab> {
     );
   }
 }
+

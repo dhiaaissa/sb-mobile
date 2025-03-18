@@ -9,7 +9,9 @@ import 'package:sabeel/views/profiling/fourth_step_screen.dart';
 import 'package:sabeel/views/profiling/second_step_screen.dart';
 import 'package:sabeel/views/profiling/third_step_screen.dart';
 
+
 // Colors and constants
+
 const Color primaryColor = Color(0xFF4D3EAE);
 const Color textFieldColor = Color(0xFFF3F3F3);
 const Color buttonColor = Color(0xFF2E1E68);
@@ -25,6 +27,13 @@ class MultiFormPage extends StatefulWidget {
 class _MultiFormPageState extends State<MultiFormPage> {
   // Track the current step
   int currentStep = 0;
+  String gender = "female";
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController ageController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController locationController = TextEditingController();
+
+
 
   final _updateProfileKey = GlobalKey<UpdateProfileStepState>();
   final _secondStepKey = GlobalKey<SecondStepState>();
@@ -47,9 +56,10 @@ class _MultiFormPageState extends State<MultiFormPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
         elevation: 0,
-        leading: IconButton(
+        leading:isFirstStep ? Container(): IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
             if (isFirstStep) {
@@ -188,6 +198,7 @@ class _MultiFormPageState extends State<MultiFormPage> {
       ],
     );
   }
+
 
   void _finishForm() {
     showDialog(

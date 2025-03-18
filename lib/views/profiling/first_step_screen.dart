@@ -15,6 +15,7 @@ class UpdateProfileStep extends StatefulWidget {
 
 class UpdateProfileStepState extends State<UpdateProfileStep> {
   // Although these controllers exist, only some fields are sent to the API.
+
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController  = TextEditingController();
   final TextEditingController phoneController     = TextEditingController();
@@ -88,6 +89,7 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
     final apiResponse = userVM.response;
 
     if (apiResponse.status == Status.loading) {
+
       return const Center(child: CircularProgressIndicator());
     } else if (apiResponse.status == Status.error) {
       return Center(

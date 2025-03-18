@@ -27,12 +27,10 @@ class UserViewModel extends ChangeNotifier {
         await GlobalPreferences().saveLat(currentUser!.location!.latitude!);
         await GlobalPreferences().saveLng(currentUser!.location!.longitude!);
       }
-
-      final lat = await GlobalPreferences().getLat();
-      final lang = await GlobalPreferences().getLng();
-      debugPrint("lat : $lat ");
-      debugPrint("lang : $lang ");
-
+      await GlobalPreferences().saveName(currentUser!.firstName);
+      await GlobalPreferences().saveFullName(currentUser!.fullName! );
+      await GlobalPreferences().saveUserEmail(currentUser!.email!);
+      await GlobalPreferences().saveProfilePicture(currentUser!.profilePicture ?? "null");
       _response = ApiResponse.completed(currentUser);
     } catch (e) {
       _response = ApiResponse.error("WRONG DATA");
