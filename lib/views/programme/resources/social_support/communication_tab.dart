@@ -90,7 +90,7 @@ class _CommunicationTabState extends State<CommunicationTab> {
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
                         mainAxisSpacing: 20.v,
-                        mainAxisExtent: 159.v,
+                        mainAxisExtent: 180.v,
                         crossAxisSpacing: 12,
                         childAspectRatio: 0.48,
                       ),

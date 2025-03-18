@@ -99,7 +99,7 @@ class _SoutienFinancierTabState extends State<SoutienFinancierTab> {
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2, // Two items per row
                         mainAxisSpacing: 20.v, // Vertical spacing between rows
-                        mainAxisExtent: 159.v,
+                        mainAxisExtent: 180.v,
                         crossAxisSpacing: 12, // Horizontal spacing between items
                         childAspectRatio: 0.48,
                       ),

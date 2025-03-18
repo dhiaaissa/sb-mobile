@@ -23,82 +23,79 @@ class Financecard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 170, maxHeight: 154),
-      child: Container(
-        decoration: BoxDecoration(
-          color: tertiary50,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: tertiary50),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.only(left: 12, right: 12, top: 16, bottom: 1),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                    vertical: 4.0, horizontal: 8.0),
-                decoration: BoxDecoration(
-                  color: primary40,
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Text(
-                    type ?? '',
-                    style: AppStyles.label_style_w4_10(tertiary500)
-                ),
+    return Container(
+      decoration: BoxDecoration(
+        color: tertiary50,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: tertiary50),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.only(left: 12, right: 12, top: 16, bottom: 1),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(
+                  vertical: 4.0, horizontal: 8.0),
+              decoration: BoxDecoration(
+                color: primary40,
+                borderRadius: BorderRadius.circular(24),
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Text(
-                    name ?? '',
-                    style: AppStyles.label_style_w4_10(neutral900),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+              child: Text(
+                  type ?? '',
+                  style: AppStyles.label_style_w4_10(tertiary500)
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text(
+                  name ?? '',
+                  style: AppStyles.label_style_w4_10(neutral900),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(width: 4),
+                const Icon(Icons.person, size: 20),
+              ],
+            ),
+            Text(
+              city ?? "no data",
+              style: AppStyles.label_style_w4_10(neutral300),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              description ?? "no data",
+              style: AppStyles.label_style_w6_12(neutral900),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: 8),
+            AppButton(
+              width: MediaQuery.sizeOf(context).width,
+              height: 40,
+              padding: EdgeInsets.zero,
+              text: "اقرأ المزيد",
+              enableScaleAnimation: true,
+              elevation: 0,
+              color: tertiary200,
+              textStyle: AppStyles.label_style_w7_14(tertiary500),
+              shapeBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(9),
+                borderSide: BorderSide.none,
+              ),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => DetailsFinance(financialId: id),
                   ),
-                  const SizedBox(width: 4),
-                  const Icon(Icons.person, size: 20),
-                ],
-              ),
-              Text(
-                city ?? "no data",
-                style: AppStyles.label_style_w4_10(neutral300),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                description ?? "no data",
-                style: AppStyles.label_style_w6_12(neutral900),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 8),
-              AppButton(
-                width: MediaQuery.sizeOf(context).width,
-                height: 40,
-                padding: EdgeInsets.zero,
-                text: "اقرأ المزيد",
-                enableScaleAnimation: true,
-                elevation: 0,
-                color: tertiary200,
-                textStyle: AppStyles.label_style_w7_14(tertiary500),
-                shapeBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(9),
-                  borderSide: BorderSide.none,
-                ),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => DetailsFinance(financialId: id),
-                    ),
-                  );
-                  },
-              ),
-            ],
-          ),
+                );
+                },
+            ),
+          ],
         ),
       ),
     );
