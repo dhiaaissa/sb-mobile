@@ -12,6 +12,7 @@ import '../../../../models/trainingModels/trainingModel.dart';
 import '../../../../shared_widget/formationCard.dart';
 import '../../../../view_models/training/training_vm.dart';
 import '../../../home_page/home_view.dart';
+import '../../../profiling/profiling_page.dart';
 import 'formation_details.dart';
 class HomeTrainingCard extends StatefulWidget {
 
@@ -105,6 +106,36 @@ class _HomeTrainingCardState extends State<HomeTrainingCard> {
         return Center(child: CircularProgressIndicator());
       } else if (response.status == Status.completed) {
        TrainingModelPaginated trainingList = response.data!;
+       if (trainingList.isEmpty!)  {
+         return Center(child: Padding(
+           padding: const EdgeInsets.symmetric(horizontal: 10),
+           child: Column(
+             crossAxisAlignment: CrossAxisAlignment.center,
+             mainAxisAlignment: MainAxisAlignment.center,
+             children: [
+               Text("مفمش دورة تكوينية قريبة بحذاك تحب تبدل لموقع متاعك؟",textAlign: TextAlign.center,),
+               AppButton(
+                 width: MediaQuery.sizeOf(context).width,
+                 height: 40,
+                 padding: EdgeInsets.zero,
+                 text:"بدل موقعك",
+                 enableScaleAnimation: true,
+                 elevation: 0,
+                 color: primary500,
+                 textStyle: AppStyles.label_style_w7_14(primary40),
+                 shapeBorder: OutlineInputBorder(
+                     borderRadius: BorderRadius.circular(9)
+                 ),
+                 onTap: () {
+                   MultiFormPage().launch(context);
+
+
+                 },
+               ),
+             ],
+           ),
+         ));
+       }
         return HorizontalList(
             spacing: 12.h,
             reverse: true,

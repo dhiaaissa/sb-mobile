@@ -6,10 +6,12 @@ import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/view_models/auth/auth_view_model.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../utils/toast_utils.dart';
 import '../views/auth/auth_page.dart';
 import '../views/home_page/home_view.dart';
+import '../views/profiling/profiling_page.dart';
 
 
 
@@ -106,7 +108,10 @@ class _DrawerState extends State<DrawerNav> {
             child: ListView(
               padding: EdgeInsets.only(bottom: 1,right: 20,left: 20),
               children: [
-                _buildDrawerItem("assets/svg_icons/profile.svg", "تعديل الملف الشخصي"),
+                _buildDrawerItem("assets/svg_icons/profile.svg", "تعديل الملف الشخصي",onTap: () {
+                  print("tapped");
+                  MultiFormPage().launch(context);
+                },),
                 SizedBox(height: 12,),
                 _buildDrawerItem("assets/svg_icons/settings.svg", "إعدادات التطبيق"),
                 SizedBox(height: 12,),
@@ -160,7 +165,7 @@ class _DrawerState extends State<DrawerNav> {
   }
 
   // Helper Widget for Drawer Items
-  Widget _buildDrawerItem(String icon, String title) {
+  Widget _buildDrawerItem(String icon, String title,{Function()? onTap}) {
     return Container(
       height: 55,
       decoration: BoxDecoration(
@@ -184,10 +189,7 @@ class _DrawerState extends State<DrawerNav> {
           ],
         ),
         leading: Icon(Icons.arrow_back_ios,size: 15,),
-        onTap: () {
-          HomePage(index: 3,).launch(context,isNewTask: true);
-
-        },
+        onTap: () => onTap?.call(),
       ),
     );
 
