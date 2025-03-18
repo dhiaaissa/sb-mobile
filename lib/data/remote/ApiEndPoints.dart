@@ -95,7 +95,7 @@ class ApiEndPoints {
   static String getAllJobsWithMatch() => "$baseUrl/matching/job-offers";
   static String getTrainingById(String trainingId) => "$baseUrl/trainings/$trainingId";
 
-  static String logout() => "$baseUrl/auth/logout";
+  static String logout() => "/realms/Sabeel/protocol/openid-connect/logout";
 
 
 
