@@ -12,7 +12,12 @@ class NetworkApiService extends BaseApiService {
   NetworkApiService() {
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) async {
-        await _addTokenToRequest(options);
+        // Check for custom flag to skip adding token
+        final requiresToken = options.extra['requiresToken'] ?? true;
+
+        if (requiresToken) {
+          await _addTokenToRequest(options);
+        }
         return handler.next(options);
       },
       onResponse: (response, handler) {

@@ -30,7 +30,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                 padding:
                 const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
                 child: Text(
-                  "فرص",
+                  "الموارد",
                   style: AppStyles.label_style_w6_16(neutral900),
                 ),
               ),
@@ -39,6 +39,8 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                 labelColor: light_green,
                 unselectedLabelColor: neutral900,
                 indicatorSize: TabBarIndicatorSize.tab,
+                padding: EdgeInsets.symmetric(horizontal: 5),
+                labelPadding: EdgeInsets.symmetric(horizontal: 10),
                 labelStyle: AppStyles.label_style_w4_14(light_green),
                 unselectedLabelStyle: AppStyles.label_style_w4_14(neutral100),
                 tabs: [
