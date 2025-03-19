@@ -14,6 +14,7 @@ import 'package:sabeel/repositories/profiling_repo/profiling_repository_impl.dar
 import 'package:sabeel/repositories/psychological_support_repo/psychological_support_repository_impl.dart';
 import 'package:sabeel/repositories/social_support_repo/social_support_repository.dart';
 import 'package:sabeel/repositories/social_support_repo/social_support_repository_impl.dart';
+import 'package:sabeel/repositories/survey/survey_repo_imp.dart';
 import 'package:sabeel/repositories/training_repo/training_repo_imp.dart';
 import 'package:sabeel/repositories/user_repo/user_repository.dart';
 import 'package:sabeel/routes/route_manager.dart';
@@ -26,6 +27,7 @@ import 'package:sabeel/view_models/profiling/profiling_view_model.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:sabeel/view_models/psychological_support/psychological_support_vm.dart';
 import 'package:sabeel/view_models/social_support/social_support_vm.dart';
+import 'package:sabeel/view_models/survey/survey_vm.dart';
 import 'package:sabeel/view_models/training/training_vm.dart';
 import 'package:sabeel/view_models/user/user_view_model.dart';
 import 'package:sabeel/views/splash_screen/splash_screen.dart';
@@ -57,6 +59,8 @@ void main() async {
             create: (_) => TrainingVM(trainingRepo: TrainingRepoIMP())),
         ChangeNotifierProvider(
             create: (_) => JobOfferVM(jobOfferRepo: JobOfferIMP())),
+        ChangeNotifierProvider(
+            create: (_) => SurveyVM(surveyRepo: SurveyRepoIMP())),
         ChangeNotifierProvider(
             create: (_) => UserViewModel(UserRepositoryImpl())),
         ChangeNotifierProvider(

@@ -19,9 +19,9 @@ class BottomNavBar extends StatelessWidget {
       type: BottomNavigationBarType.shifting,
       items: <BottomNavigationBarItem>[
         _buildNavItem(Icons.home, 'استقبال', 0),
-        _buildNavItem(Icons.assignment, 'برنامج', 1),
-        _buildNavItem(FontAwesomeIcons.bullseye, 'مهمة', 2),
-        _buildNavItem(Icons.person_3_rounded, 'بروفيل', 3),
+        _buildNavItem(Icons.assignment, ' فرص', 1),
+        _buildNavItem(FontAwesomeIcons.bullseye, 'الموارد', 2),
+        _buildNavItem(Icons.person_3_rounded, 'المهام', 3),
       ],
       currentIndex: currentIndex,
       selectedItemColor: light_green,

@@ -1,276 +1,309 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:nb_utils/nb_utils.dart';
+import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/routes/route_manager.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/views/profiling/profiling_page.dart';
 import 'package:sabeel/views/survey/circle_quiz_screen.dart';
 
+import '../../consts/styles.dart';
+import '../../models/questionModel.dart';
+import '../../shared_widget/alert_dialog.dart';
+import '../../view_models/survey/survey_vm.dart';
+
 class SurveyPage extends StatefulWidget {
-  const SurveyPage({Key? key}) : super(key: key);
+  final List<QuestionModel>? questions;
+  final String? surveyId;
+  const SurveyPage({Key? key, this.questions, this.surveyId}) : super(key: key);
 
   @override
   State<SurveyPage> createState() => _SurveyPageState();
 }
 
 class _SurveyPageState extends State<SurveyPage> {
-  int currentStep = 0;
-  String gender = "female";
-
-  // Step 1 text controllers
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController ageController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController locationController = TextEditingController();
-
-  bool get isFirstStep => currentStep == 0;
-  bool get isLastStep => currentStep == steps.length - 1;
-
-  List<Widget> get steps => [
-    _buildStep1(),
-    const CircleQuizScreen(), // Step 2: the quiz widget
-  ];
-
+  int currentIndex = 0;
+  int? selectedOptionIndexa = 0;
+  Map<int, int> selectedAnswers = {}; // questionIndex -> optionIndex
+  List<Map<String, dynamic>> selectedAnswersList = [];
+  Map<String, int> selectedOptionIndices =
+  {}; // key: questionId, value: selectedIndex
+  Map<String, dynamic> requestBodyAnswers={};
   @override
   void dispose() {
-    nameController.dispose();
-    ageController.dispose();
-    emailController.dispose();
-    locationController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final totalQuestions = widget.questions!.length;
+    final currentQuestion = widget.questions![currentIndex];
+    final selectedOptionIndex = selectedAnswers[currentIndex];
+    print("current index $currentIndex");
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () {
-            if (isFirstStep) {
-              Navigator.pop(context);
-            } else {
-              setState(() => currentStep -= 1);
-            }
-          },
-        ),
-      ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24.h),
-        child: Directionality(
-          textDirection: TextDirection.rtl,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        backgroundColor: Colors.white,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          title: Center(
+            child: Text(
+              "المهام",
+              style: AppStyles.label_style_w6_16(neutral900),
+            ),
+          ),
+          leading:currentIndex == 0 ? Row(
             children: [
-              _buildProgressBar(),
-              SizedBox(height: 16.v),
-              Text(
-                "بدايتك الجديدة تبدأ من هنا.",
-                style: GoogleFonts.roboto(fontSize: 16.fSize, color: primaryColor),
+              IconButton(
+                icon: const Icon(Icons.arrow_back, color: Colors.black),
+                onPressed: () {
+                  if (currentIndex == 0) {
+                    Navigator.pop(context);
+                  } else {
+                    setState(() => currentIndex--);
+                  }
+                },
               ),
-              SizedBox(height: 24.v),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: steps[currentStep],
+            ],
+          ):Container(),
+        ),
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Title and Progress
+                Text(
+                  'أسئلة لتشخيص الوضعية النفسية والصحية قبل وبعد الإيداع بالسجن',
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                 ),
+                const SizedBox(height: 32),
+                // Progress bar
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      '${currentIndex + 1}/$totalQuestions',
+                      style: AppStyles.label_style_w6_16(neutral900),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: LinearProgressIndicator(
+                        value: (currentIndex + 1) / totalQuestions,
+                        minHeight: 6,
+                        borderRadius: BorderRadius.circular(999),
+                        backgroundColor: light_apricot,
+                        color: red_color,
+                      ),
+                    ),
+                    // Space between progress and text
+                  ],
+                ),
+                const SizedBox(height: 16),
+                // Question text
+                Text(
+                  currentQuestion.value,
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  textAlign: TextAlign.right,
+                ),
+                const SizedBox(height: 20),
+                // Options
+                ...currentQuestion.options.map((option) {
+                  int optionIndex = currentQuestion.options.indexOf(option);
+                  return RadioListTile<int>(
+                    title: Text(option.value, textAlign: TextAlign.right),
+                    value: optionIndex,
+                    groupValue: selectedOptionIndex,
+                    onChanged: (value) {
+                      print("value $value");
+                      print("question id : ${currentQuestion.id}");
+                      print(
+                          "option id : ${currentQuestion.options[value!].id}");
+                      setState(() {
+                        selectedAnswers[currentIndex] = value!;
+                        selectedOptionIndices[currentQuestion.id] = value!;
+                        selectedAnswersList.add({
+                          "questionId": currentQuestion.id,
+                          "optionId": currentQuestion.options[value!].id,
+                        });
+                      });
+                    },
+                    activeColor: Colors.pinkAccent,
+                  );
+                }).toList(),
+                const Spacer(),
+              ],
+            ),
+          ),
+        ),
+        bottomNavigationBar: currentIndex != 0
+            ? Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+          child: Row(
+            children: [
+              selectedOptionIndices.containsKey(currentQuestion.id)
+                  ? AppButton(
+                width: MediaQuery
+                    .sizeOf(context)
+                    .width / 2.4,
+                height: 40,
+                padding: EdgeInsets.zero,
+                text: "رجوع",
+                enableScaleAnimation: true,
+                elevation: 0,
+                color: Colors.white,
+                textStyle: AppStyles.label_style_w7_14(red_color),
+                shapeBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(9),
+                    borderSide: BorderSide(color: red_color)),
+                onTap: () {
+                  if (currentIndex > 0) {
+                    String questionId = currentQuestion.id;
+                    selectedAnswersList.removeWhere(
+                            (answer) => answer["questionId"] == questionId);
+
+                    setState(() {
+                      currentIndex--;
+                    });
+                    print("Selected answers list: $selectedAnswersList");
+                  }
+                },
+              )
+                  : SizedBox(),
+              SizedBox(width: 12),
+              AppButton(
+                width: MediaQuery
+                    .sizeOf(context)
+                    .width / 2.4,
+                height: 40,
+                padding: EdgeInsets.zero,
+                text: currentIndex == widget.questions!.length - 1
+                    ? "حفظ"
+                    : "واصل",
+                enableScaleAnimation: true,
+                elevation: 0,
+                color: red_color,
+                textStyle: AppStyles.label_style_w7_14(Colors.white),
+                shapeBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(9),
+                    borderSide: BorderSide.none),
+                onTap: selectedOptionIndices.containsKey(currentQuestion.id)
+                    ? () {
+                  int selectedIndex =
+                  selectedOptionIndices[currentQuestion.id]!;
+                  String questionId = currentQuestion.id;
+                  String optionId =
+                      currentQuestion.options[selectedIndex].id;
+
+                  selectedAnswersList.removeWhere(
+                          (answer) => answer["questionId"] == questionId);
+
+                  selectedAnswersList.add({
+                    "questionId": questionId,
+                    "optionId": optionId,
+                  });
+
+                  if (currentIndex < totalQuestions - 1) {
+                    setState(() {
+                      currentIndex++;
+                    });
+                  } else {
+                    // If needed immediately
+                    setState(() {
+                      requestBodyAnswers = {
+                        "answers": selectedAnswersList,
+                      };
+                    });
+                    print("survey completed $requestBodyAnswers");
+                    submitSurvey();
+                  }
+                  print("selected anwers list $selectedAnswersList");
+                }
+                    : null,
               ),
-              _buildContinueButton(),
-              SizedBox(height: 20.v),
             ],
           ),
-        ),
-      ),
-    );
-  }
+        )
+            : Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+          child: AppButton(
+            width: MediaQuery
+                .sizeOf(context)
+                .width,
+            height: 40,
+            padding: EdgeInsets.zero,
+            text: "واصل",
+            enableScaleAnimation: true,
+            elevation: 0,
+            color: red_color,
+            textStyle: AppStyles.label_style_w7_14(Colors.white),
+            shapeBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(9),
+                borderSide: BorderSide.none),
+            onTap: selectedOptionIndices.containsKey(currentQuestion.id)
+                ? () {
+              int selectedIndex =
+              selectedOptionIndices[currentQuestion.id]!;
+              String questionId = currentQuestion.id;
+              String optionId =
+                  currentQuestion.options[selectedIndex].id;
 
-  Widget _buildProgressBar() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        LinearProgressIndicator(
-          value: (currentStep + 1) / steps.length,
-          backgroundColor: Colors.grey[300],
-          color: primaryColor,
-        ),
-        SizedBox(height: 8.v),
-        Text(
-          "${currentStep + 1}/${steps.length}",
-          style: GoogleFonts.almarai(fontSize: 14.fSize, color: Colors.black),
-        ),
-      ],
-    );
-  }
+              selectedAnswersList.removeWhere(
+                      (answer) => answer["questionId"] == questionId);
 
-  Widget _buildStep1() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          "معلومات شخصية",
-          style: GoogleFonts.roboto(fontSize: 18.fSize, fontWeight: FontWeight.bold),
-        ),
-        SizedBox(height: 16.v),
-        _buildTextField("الاسم واللقب", nameController),
-        _buildTextField("العمر", ageController),
-        _buildTextField("الإيميل", emailController),
-        SizedBox(height: 16.v),
-        Text("الجنس", style: GoogleFonts.roboto(fontSize: 16.fSize)),
-        Row(
-          children: [
-            Radio(
-              value: 'male',
-              groupValue: gender,
-              onChanged: (value) {
+              selectedAnswersList.add({
+                "questionId": questionId,
+                "optionId": optionId,
+              });
+
+              if (currentIndex < totalQuestions - 1) {
+                print("Selected answers list: $selectedAnswersList");
                 setState(() {
-                  gender = value.toString();
+                  currentIndex++;
                 });
-              },
-              activeColor: primaryColor,
-            ),
-            Text("رجل", style: GoogleFonts.roboto(fontSize: 16.fSize)),
-            SizedBox(width: 20.h),
-            Radio(
-              value: 'female',
-              groupValue: gender,
-              onChanged: (value) {
-                setState(() {
-                  gender = value.toString();
-                });
-              },
-              activeColor: primaryColor,
-            ),
-            Text("مرأ", style: GoogleFonts.roboto(fontSize: 16.fSize)),
-          ],
-        ),
-        _buildDropdown("الحالة الاجتماعية", [
-          const DropdownMenuItem(value: "Single", child: Text("أعزب")),
-          const DropdownMenuItem(value: "Married", child: Text("متزوج")),
-        ], (value) {
-          // Handle dropdown change if needed.
-        }),
-        _buildTextField("الموقع الجغرافي", locationController),
-      ],
-    );
-  }
-
-  Widget _buildTextField(String hintText, TextEditingController controller) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 12.v),
-      child: TextField(
-        controller: controller,
-        decoration: InputDecoration(
-          hintText: hintText,
-          hintStyle: GoogleFonts.roboto(color: Colors.grey),
-          filled: true,
-          fillColor: textFieldColor,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide.none,
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildDropdown(String hintText, List<DropdownMenuItem<String>> items, ValueChanged<String?> onChanged) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 12.v),
-      child: SizedBox(
-        height: 50.v,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: textFieldColor,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: Colors.grey.shade300),
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              hint: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.h),
-                child: Text(hintText, style: GoogleFonts.almarai(color: Colors.grey)),
-              ),
-              isExpanded: true,
-              items: items,
-              onChanged: onChanged,
-              icon: const Icon(Icons.keyboard_arrow_down, color: Colors.grey),
-              dropdownColor: Colors.white,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildContinueButton() {
-    return Row(
-      children: [
-        Expanded(
-          child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: buttonColor,
-              padding: EdgeInsets.symmetric(vertical: 16.v),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            onPressed: () {
-              if (isLastStep) {
-                _finishForm();
               } else {
-                setState(() => currentStep += 1);
+                print('Survey Complete: $selectedAnswersList');
+                Navigator.pop(context);
               }
-            },
-            child: Text(
-              isLastStep ? "إكمال" : "واصل",
-              style: GoogleFonts.roboto(fontSize: 18.fSize, color: Colors.white),
-            ),
+
+            }
+                : null,
           ),
-        ),
-        if (currentStep > 0) SizedBox(width: 12.h),
-        if (currentStep > 0)
-          Expanded(
-            child: OutlinedButton(
-              style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: buttonColor),
-                padding: EdgeInsets.symmetric(vertical: 16.v),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-              onPressed: () {
-                setState(() => currentStep -= 1);
-              },
-              child: Text(
-                "رجوع",
-                style: GoogleFonts.roboto(fontSize: 18.fSize, color: buttonColor),
-              ),
-            ),
-          ),
-      ],
-    );
+        ));
   }
 
-  void _finishForm() {
-    final name = nameController.text;
-    final age = ageController.text;
-    final email = emailController.text;
-    final location = locationController.text;
+  void submitSurvey() {
+    Provider.of<SurveyVM>(context, listen: false)
+        .submitSurvey(widget.surveyId!, requestBodyAnswers)
+        .then((statusCode) {
+          print("response status code in ui $statusCode");
 
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('تم!'),
-        content: Text('الاسم: $name\nالعمر: $age\nالإيميل: $email\nالموقع: $location'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('حسناً'),
-          ),
-        ],
-      ),
-    );
+          if (statusCode == 200) {
+            showAdaptiveDialog(
+              context: context,
+              barrierDismissible: true,
+              builder: (BuildContext context) {
+                return AlertDialogWithMultipleButtons(
+                  alertName: "",
+                  alertDescription: "يعطيك صحة كملتو لكل ",
+                  leftButton: "واصل",
+                  isPositiveResponse: true,
+                  onTapLeftButton: () {
+                    Navigator.pop(context);
+                    Navigator.pop(context);
+                  },
+                  buttonNumber: 1,
+                );
+              },
+            );
+          }
+    }).catchError((error) {
+      setState(() {
+        // _isLoading = false;
+      });
+      print("Error fetching jobs: $error");
+    });
   }
 }
