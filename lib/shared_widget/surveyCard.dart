@@ -24,7 +24,7 @@ class Surveycard extends StatelessWidget {
       case "Jail_Experiment":
         return very_light_green;
       case "Goals_Aspirations":
-        return light_purple_color;
+        return light_grey_color;
       case "Obstacles_Vulnerabilities":
         return light_pink;
 
@@ -60,16 +60,31 @@ class Surveycard extends StatelessWidget {
         return Colors.grey;
     }
   }
+  String setCategory(){
+    switch (category) {
+      case "Psychology" :
+        return "علم النفس";
+      case "Jail_Experiment":
+        return "تجربة السجن";
+      case "Goals_Aspirations":
+        return "الطموحات";
+      case  "Obstacles_Vulnerabilities":
+        return  "العقبات";
+      default :
+        return "غير محدد";
+    }
+  }
   @override
   Widget build(BuildContext context) {
    Color bgColor  = setContainerColor();
    Color buttonColor =  setButtonColor();
    Color buttonTextColor = setButtonTextColor();
+   String categoryText =setCategory();
     return  Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
         color: bgColor,
-        border: Border.all(color: light_apricot )
+        border: Border.all(color: buttonColor ),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 16),
@@ -77,40 +92,54 @@ class Surveycard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Container(
+                  height: 20,
+                  width: 63,
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(24),
+                      color: Colors.white
+                  ),
+                  child: Center(child: Text(categoryText!,style: AppStyles.label_style_w4_10(buttonTextColor),)),
+                ),
+              ],
+            ),
               Expanded(
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Flexible(child: Text(surveyTitle!,style: AppStyles.label_style_w6_12(neutral900),)),
+                          Flexible(child: Text(surveyTitle!,maxLines: 2,style: AppStyles.label_style_w6_12(neutral900),)),
                           Text("${numberOfQuestions} أسئلة",style:  AppStyles.label_style_w6_10(neutral900),),
+
                         ],
                       ),
-                    ),
-                    AppButton(
-                      width: 100,
-                      height: 40,
-                      padding: EdgeInsets.zero,
-                      text:"ابدأ المهمة",
-                      enableScaleAnimation: true,
-                      elevation: 0,
-                      color: buttonColor,
-                      textStyle: AppStyles.label_style_w7_14(buttonTextColor),
-                      shapeBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(9),
-                        borderSide: BorderSide.none
-                      ),
-                      onTap: () {
-                        SurveyPage(questions: questions,surveyId: surveyId,).launch(context);
-                      },
                     ),
                   ],
                 ),
               ),
-
+            AppButton(
+              width: MediaQuery.sizeOf(context).width,
+              height: 40,
+              padding: EdgeInsets.zero,
+              text:"ابدأ المهمة",
+              enableScaleAnimation: true,
+              elevation: 0,
+              color: buttonColor,
+              textStyle: AppStyles.label_style_w7_14(buttonTextColor),
+              shapeBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(9),
+                  borderSide: BorderSide.none
+              ),
+              onTap: () {
+                SurveyPage(questions: questions,surveyId: surveyId,).launch(context);
+              },
+            ),
           ],
         ),
       ),

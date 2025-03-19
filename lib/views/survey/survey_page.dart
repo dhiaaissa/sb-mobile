@@ -16,7 +16,8 @@ import '../../view_models/survey/survey_vm.dart';
 class SurveyPage extends StatefulWidget {
   final List<QuestionModel>? questions;
   final String? surveyId;
-  const SurveyPage({Key? key, this.questions, this.surveyId}) : super(key: key);
+  final String? category;
+  const SurveyPage({Key? key, this.questions, this.surveyId, this.category}) : super(key: key);
 
   @override
   State<SurveyPage> createState() => _SurveyPageState();
@@ -35,6 +36,49 @@ class _SurveyPageState extends State<SurveyPage> {
     super.dispose();
   }
 
+  Color setContainerColor(){
+    switch (widget.category) {
+      case "Psychology" :
+        return surver_container_color;
+      case "Jail_Experiment":
+        return very_light_green;
+      case "Goals_Aspirations":
+        return light_grey_color;
+      case "Obstacles_Vulnerabilities":
+        return light_pink;
+
+      default :
+        return Colors.grey;
+    }
+  }
+  Color setButtonColor(){
+    switch (widget.category) {
+      case "Psychology" :
+        return light_apricot;
+      case "Jail_Experiment":
+        return light_green_container;
+      case "Goals_Aspirations":
+        return primary50;
+      case  "Obstacles_Vulnerabilities":
+        return  light_pink_button_color;
+      default :
+        return Colors.grey;
+    }
+  }
+  Color setButtonTextColor(){
+    switch (widget.category) {
+      case "Psychology" :
+        return red_color;
+      case "Jail_Experiment":
+        return light_green;
+      case "Goals_Aspirations":
+        return primary500;
+      case  "Obstacles_Vulnerabilities":
+        return  red_color;
+      default :
+        return Colors.grey;
+    }
+  }
   @override
   Widget build(BuildContext context) {
     final totalQuestions = widget.questions!.length;
@@ -94,8 +138,8 @@ class _SurveyPageState extends State<SurveyPage> {
                         value: (currentIndex + 1) / totalQuestions,
                         minHeight: 6,
                         borderRadius: BorderRadius.circular(999),
-                        backgroundColor: light_apricot,
-                        color: red_color,
+                        backgroundColor: setContainerColor(),
+                        color: setButtonTextColor(),
                       ),
                     ),
                     // Space between progress and text
@@ -130,7 +174,7 @@ class _SurveyPageState extends State<SurveyPage> {
                         });
                       });
                     },
-                    activeColor: Colors.pinkAccent,
+                    activeColor:  setButtonTextColor(),
                   );
                 }).toList(),
                 const Spacer(),
@@ -154,10 +198,10 @@ class _SurveyPageState extends State<SurveyPage> {
                 enableScaleAnimation: true,
                 elevation: 0,
                 color: Colors.white,
-                textStyle: AppStyles.label_style_w7_14(red_color),
+                textStyle: AppStyles.label_style_w7_14(setButtonTextColor(),),
                 shapeBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(9),
-                    borderSide: BorderSide(color: red_color)),
+                    borderSide: BorderSide(color:setButtonTextColor(),)),
                 onTap: () {
                   if (currentIndex > 0) {
                     String questionId = currentQuestion.id;
@@ -184,7 +228,7 @@ class _SurveyPageState extends State<SurveyPage> {
                     : "واصل",
                 enableScaleAnimation: true,
                 elevation: 0,
-                color: red_color,
+                color:  setButtonTextColor(),
                 textStyle: AppStyles.label_style_w7_14(Colors.white),
                 shapeBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(9),
@@ -237,7 +281,7 @@ class _SurveyPageState extends State<SurveyPage> {
             text: "واصل",
             enableScaleAnimation: true,
             elevation: 0,
-            color: red_color,
+            color:  setButtonTextColor(),
             textStyle: AppStyles.label_style_w7_14(Colors.white),
             shapeBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(9),

@@ -41,30 +41,36 @@ class _SurveyScreenState extends State<SurveyScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
           child: Directionality(
             textDirection: TextDirection.rtl,
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Center(
-                    child: Text(
-                      "المهام",
-                      style: AppStyles.label_style_w6_16(neutral900),
-                    ),
+            child: CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Center(
+                        child: Text(
+                          "المهام",
+                          style: AppStyles.label_style_w6_16(neutral900),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 26,
+                      ),
+                      Text(
+                        "كمل المهام و اربح نقاط",
+                        style: AppStyles.label_style_w5_13(primary500),
+                      ),
+                      SizedBox(
+                        height: 32,
+                      ),
+                    ],
                   ),
-                  SizedBox(
-                    height: 26,
-                  ),
-                  Text(
-                    "كمل المهام و اربح نقاط",
-                    style: AppStyles.label_style_w5_13(primary500),
-                  ),
-                  SizedBox(
-                    height: 32,
-                  ),
-                  surveyList(),
-                ],
-              ),
+                ),
+                SliverFillRemaining(
+                  child: surveyList(), // Your survey list widget will be scrollable here
+                ),
+              ],
             ),
           ),
         ),
@@ -94,11 +100,11 @@ class _SurveyScreenState extends State<SurveyScreen> {
         List<SurveyModel> surveys = response.data!;
         return GridView.builder(
           shrinkWrap: true,
-          physics: AlwaysScrollableScrollPhysics(),
+          physics: AlwaysScrollableScrollPhysics(),  // GridView will be scrollable independently
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 1,
             mainAxisSpacing: 20.v,
-            mainAxisExtent: 83,
+            mainAxisExtent: 150,
             crossAxisSpacing: 12,
             childAspectRatio: 0.48,
           ),
@@ -111,7 +117,7 @@ class _SurveyScreenState extends State<SurveyScreen> {
               questions: surveys[index].questions,
               surveyId: surveys[index].id,
             ).onTap((){
-              SurveyPage(questions: surveys[index].questions,surveyId: surveys[index].id,).launch(context);
+              SurveyPage(questions: surveys[index].questions,surveyId: surveys[index].id,category: surveys[index].category,).launch(context);
             });
           },
         );
