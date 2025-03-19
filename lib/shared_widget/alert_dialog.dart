@@ -99,7 +99,7 @@ class AlertDialogWithMultipleButtons extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 20.v,),
-                  Text("Success Notification",style: AppStyles.label_style_w6_12(CupertinoColors.black),),
+                  Text("إشعار النجاح",style: AppStyles.label_style_w6_12(CupertinoColors.black),),
                 ],
               ),
 

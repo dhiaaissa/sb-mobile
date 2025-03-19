@@ -37,7 +37,13 @@ class AppStyles {
       color: color,
     );
   }
-
+  static TextStyle label_style_w6_10(Color color) {
+    return GoogleFonts.roboto(
+      fontSize: 10,
+      fontWeight: FontWeight.w600,
+      color: color,
+    );
+  }
   static TextStyle label_style_w6_16(Color color) {
     return GoogleFonts.roboto(
       fontSize: 16,

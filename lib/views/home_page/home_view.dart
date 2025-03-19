@@ -23,6 +23,7 @@ import '../../languages/language.dart';
 import '../../shared_widget/drawer.dart';
 import '../../shared_widget/jobCard.dart';
 import '../../view_models/user/user_view_model.dart';
+import '../survey/survey_screen.dart';
 
 class HomePage extends StatefulWidget {
 
@@ -49,7 +50,7 @@ class _HomePageState extends State<HomePage> {
       ProgrammeScreen(selectedIndex: widget.tabBarIndex ?? null,),
       ResourcesScreen(),
       //CircleQuizScreen()
-      SurveyPage(),
+      SurveyScreen(),
       //MultiFormPage(),
     ];
     super.initState();
