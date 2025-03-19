@@ -297,7 +297,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
   Widget jobsTab() {
     return Consumer<JobOfferVM>(builder: (context, jobOfferVM, child) {
       final response = jobOfferVM.jobOfferResponseWithMatch;
-      if (response.status == Status.loading && jobs.isEmpty) {
+      if (response.status == Status.loading ||_isLoading) {
         return ShimmerWidget();
       } else if (response.status == Status.completed ) {
         if (jobs.isEmpty)  {

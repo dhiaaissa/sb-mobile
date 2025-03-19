@@ -137,7 +137,7 @@ class Surveycard extends StatelessWidget {
                   borderSide: BorderSide.none
               ),
               onTap: () {
-                SurveyPage(questions: questions,surveyId: surveyId,).launch(context);
+                SurveyPage(questions: questions,surveyId: surveyId,category: category,).launch(context);
               },
             ),
           ],
