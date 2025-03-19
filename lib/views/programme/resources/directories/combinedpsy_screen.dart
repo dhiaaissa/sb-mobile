@@ -3,8 +3,6 @@ import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/views/programme/resources/directories/psy_tab.dart';
 import 'package:sabeel/views/programme/resources/directories/psychosocialcenter_tab.dart';
 
-
-
 class CombinedPsyScreen extends StatefulWidget {
   const CombinedPsyScreen({Key? key}) : super(key: key);
 
@@ -16,69 +14,78 @@ class _CombinedPsyScreenState extends State<CombinedPsyScreen> {
 
   int _selectedIndex = 0;
 
-  final Color _selectedColor =  primary500;
-  final Color _unselectedColor = primary50;
+  // Define your pink and green colors here
+  final Color _pinkColor = Color(0xFFFF6B81);
+  final Color _greenColor = light_green ;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       body: Column(
         children: [
+          // Top row of toggle buttons
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 14.0),
             child: Row(
               children: [
+                // FIRST BUTTON - Pink
                 Expanded(
                   child: SizedBox(
                     height: 40,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
+                        // Selected => pink fill; else => white
                         backgroundColor: _selectedIndex == 0
-                            ? _selectedColor
-                            : _unselectedColor,
+                            ? _pinkColor
+                            : Colors.white,
+                        // Selected => white text; else => pink text
+                        foregroundColor: _selectedIndex == 0
+                            ? Colors.white
+                            : _pinkColor,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(9),
+                          side: BorderSide(
+                            color: _pinkColor,
+                            width: 1,
+                          ),
                         ),
-                        padding: const EdgeInsets.all(10),
-
+                        elevation: 0,
                       ),
                       onPressed: () {
                         setState(() => _selectedIndex = 0);
                       },
-                      child: Text(
-                        'طبيب نفسي',
-                        style: TextStyle(
-                          color: _selectedIndex == 0 ? Colors.white : Colors.black,
-                        ),
-                      ),
+                      child: const Text('طبيب نفسي'),
                     ),
                   ),
                 ),
                 const SizedBox(width: 10),
-                // Second button: "مركز نفسي اجتماعي"
+                // SECOND BUTTON - Green
                 Expanded(
                   child: SizedBox(
                     height: 40,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
+                        // Selected => green fill; else => white
                         backgroundColor: _selectedIndex == 1
-                            ? _selectedColor
-                            : _unselectedColor,
+                            ? _greenColor
+                            : Colors.white,
+                        // Selected => white text; else => green text
+                        foregroundColor: _selectedIndex == 1
+                            ? Colors.white
+                            : _greenColor,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(9),
+                          side: BorderSide(
+                            color: _greenColor,
+                            width: 1,
+                          ),
                         ),
-                        padding: const EdgeInsets.all(10),
+                        elevation: 0,
                       ),
                       onPressed: () {
                         setState(() => _selectedIndex = 1);
                       },
-                      child: Text(
-                        'مركز نفسي اجتماعي',
-                        style: TextStyle(
-                          color: _selectedIndex == 1 ? Colors.white : Colors.black,
-                        ),
-                      ),
+                      child: const Text('مركز نفسي اجتماعي'),
                     ),
                   ),
                 ),

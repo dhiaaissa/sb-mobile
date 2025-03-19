@@ -6,6 +6,7 @@ import 'package:sabeel/models/locationModel.dart';
 import 'package:sabeel/models/place_sugg.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/user/user_view_model.dart';
+import 'package:sabeel/views/home_page/home_view.dart';
 import 'package:sabeel/views/profiling/fifth_step_screen.dart';
 import 'package:sabeel/views/profiling/fourth_step_screen.dart';
 import 'package:sabeel/views/profiling/second_step_screen.dart';
@@ -18,7 +19,6 @@ const Color primaryColor = Color(0xFF4D3EAE);
 const Color textFieldColor = Color(0xFFF3F3F3);
 const Color buttonColor = Color(0xFF2E1E68);
 
-/// ------------------ MULTI FORM PAGE ------------------
 class MultiFormPage extends StatefulWidget {
   const MultiFormPage({Key? key}) : super(key: key);
 
@@ -147,9 +147,7 @@ class _MultiFormPageState extends State<MultiFormPage> {
                   await _thirdStepKey.currentState?.submitStep();
                 } else if (currentStep == 3) {
                   await _fourthStepKey.currentState?.submitStep();
-                }
-                else if (currentStep == 4) {
-                  //  <-- The new step
+                } else if (currentStep == 4) {
                   await _fifthStepKey.currentState?.submitStep();
                 }
 
@@ -174,8 +172,8 @@ class _MultiFormPageState extends State<MultiFormPage> {
             ),
           ),
         ),
-        if (!isFirstStep) const SizedBox(width: 12.0),
-        if (!isFirstStep)
+        if (!isFirstStep) ...[
+          const SizedBox(width: 12.0),
           Expanded(
             child: OutlinedButton(
               style: OutlinedButton.styleFrom(
@@ -194,26 +192,51 @@ class _MultiFormPageState extends State<MultiFormPage> {
               ),
             ),
           ),
+        ],
+        if (currentStep >= 2) ...[
+          const SizedBox(width: 12.0),
+          Expanded(
+            child: OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                side: const BorderSide(color: buttonColor),
+                padding: const EdgeInsets.symmetric(vertical: 16.0),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              onPressed: () {
+                if (isLastStep) {
+                  _finishForm();
+                } else {
+                  setState(() => currentStep += 1);
+                }
+              },
+              child: Text(
+                "تخطي",
+                style: GoogleFonts.roboto(fontSize: 18.0, color: buttonColor),
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }
 
 
+
+
   void _finishForm() {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('تم!'),
-        content: const Text('شكراً لاكتمال المعلومات.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('حسناً'),
-          ),
-        ],
-      ),
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('تم تحديث الملف الشخصي بنجاح')),
+    );
+
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (context) => HomePage(key: UniqueKey())),
+          (Route<dynamic> route) => false,
     );
   }
+
 }
 
 class UpdateProfileStep extends StatefulWidget {
@@ -260,6 +283,10 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
           dobController.text       = user.dateOfBirth ?? "2000-01-01";
           gender                   = (user.gender ?? "MALE").toUpperCase();
           locationController.text  = user.location?.city ?? "";
+
+
+          selectedLocation = user.location;
+
         });
       }
     });
@@ -280,25 +307,59 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
   Future<void> submitStep() async {
     final userVM = context.read<UserViewModel>();
 
-    // Check if the location is set
     if (selectedLocation == null) {
-      // Show pop-up dialog to clarify that location is required
-      await showDialog(
+      final proceed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
           title: const Text('تنبيه'),
-          content: const Text('الرجاء التأكد من اختيار الموقع الجغرافي.'),
+          content: const Text(
+              'لم تقم بتحديد الموقع الجغرافي. هل تريد المتابعة بدون تحديد الموقع؟'),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('حسناً'),
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('إلغاء'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('متابعة'),
             ),
           ],
         ),
       );
-      return; // Prevent further execution until location is set
+      if (proceed != true) return;
+    }
+    else {
+      final currentCity = selectedLocation!.city ?? '';
+      if (locationController.text.isNotEmpty &&
+          locationController.text.trim() != currentCity.trim()) {
+        final confirmChange = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: const Text('تغيير الموقع'),
+            content: Text(
+              'موقعك الحالي هو "$currentCity". هل تريد تغييره إلى "${locationController.text}"؟',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('لا'),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: const Text('نعم'),
+              ),
+            ],
+          ),
+        );
+        if (confirmChange != true) {
+
+          locationController.text = currentCity;
+          return;
+        }
+      }
     }
 
+    // Now we proceed with the update call
     try {
       await userVM.updateProfile(
         dateOfBirth: dobController.text.trim(),
@@ -313,6 +374,7 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
       throw Exception("تعذر تحديث الملف الشخصي: $error");
     }
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -336,7 +398,6 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Step indicator (e.g., "1/5")
           const SizedBox(height: 16),
           Text(
             "معلومات شخصية",
