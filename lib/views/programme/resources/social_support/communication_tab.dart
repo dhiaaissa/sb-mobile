@@ -104,7 +104,7 @@ class _CommunicationTabState extends State<CommunicationTab> {
                           id: resource.id!,
                           type: resource.organizer,
                           name: resource.partner?.name,
-                          city: resource.partner?.location?.city,
+                          city: resource.resourceCity!,
                           description: resource.description,
                         ).onTap((){
                           Navigator.push(

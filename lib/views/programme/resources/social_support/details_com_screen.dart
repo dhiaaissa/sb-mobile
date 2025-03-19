@@ -99,8 +99,8 @@ class _DetailsComState extends State<DetailsCom> {
           textAlign: TextAlign.right,
         ),
         const SizedBox(height: 16),
-        _buildFramedRow(" مدينة", resource.city?? ''),
-        _buildFramedRowExpanded(" العنوان", resource.address?? ''),
+        _buildFramedRow(" مدينة", resource.resourceCity?? ''),
+        _buildFramedRowExpanded(" العنوان",resource.address!.isEmpty ? "غير محدد ": resource.address!),
         _buildFramedRow("المنظم", resource.organizer ?? ''),
         const SizedBox(height: 16),
         Container(
