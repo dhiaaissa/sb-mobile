@@ -24,10 +24,9 @@ class Surveycard extends StatelessWidget {
       case "Jail_Experiment":
         return very_light_green;
       case "Goals_Aspirations":
-        return light_grey_color;
-      case "Obstacles_Vulnerabilities":
         return light_pink;
-
+      case "Obstacles_Vulnerabilities":
+        return light_grey_color;
       default :
         return Colors.grey;
     }
@@ -39,9 +38,9 @@ class Surveycard extends StatelessWidget {
       case "Jail_Experiment":
         return light_green_container;
       case "Goals_Aspirations":
-        return primary50;
+        return  light_pink_button_color;
       case  "Obstacles_Vulnerabilities":
-       return  light_pink_button_color;
+        return primary50;
       default :
         return Colors.grey;
     }
@@ -53,9 +52,10 @@ class Surveycard extends StatelessWidget {
       case "Jail_Experiment":
         return light_green;
       case "Goals_Aspirations":
-        return primary500;
-      case  "Obstacles_Vulnerabilities":
         return  red_color;
+
+      case  "Obstacles_Vulnerabilities":
+        return primary500;
       default :
         return Colors.grey;
     }
