@@ -85,7 +85,7 @@ class _CombinedPsyScreenState extends State<CombinedPsyScreen> {
                       onPressed: () {
                         setState(() => _selectedIndex = 1);
                       },
-                      child: const Text('مركز نفسي اجتماعي'),
+                      child: const Text('مركز  نفسي اجتماعي'),
                     ),
                   ),
                 ),
