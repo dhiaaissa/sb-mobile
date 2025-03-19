@@ -10,6 +10,7 @@ class Supportsocialmodel {
   final String offeredServices; // Can be processed into a List<String> if needed.
   final String organizer;
   final String address;
+  final String? resourceCity;
   final DateTime date;
   final PartnerModel partner;
 
@@ -25,6 +26,7 @@ class Supportsocialmodel {
     required this.address,
     required this.date,
     required this.partner,
+    this.resourceCity
   });
 
   factory Supportsocialmodel.fromJson(Map<String, dynamic> json) {
@@ -40,6 +42,7 @@ class Supportsocialmodel {
       address: json['address'] as String? ?? '',
       date: json['date'] != null ? DateTime.parse(json['date'] as String) : DateTime.now(),
       partner: PartnerModel.fromJson(json['partner'] as Map<String, dynamic>),
+      resourceCity: json['resourceCity'] ?? null
     );
   }
 }

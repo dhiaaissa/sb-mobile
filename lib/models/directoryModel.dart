@@ -6,6 +6,7 @@ class DirectoryModel {
   final String? address;
   final String? phoneNumber;
   final String? city;
+  final String? directoryCity;
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final int? version;
@@ -21,6 +22,7 @@ class DirectoryModel {
     this.createdAt,
     this.updatedAt,
     this.version,
+    this.directoryCity
   });
 
   factory DirectoryModel.fromJson(Map<String, dynamic> json) {
@@ -39,6 +41,7 @@ class DirectoryModel {
           ? DateTime.parse(json['updatedAt'] as String)
           : null,
       version: (json['version'] as int?) ?? 0,
+      directoryCity: json['directoryCity'] ?? ""
     );
   }
 }

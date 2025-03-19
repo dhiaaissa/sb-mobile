@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/models/surveyModel.dart';
+import 'package:sabeel/shared_widget/shimmer_widget.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/survey/survey_vm.dart';
 import 'package:sabeel/views/survey/survey_page.dart';
@@ -95,7 +96,7 @@ class _SurveyScreenState extends State<SurveyScreen> {
       final response = surveryVM.surveyListResponse;
 
       if (response.status == Status.loading) {
-        return Center(child: CircularProgressIndicator());
+        return ShimmerWidget();
       } else if (response.status == Status.completed) {
         List<SurveyModel> surveys = response.data!;
         return GridView.builder(

@@ -119,7 +119,7 @@ class _PsychosocialcenterTabState extends State<PsychosocialcenterTab> {
                     name: directory.name,
                     city: directory.city,
                     phoneNumber: directory.phoneNumber,
-                    address: directory.address,
+                    address: directory.directoryCity,
                   ).onTap((){
                     Navigator.push(
                       context,

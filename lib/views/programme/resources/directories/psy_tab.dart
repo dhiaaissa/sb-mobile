@@ -115,12 +115,13 @@ class _PsyTabState extends State<PsyTab> {
                 itemCount: directories.length,
                 itemBuilder: (context, index) {
                   final directory = directories[index];
+                  print(directory.address);
                   return PsyCard(
                     id: directory.id!,
                     name: directory.name,
-                    city: directory.city,
+                    city: directory.directoryCity,
                     phoneNumber: directory.phoneNumber,
-                    address: directory.address,
+                    address: directory.address!.isEmpty ? "غير محدد ":directory.address!,
                   ).onTap((){
                     Navigator.push(
                       context,
