@@ -18,6 +18,7 @@ import '../../models/jobModels/jobOfferContentModel.dart';
 import '../../models/trainingModels/trainingModel.dart';
 import '../../models/trainingModels/trainingModelPaginated.dart';
 import '../../shared_widget/formationCard.dart';
+import '../profiling/profiling_page.dart';
 import 'opportunity/emploi/job_details.dart';
 
 class ProgrammeScreen extends StatefulWidget {
@@ -298,7 +299,38 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
       final response = jobOfferVM.jobOfferResponseWithMatch;
       if (response.status == Status.loading && jobs.isEmpty) {
         return ShimmerWidget();
-      } else if (response.status == Status.completed || jobs.isNotEmpty) {
+      } else if (response.status == Status.completed ) {
+        if (jobs.isEmpty)  {
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(height: MediaQuery.sizeOf(context).height/4,),
+                Text("مفاميش دورة تكوينية قريبة بحذاك تحب تبدل الموقع متاعك؟",textAlign: TextAlign.center,),
+                AppButton(
+                  width: MediaQuery.sizeOf(context).width,
+                  height: 40,
+                  padding: EdgeInsets.zero,
+                  text:"بدل موقعك",
+                  enableScaleAnimation: true,
+                  elevation: 0,
+                  color: primary500,
+                  textStyle: AppStyles.label_style_w7_14(primary40),
+                  shapeBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(9)
+                  ),
+                  onTap: () {
+                    MultiFormPage().launch(context);
+
+
+                  },
+                ),
+              ],
+            ),
+          );
+        }
         return GridView.builder(
             shrinkWrap: true,
             physics: const ScrollPhysics(),
@@ -329,9 +361,40 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
   Widget trainingTabs() {
     return Consumer<TrainingVM>(builder: (context, trainingVM, child) {
       final response = trainingVM.trainingListWithMatchResponse;
-      if (response.status == Status.loading || trainingOpps.isEmpty) {
+      if (response.status == Status.loading) {
         return ShimmerWidget();
       } else if (response.status == Status.completed ) {
+        if (trainingOpps.isEmpty){
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(height: MediaQuery.sizeOf(context).height/4,),
+                Text("مفاميش دورة تكوينية قريبة بحذاك تحب تبدل الموقع متاعك؟",textAlign: TextAlign.center,),
+                AppButton(
+                  width: MediaQuery.sizeOf(context).width,
+                  height: 40,
+                  padding: EdgeInsets.zero,
+                  text:"بدل موقعك",
+                  enableScaleAnimation: true,
+                  elevation: 0,
+                  color: primary500,
+                  textStyle: AppStyles.label_style_w7_14(primary40),
+                  shapeBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(9)
+                  ),
+                  onTap: () {
+                    MultiFormPage().launch(context);
+
+
+                  },
+                ),
+              ],
+            ),
+          );
+        }
         return GridView.builder(
             shrinkWrap: true,
             physics: const ScrollPhysics(),

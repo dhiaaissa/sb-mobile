@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/models/directoryModel.dart';
@@ -6,6 +7,7 @@ import 'package:sabeel/shared_widget/psyCard.dart';
 import 'package:sabeel/shared_widget/shimmer_widget.dart';
 import 'package:sabeel/view_models/directories/directories_vm.dart';
 import 'package:sabeel/utils/size_utils.dart';
+import 'package:sabeel/views/programme/resources/directories/psy_detail_screen.dart';
 
 class PsyTab extends StatefulWidget {
   const PsyTab({super.key});
@@ -119,7 +121,14 @@ class _PsyTabState extends State<PsyTab> {
                     city: directory.city,
                     phoneNumber: directory.phoneNumber,
                     address: directory.address,
-                  );
+                  ).onTap((){
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => IncitationDetailScreen(psyId: directory.id!),
+                      ),
+                    );
+                  });
                 },
               ),
             ),

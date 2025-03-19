@@ -96,57 +96,15 @@ class _PsycenterDetailScreenState extends State<PsycenterDetailScreen> {
       children: [
         const SizedBox(height: 10.0),
         Text(
-          "المساعدة المصممة خصيصًا لتلبية احتياجاتك",
+          resource.name!,
           style: AppStyles.label_style_w6_16(neutral900),
           textAlign: TextAlign.right,
         ),
-        const SizedBox(height: 6),
         const SizedBox(height: 16),
-        Container(
-          margin: const EdgeInsets.only(bottom: 16, top: 16),
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: light_green_container,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "ملفك الشخصي غير مكتمل! أضف معلوماتك لتتمكن من التقديم.",
-                style: AppStyles.label_style_w7_30(neutral900),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
-              GestureDetector(
-                onTap: () {
-                },
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  decoration: BoxDecoration(
-                    color: light_green,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    'أكمل ملف التعريف الخاص بي',
-                    style: AppStyles.label_style_w7_30(light_green_container),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 16),
-        _buildFramedRow(" الاسم", resource.name ?? ''),
-        _buildFramedRow("البريد الإلكتروني", resource.email ?? ''),
+        _buildFramedRow("البريد الإلكتروني", resource.type ?? ''),
+        _buildFramedRow(" مدينة", resource.city?? ''),
         _buildFramedRow(" العنوان", resource.address?? ''),
         _buildFramedRow(" رقم الهاتف", resource.phoneNumber?? ''),
-
-        _buildFramedRow(" مدينة", resource.city?? ''),
-
-
         const SizedBox(height: 20),
 
       ],
@@ -185,7 +143,7 @@ class _PsycenterDetailScreenState extends State<PsycenterDetailScreen> {
                     style: AppStyles.label_style_w5_31(neutral600),
                     textAlign: TextAlign.left,
                     overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
+                    maxLines: 3,
                   ),
                 ),
                 if (isPointsRow && int.tryParse(value) != null) ...[

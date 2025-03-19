@@ -13,6 +13,7 @@ import '../../../../models/jobModels/jobOfferModelPaginated.dart';
 import '../../../../shared_widget/formationCard.dart';
 import '../../../../view_models/training/training_vm.dart';
 import '../../../home_page/home_view.dart';
+import '../../../profiling/profiling_page.dart';
 import '../formation/formation_details.dart';
 import 'job_details.dart';
 class EmploiCard extends StatefulWidget {
@@ -110,6 +111,36 @@ class _EmploiCardState extends State<EmploiCard> {
         return Center(child: CircularProgressIndicator());
       } else if (response.status == Status.completed) {
         JobOfferPaginationModel jobs = response.data!;
+        if (jobs.isEmpty!)  {
+          return Center(child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text("مفاميش دورة تكوينية قريبة بحذاك تحب تبدل الموقع متاعك؟",textAlign: TextAlign.center,),
+                AppButton(
+                  width: MediaQuery.sizeOf(context).width,
+                  height: 40,
+                  padding: EdgeInsets.zero,
+                  text:"بدل موقعك",
+                  enableScaleAnimation: true,
+                  elevation: 0,
+                  color: primary500,
+                  textStyle: AppStyles.label_style_w7_14(primary40),
+                  shapeBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(9)
+                  ),
+                  onTap: () {
+                    MultiFormPage().launch(context);
+
+
+                  },
+                ),
+              ],
+            ),
+          ));
+        }
         return HorizontalList(
             spacing: 12.h,
             reverse: true,

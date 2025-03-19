@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/shared_widget/financeCard.dart';
 import 'package:sabeel/shared_widget/shimmer_widget.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/financial_support/financial_support_vm.dart';
+
+import 'details_finance_screen.dart';
 
 
 class SoutienFinancierTab extends StatefulWidget {
@@ -112,7 +115,14 @@ class _SoutienFinancierTabState extends State<SoutienFinancierTab> {
                           name: resource.partner.name,
                           city: resource.partner.location?.city,
                           description: resource.description,
-                        );
+                        ).onTap((){
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => DetailsFinance(financialId:  resource.id),
+                            ),
+                          );
+                        });
                       },
                     ),
                   ),

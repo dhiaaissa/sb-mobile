@@ -64,7 +64,7 @@ class Psychologiecard extends StatelessWidget {
               ],
             ),
             Text(
-              city ?? "no data",
+              city ?? "غير محدد",
               style: AppStyles.label_style_w4_10(neutral300),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

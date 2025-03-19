@@ -103,6 +103,10 @@ const Color green_color = Color(0XFF348E0B);
 const Color purple_container_color = Color(0XFFC0C0E8);
 const Color very_light_green = Color(0XFFF1F9F8);
 const Color  light_apricot = Color(0xFFFAD8B3);
+const Color surver_container_color = Color(0XFFFEF8F1);
+const Color red_color = Color(0XFFD86175);
+const Color light_pink = Color(0XFFFCF3F4);
+const Color light_pink_button_color = Color(0XFFF3CED4);
 
 /// Other Colors
 const Color dangerColor = tertiary500; // Aligned with tertiary for error tones

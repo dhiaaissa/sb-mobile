@@ -96,57 +96,16 @@ class _IncitationDetailScreenState extends State<IncitationDetailScreen> {
       children: [
         const SizedBox(height: 10.0),
         Text(
-          "المساعدة المصممة خصيصًا لتلبية احتياجاتك",
+          resource.name!,
           style: AppStyles.label_style_w6_16(neutral900),
           textAlign: TextAlign.right,
         ),
-        const SizedBox(height: 6),
-        const SizedBox(height: 16),
-        Container(
-          margin: const EdgeInsets.only(bottom: 16, top: 16),
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: pink50,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "ملفك الشخصي غير مكتمل! أضف معلوماتك لتتمكن من التقديم.",
-                style: AppStyles.label_style_w7_30(neutral900),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
-              GestureDetector(
-                onTap: () {
-                  // Navigate to profile completion page.
-                },
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  decoration: BoxDecoration(
-                    color: pink100,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    'أكمل ملف التعريف الخاص بي',
-                    style: AppStyles.label_style_w7_30(pink500),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
         const SizedBox(height: 16),
 
 
-        _buildFramedRow(" الاسم", resource.name ?? ''),
-        _buildFramedRow("البريد الإلكتروني", resource.email ?? ''),
+        _buildFramedRow(" الاختصاص", resource.type!),
         _buildFramedRow(" العنوان", resource.address?? ''),
         _buildFramedRow(" رقم الهاتف", resource.phoneNumber?? ''),
-
         _buildFramedRow(" مدينة", resource.city?? ''),
 
 
@@ -188,7 +147,7 @@ class _IncitationDetailScreenState extends State<IncitationDetailScreen> {
                     style: AppStyles.label_style_w5_31(neutral600),
                     textAlign: TextAlign.left,
                     overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
+                    maxLines: 2,
                   ),
                 ),
                 if (isPointsRow && int.tryParse(value) != null) ...[
