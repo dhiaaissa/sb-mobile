@@ -8,10 +8,10 @@ abstract class UserRepository {
   Future<UserModel> updateUserProfile({
     required String id,
     required String dateOfBirth,
-    required String maritalStatus,
+    required String firstName,
     required String gender,
-    required String secondaryPhoneNumber,
-    required String villageName,
+    required String phoneNumber,
+    required String lastName,
     required LocationUserModel location,
   });
   Future<String> updateUserProfilePicture({required String filePath});

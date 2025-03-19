@@ -138,7 +138,7 @@ class ProfilingViewModel extends ChangeNotifier {
 
       _response = ApiResponse.completed(result);
     } catch (e) {
-      debugPrint("fetchEducationData Error: ${e.toString()}");
+      debugPrint("fetch work experience : ${e.toString()}");
       _response = ApiResponse.error("Failed to fetch data Work experience");
     }
     notifyListeners();

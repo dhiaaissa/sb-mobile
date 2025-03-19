@@ -6,8 +6,8 @@ import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/view_models/auth/auth_view_model.dart';
+import 'package:sabeel/views/profiling/profiling_page.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 import '../utils/toast_utils.dart';
 import '../views/auth/auth_page.dart';
 import '../views/home_page/home_view.dart';
@@ -108,11 +108,18 @@ class _DrawerState extends State<DrawerNav> {
             child: ListView(
               padding: EdgeInsets.only(bottom: 1,right: 20,left: 20),
               children: [
-                _buildDrawerItem("assets/svg_icons/profile.svg", "تعديل الملف الشخصي",onTap: () {
-                  print("tapped");
-                  MultiFormPage().launch(context);
-                },),
-                SizedBox(height: 12,),
+
+                _buildDrawerItem(
+                  "assets/svg_icons/profile.svg",
+                  "تعديل الملف الشخصي",
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => MultiFormPage()),
+                    );
+                  },
+                ),                SizedBox(height: 12,),
+
                 _buildDrawerItem("assets/svg_icons/settings.svg", "إعدادات التطبيق"),
                 SizedBox(height: 12,),
                 _buildDrawerItem("assets/svg_icons/lock.svg", "كلمة المرور والأمان"),
@@ -165,7 +172,8 @@ class _DrawerState extends State<DrawerNav> {
   }
 
   // Helper Widget for Drawer Items
-  Widget _buildDrawerItem(String icon, String title,{Function()? onTap}) {
+  Widget _buildDrawerItem(String icon, String title, {VoidCallback? onTap}) {
+
     return Container(
       height: 55,
       decoration: BoxDecoration(
@@ -177,7 +185,7 @@ class _DrawerState extends State<DrawerNav> {
         borderRadius: BorderRadius.circular(8.0), // Optional: Adds rounded corners
       ),
       child: ListTile(
-        contentPadding: EdgeInsets.only(left: 10,right:10),
+        contentPadding: EdgeInsets.symmetric(horizontal: 10),
         trailing: SvgPicture.asset(icon),
         title: Row(
           mainAxisAlignment: MainAxisAlignment.end,
@@ -188,10 +196,15 @@ class _DrawerState extends State<DrawerNav> {
             ),
           ],
         ),
-        leading: Icon(Icons.arrow_back_ios,size: 15,),
-        onTap: () => onTap?.call(),
+        leading: Icon(Icons.arrow_back_ios, size: 15),
+        onTap: onTap ??
+                () {
+              // Default navigation if no callback is provided.
+              HomePage(index: 3,).launch(context, isNewTask: true);
+            },
+
       ),
     );
-
   }
+
 }
