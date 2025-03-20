@@ -23,84 +23,81 @@ class CommunicationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 170, maxHeight: 154),
-      child: Container(
-        decoration: BoxDecoration(
-            color: very_light_green,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-                color: light_green_container
-            )
-        ),
-        child: Padding(
-          padding: const EdgeInsets.only(left: 12,right:12,top: 16,bottom: 1),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(
-                    vertical: 4.0, horizontal: 8.0),
-                decoration: BoxDecoration(
-                  color: primary40,
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Text(
-                    type ?? '',
-                    style: AppStyles.label_style_w4_10(light_green)
-                ),
+    return Container(
+      decoration: BoxDecoration(
+          color: very_light_green,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+              color: light_green_container
+          )
+      ),
+      child: Padding(
+        padding: const EdgeInsets.only(left: 12,right:12,top: 16,bottom: 1),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(
+                  vertical: 4.0, horizontal: 8.0),
+              decoration: BoxDecoration(
+                color: primary40,
+                borderRadius: BorderRadius.circular(24),
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Text(
-                    name ?? '',
-                    style: AppStyles.label_style_w4_10(neutral900),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+              child: Text(
+                  type ?? '',maxLines: 1,
+                  style: AppStyles.label_style_w4_10(light_green)
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text(
+                  name ?? '',
+                  style: AppStyles.label_style_w4_10(neutral900),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                SizedBox(width: 4,),
+                Icon(Icons.person,size: 20,),
+              ],
+            ),
+            Text(
+              city ?? "no data",
+              style: AppStyles.label_style_w4_10(neutral300),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            SizedBox(height: 8,),
+            Text(
+              description ?? '',
+              style: AppStyles.label_style_w6_12(neutral900),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            SizedBox(height: 8,),
+            AppButton(
+              width: MediaQuery.sizeOf(context).width,
+              height: 40,
+              padding: EdgeInsets.zero,
+              text: "اقرأ المزيد",
+              enableScaleAnimation: true,
+              elevation: 0,
+              color: light_green_container,
+              textStyle: AppStyles.label_style_w7_14(light_green),
+              shapeBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(9),
+                  borderSide: BorderSide.none
+              ),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => DetailsCom(ComId: id),
                   ),
-                  SizedBox(width: 4,),
-                  Icon(Icons.person,size: 20,),
-                ],
-              ),
-              Text(
-                city ?? "no data",
-                style: AppStyles.label_style_w4_10(neutral300),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              SizedBox(height: 8,),
-              Text(
-                description ?? '',
-                style: AppStyles.label_style_w6_12(neutral900),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              SizedBox(height: 8,),
-              AppButton(
-                width: MediaQuery.sizeOf(context).width,
-                height: 40,
-                padding: EdgeInsets.zero,
-                text: "اقرأ المزيد",
-                enableScaleAnimation: true,
-                elevation: 0,
-                color: light_green_container,
-                textStyle: AppStyles.label_style_w7_14(light_green),
-                shapeBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(9),
-                    borderSide: BorderSide.none
-                ),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => DetailsCom(ComId: id),
-                    ),
-                  );
-                },
-              ),
-            ],
-          ),
+                );
+              },
+            ),
+          ],
         ),
       ),
     );

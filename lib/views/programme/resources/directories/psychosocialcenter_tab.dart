@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
+import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/models/directoryModel.dart';
 import 'package:sabeel/shared_widget/psychosocialcenterCard.dart';
@@ -134,7 +135,7 @@ class _PsychosocialcenterTabState extends State<PsychosocialcenterTab> {
             if (_isLoading)
               const Padding(
                 padding: EdgeInsets.all(8.0),
-                child: CircularProgressIndicator(),
+                child: CircularProgressIndicator(color: light_green,),
               ),
           ],
         );
