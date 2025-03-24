@@ -19,15 +19,11 @@ class UserRepositoryImpl implements UserRepository {
   Future<UserModel> getCurrentUser() async {
     try {
       final url = ApiEndPoints.getCurrentUser();
-      final token = await GlobalPreferences().getToken();
 
       final response = await _apiService.get(
         url,
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer $token",
-        },
       );
+      print("response user $response");
       return UserModel.fromJson(response);
     } on FetchDataException catch (e) {
       rethrow;
