@@ -109,12 +109,12 @@ class _IncitationDetailScreenState extends State<IncitationDetailScreen> {
           textAlign: TextAlign.right,
         ),
         const SizedBox(height: 16),
-
-
-        _buildFramedRow(" الاختصاص", setDoctorSpeciality(resource)),
-        _buildFramedRow(" العنوان", resource.city == null ? "غير محدد" :resource.city!),
+        
+         _buildFramedRow(" الاختصاص", setDoctorSpeciality(resource)),
+        _buildFramedRow(" العنوان", resource.location?.address?? ''),
         _buildFramedRow(" رقم الهاتف", resource.phoneNumber?? ''),
-        _buildFramedRow(" مدينة", resource.directoryCity?? ''),
+        _buildFramedRow(" مدينة", resource.location?.city?? ''),
+
 
 
         const SizedBox(height: 20),

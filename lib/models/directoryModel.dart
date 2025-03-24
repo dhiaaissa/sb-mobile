@@ -1,3 +1,5 @@
+import 'package:sabeel/models/locationModel.dart';
+
 class DirectoryModel {
   final String? id;
   final String? type;
@@ -10,9 +12,12 @@ class DirectoryModel {
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final int? version;
+  LocationModel? location;
+
 
   DirectoryModel({
     this.id,
+    this.location,
     this.type,
     this.name,
     this.email,
@@ -32,6 +37,9 @@ class DirectoryModel {
       name: (json['name'] as String?) ?? '',
       email: (json['email'] as String?) ?? '',
       address: (json['address'] as String?) ?? '',
+      location: json?['location'] != null
+          ? LocationModel.fromJson(json!['location'])
+          : null,
       phoneNumber: (json['phoneNumber'] as String?) ?? '',
       city: json['city'] as String?,
       createdAt: json['createdAt'] != null

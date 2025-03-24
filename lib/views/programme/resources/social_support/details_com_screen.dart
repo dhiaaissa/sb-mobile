@@ -21,7 +21,16 @@ class DetailsCom extends StatefulWidget {
 
 class _DetailsComState extends State<DetailsCom> {
   bool hideArtist = true;
-
+  String getTranslatedCategory(String? category) {
+    switch (category) {
+      case "PUBLIC":
+        return "قطاع عمومي";
+      case "PRIVATE":
+        return "قطاع خاص";
+      default:
+        return "غير محدد";
+    }
+  }
   @override
   void initState() {
     super.initState();
@@ -99,8 +108,9 @@ class _DetailsComState extends State<DetailsCom> {
           textAlign: TextAlign.right,
         ),
         const SizedBox(height: 16),
-        _buildFramedRow(" مدينة", resource.resourceCity?? ''),
-        _buildFramedRowExpanded(" العنوان",resource.address!.isEmpty ? "غير محدد ": resource.address!),
+        _buildFramedRow(" مدينة", resource.location?.city?? ''),
+        _buildFramedRowExpanded(" العنوان", resource.location?.address?? ''),
+
         _buildFramedRow("المنظم", resource.organizer ?? ''),
         const SizedBox(height: 16),
         Container(
@@ -209,7 +219,7 @@ class _DetailsComState extends State<DetailsCom> {
                 textAlign: TextAlign.right,
               ),
               const SizedBox(height: 16),
-              _buildFramedRow("فئة المنظمة",setCategory(resource)),
+              _buildFramedRow("فئة المنظمة", getTranslatedCategory(resource.partner.category)?? ""),
               _buildFramedRowExpanded(
                   "الموقع",
                   " ${resource.partner!.location!.city} , ${resource.partner!.location!.state}"),

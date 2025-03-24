@@ -118,9 +118,10 @@ class _PsychosocialcenterTabState extends State<PsychosocialcenterTab> {
                   return PsychosocialcenterCard(
                     id: directory.id!,
                     name: directory.name,
-                    city: directory.city,
+                    city: directory.location?.city,
                     phoneNumber: directory.phoneNumber,
-                    address: directory.directoryCity,
+                    address: directory.location?.address
+
                   ).onTap((){
                     Navigator.push(
                       context,

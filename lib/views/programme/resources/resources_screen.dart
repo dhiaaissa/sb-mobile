@@ -5,6 +5,7 @@ import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/views/programme/resources/directories/combinedpsy_screen.dart';
 import 'package:sabeel/views/programme/resources/financial_support/soutien_financier_tab.dart';
 import 'package:sabeel/views/programme/resources/psychological_support/soutien_psychologique_tab.dart';
+import 'package:sabeel/views/programme/resources/social_support/combinedcom_screen.dart';
 import 'package:sabeel/views/programme/resources/social_support/communication_tab.dart';
 
 class ResourcesScreen extends StatefulWidget {
@@ -58,7 +59,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                     children: [
                       SoutienPsychologiqueTab(),
                       CombinedPsyScreen(),
-                      CommunicationTab(),
+                      CombinedcomScreen(),
                       SoutienFinancierTab(),
 
                     ],

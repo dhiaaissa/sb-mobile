@@ -109,9 +109,10 @@ class _PsycenterDetailScreenState extends State<PsycenterDetailScreen> {
           textAlign: TextAlign.right,
         ),
         const SizedBox(height: 16),
+        
         _buildFramedRow("البريد الإلكتروني", setCenterSpeciality(resource)?? ''),
-        _buildFramedRow(" مدينة", resource.directoryCity?? ''),
-        _buildFramedRow(" العنوان",resource.address!.isEmpty ? "غير محدد ": resource.address!),
+        _buildFramedRow(" مدينة", resource.location?.city?? ''),
+        _buildFramedRow(" العنوان", resource.location?.address?? ''),
         _buildFramedRow(" رقم الهاتف", resource.phoneNumber?? ''),
         const SizedBox(height: 20),
 
