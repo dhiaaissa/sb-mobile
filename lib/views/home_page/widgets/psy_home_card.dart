@@ -24,12 +24,12 @@ class PsyHomeCard extends StatelessWidget {
             children: [
               const SizedBox(height: 10), // to give space below the images
               Text(
-                "احصل على Psy من منزلك",
+                "ابحث عن أخصائي نفسي بالقرب منك",
                 style: AppStyles.label_style_w6_18(neutral900),
               ),
               const SizedBox(height: 16),
               Text(
-                "استشارة سنوية لمحترفي الصحة العقلية.",
+                "استشر دليلنا للمهنيين في الصحة النفسية",
                 textAlign: TextAlign.right,
                 style: AppStyles.label_style_w5_12(neutral900),
               ),
@@ -38,7 +38,7 @@ class PsyHomeCard extends StatelessWidget {
                 width: MediaQuery.sizeOf(context).width,
                 height: 40,
                 padding: EdgeInsets.zero,
-                text: "الوصول إلى السنوي",
+                text: "الوصول إلى الدليل",
                 enableScaleAnimation: true,
                 elevation: 0,
                 color: light_pink_button_color,

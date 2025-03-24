@@ -142,7 +142,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
                 padding:
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
                 child: Text(
-                  "فرص",
+                  "الفرص",
                   style: AppStyles.label_style_w6_16(neutral900),
                 ),
               ),
@@ -156,8 +156,8 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
                 labelStyle: AppStyles.label_style_w4_14(light_green),
                 unselectedLabelStyle: AppStyles.label_style_w4_14(neutral100),
                 tabs: [
-                  Tab(text: 'الدورة تكوينية'),
-                  Tab(text: 'الوظايف'),
+                  Tab(text: 'برامج التكوين'),
+                  Tab(text: 'الوظائف'),
                 ],
               ),
               Expanded(

@@ -88,7 +88,7 @@ class _SurveyScreenState extends State<SurveyScreen> {
       setState(() {
        // _isLoading = false;
       });
-      print("Error fetching jobs: $error");
+      print("Error fetching surveys: $error");
     });
   }
   Widget surveyList() {

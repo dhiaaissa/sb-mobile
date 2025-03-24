@@ -11,6 +11,7 @@ import 'package:sabeel/models/user_model.dart';
 import 'package:sabeel/shared_widget/bottom_bar.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/views/daily_check_in/daily_check_in_screen.dart';
+import 'package:sabeel/views/home_page/widgets/home_survey_banner.dart';
 import 'package:sabeel/views/home_page/widgets/misson_widget.dart';
 import 'package:sabeel/views/home_page/widgets/circular_progress_widget.dart';
 import 'package:sabeel/views/home_page/widgets/psy_home_card.dart';
@@ -230,11 +231,11 @@ bool _isLoading = true;
           SizedBox(height: 16.0),
         //  MissionWidget(),
         //  SizedBox(height: 16.0),
-          HomeTrainingCard(label:"الدورة تكوينية" ,),
+          HomeTrainingCard(label:"برامج التكوين" ,),
           SizedBox(height: 16.0),
-          EmploiCard(label:"الوظايف"),
+          EmploiCard(label:"الوظائف"),
           SizedBox(height: 16.0),
-          // Add more cards here
+          SurveyHomeBanner(),
         ],
       ),
     );
