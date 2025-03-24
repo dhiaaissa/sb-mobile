@@ -12,7 +12,8 @@ import '../../../languages/language.dart';
 
 
 class CircularProgressWidget extends StatefulWidget {
-  const CircularProgressWidget({super.key});
+  final double? profilingProgress;
+  const CircularProgressWidget({super.key, this.profilingProgress});
 
   @override
   State<CircularProgressWidget> createState() => _CircularProgressWidgetState();
@@ -52,7 +53,7 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
           CircularPercentIndicator(
             radius: 60.0,
             lineWidth: 10.0,
-            percent: 50 / 100,
+            percent:  widget.profilingProgress! / 100,
             arcBackgroundColor: Color(0XFFFBD0C6),
             animationDuration: 1000,
             curve: Curves.easeInOut,
@@ -61,7 +62,7 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text("50%",style: AppStyles.label_style_w8_22(Color(0XFFF05938)),),
+                Text("${widget.profilingProgress!.ceil()}%",style: AppStyles.label_style_w8_22(Color(0XFFF05938)),),
                 Text("مرحباً بك  ${GlobalPreferences().getName()}",style: AppStyles.label_style_w7_14(neutral900),),
 
               ],

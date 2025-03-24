@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
+import 'package:sabeel/models/user_model.dart';
 import 'package:sabeel/shared_widget/bottom_bar.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/views/daily_check_in/daily_check_in_screen.dart';
@@ -41,7 +42,7 @@ class _HomePageState extends State<HomePage> {
   late final List<Widget> _pages;
   @override
   void initState() {
-    fetchCurrentUser();
+
     if (widget.index != null){
       _currentIndex = widget.index!;
     }
@@ -55,18 +56,7 @@ class _HomePageState extends State<HomePage> {
     ];
     super.initState();
   }
-  Future<void> fetchCurrentUser() async {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final userVM = context.read<UserViewModel>();
-      userVM.fetchCurrentUser().then((_) {
-        setState(() {
 
-        });
-      }).catchError((error) {
-        debugPrint("Error fetching user: $error");
-      });
-    });
-  }
   @override
   Widget build(BuildContext context) {
     SystemChrome.setSystemUIOverlayStyle(
@@ -191,13 +181,29 @@ class HomeContent extends StatefulWidget {
 class _HomeContentState extends State<HomeContent> {
 
 bool _isLoading = true;
+
+ UserModel? user ;
   @override
   void initState() {
     super.initState();
+    fetchCurrentUser();
     isLoaded();
     print(GlobalPreferences().getLat());
     print(GlobalPreferences().getLng());
   }
+
+ Future<void> fetchCurrentUser() async {
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    final userVM = context.read<UserViewModel>();
+    userVM.returnCurrentUserData().then((response) {
+     setState(() {
+       user = response;
+     });
+    }).catchError((error) {
+      debugPrint("Error fetching user: $error");
+    });
+  });
+}
 
   void isLoaded() {
     Future.delayed(Duration(seconds:1),() {
@@ -217,7 +223,7 @@ bool _isLoading = true;
           children: [
             SizedBox(height: 16.0),
             _isLoading ? CircularProgressIndicator():
-            CircularProgressWidget(),
+            CircularProgressWidget(profilingProgress:user?.profilingProgress ?? 0 ,),
             SizedBox(height: 16.0),
             DailyCheckInCard(),
 
