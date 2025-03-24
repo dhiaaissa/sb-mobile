@@ -53,10 +53,6 @@ class SecondStepState extends State<SecondStep>
     ],
   };
 
-  // -------------------------------------------------------------------------
-  // B) MAPPINGS: ARABIC → SERVER KEYS, and SERVER KEYS → ARABIC
-  //    So we can display Arabic but still store the original keys.
-  // -------------------------------------------------------------------------
 
   /// Arabic → Server
   final Map<String, String> _levelToServer = {
@@ -69,15 +65,16 @@ class SecondStepState extends State<SecondStep>
   };
 
   final Map<String, String> _diplomaToServer = {
-    "بدون شهادة": "Aucun diplôme",
-    "تقني سامي": "Technicien supérieur",
-    "ماستر": "Master",
-    "مهندس": "Ingénieur",
-    "دكتوراه": "Doctorat",
+    "بدون شهادة": "NONE",
+    "تقني سامي": "BACHELOR",
+    "ماستر": "MASTERS",
+    "مهندس": "ENGINEERING",
+    "دكتوراه": "PHD",
     "CAP": "CAP",
     "BTP": "BTP",
     "BTS": "BTS",
   };
+
 
   /// Server → Arabic
   /// This is the reverse of the above. We’ll use it when we fetch existing data.
