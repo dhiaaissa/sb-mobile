@@ -75,7 +75,7 @@ class _HomeTrainingCardState extends State<HomeTrainingCard> {
                     HomePage(index: 1,).launch(context,isNewTask: true);
                   },
                   child:  Text(
-                    'شوف الكل',
+                    'عرض الكل',
                     style:AppStyles.label_style_w5_13(light_green),
                   ),
                 ),

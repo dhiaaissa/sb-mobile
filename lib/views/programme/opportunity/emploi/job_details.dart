@@ -29,6 +29,7 @@ class _JobDetailsState extends State<JobDetails> {
   @override
   void initState() {
     print("missingUserData : ${widget.jobDetails!.missingUserData}");
+    print(widget.jobDetails!.jobOffer.createdAt.runtimeType);
     setTargetAudience();
     setEmploymentType();
     setCategory();
@@ -48,7 +49,7 @@ class _JobDetailsState extends State<JobDetails> {
           surfaceTintColor: Colors.white,
           centerTitle: true,
           title: const Text(
-            "تفاصيل",
+            "التفاصيل",
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -178,10 +179,14 @@ class _JobDetailsState extends State<JobDetails> {
               // More spacing
               const SizedBox(height: 16),
               // Additional framed rows
-              _buildFramedRow("الشهادة المطلوبة", diplomaType!),
-              _buildFramedRow("المجال", widget.jobDetails!.jobOffer.domain!),
-              _buildFramedRow("الجنس المطلوب", targetAudience!),
-
+              _buildFramedRow("الشهادة المطلوبة:", diplomaType!),
+              _buildFramedRow("المجال:", widget.jobDetails!.jobOffer.domain!),
+              _buildFramedRow("الفئة المستهدفة:", targetAudience!),
+              _buildFramedRow("المكان: ", widget.jobDetails!.jobOffer.location!.city!),
+              _buildFramedRow(
+                "تاريخ النشر:",
+                _formatDate(DateTime.parse(widget.jobDetails!.jobOffer.createdAt!).toLocal()),
+              ),
               const SizedBox(height: 16),
 
               Container(
@@ -199,7 +204,7 @@ class _JobDetailsState extends State<JobDetails> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "المزيد من التفاصيل:",
+                      "التفاصيل:",
                       style: AppStyles.label_style_w7_30(neutral900),
                       textAlign: TextAlign.right,
                       softWrap: true,
@@ -252,7 +257,7 @@ class _JobDetailsState extends State<JobDetails> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              "حول صانع هذه الفرصة",
+              "المشغل",
               style: AppStyles.label_style_w6_16(neutral900),
               textAlign: TextAlign.center,
             ),
@@ -310,13 +315,24 @@ class _JobDetailsState extends State<JobDetails> {
                 textAlign: TextAlign.right,
               ),
               const SizedBox(height: 16),
-              _buildFramedRow("فئة المنظمة", category!),
-              _buildFramedRowExpanded("الموقع","${widget.jobDetails!.jobOffer.partner!.location!.address!}, ${widget.jobDetails!.jobOffer.partner!.location!.city } , ${widget.jobDetails!.jobOffer.partner!.location!.state} "),
+              _buildFramedRow("الفئة المنظمة:", category!),
+              _buildFramedRowExpanded("المكان:","${widget.jobDetails!.jobOffer.partner!.location!.address!}, ${widget.jobDetails!.jobOffer.partner!.location!.city } , ${widget.jobDetails!.jobOffer.partner!.location!.state} "),
             ],
           ),
         ),
       ],
     );
+  }
+  String _formatDate(DateTime date) {
+    String twoDigits(int n) => n.toString().padLeft(2, '0');
+
+    String year = date.year.toString();
+    String month = twoDigits(date.month);
+    String day = twoDigits(date.day);
+    String hour = twoDigits(date.hour);
+    String minute = twoDigits(date.minute);
+
+    return "$year-$month-$day – $hour:$minute";
   }
 
   Widget _buildFramedRow(String label, String value,
