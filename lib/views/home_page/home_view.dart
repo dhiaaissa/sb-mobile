@@ -13,6 +13,7 @@ import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/views/daily_check_in/daily_check_in_screen.dart';
 import 'package:sabeel/views/home_page/widgets/misson_widget.dart';
 import 'package:sabeel/views/home_page/widgets/circular_progress_widget.dart';
+import 'package:sabeel/views/home_page/widgets/psy_home_card.dart';
 import 'package:sabeel/views/profiling/profiling_page.dart';
 import 'package:sabeel/views/programme/opportunity/emploi/home_job_card.dart';
 import 'package:sabeel/views/programme/opportunity/formation/home_training_card.dart';
@@ -216,27 +217,25 @@ bool _isLoading = true;
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.all(1.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(height: 16.0),
-            _isLoading ? CircularProgressIndicator():
-            CircularProgressWidget(profilingProgress:user?.profilingProgress ?? 0 ,),
-            SizedBox(height: 16.0),
-            DailyCheckInCard(),
-
-            SizedBox(height: 16.0),
-            MissionWidget(),
-            SizedBox(height: 16.0),
-            HomeTrainingCard(label:"الدورة تكوينية" ,),
-            SizedBox(height: 16.0),
-            EmploiCard(label:"الوظايف"),
-            SizedBox(height: 16.0),
-            // Add more cards here
-          ],
-        ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          SizedBox(height: 16.0),
+          _isLoading ? CircularProgressIndicator():
+          CircularProgressWidget(profilingProgress:user?.profilingProgress ?? 0 ,),
+          SizedBox(height: 16.0),
+          DailyCheckInCard(),
+          SizedBox(height: 16.0),
+          PsyHomeCard(),
+          SizedBox(height: 16.0),
+        //  MissionWidget(),
+        //  SizedBox(height: 16.0),
+          HomeTrainingCard(label:"الدورة تكوينية" ,),
+          SizedBox(height: 16.0),
+          EmploiCard(label:"الوظايف"),
+          SizedBox(height: 16.0),
+          // Add more cards here
+        ],
       ),
     );
   }
