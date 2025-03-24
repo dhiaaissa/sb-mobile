@@ -47,7 +47,7 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                 tabs: [
                   Tab(text: 'الدعم النفسي'),
                   Tab(text: 'الحوافز'),
-                  Tab(text: 'التواصل'),
+                  Tab(text: 'الفعاليات'),
                   Tab(text: 'الدعم المالي'),
                 ],
               ),

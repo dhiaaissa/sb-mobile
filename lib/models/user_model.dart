@@ -15,6 +15,7 @@ class UserModel {
   final bool emailVerified;
   final LocationUserModel? location;
   final DateTime? createdAt;
+  final double? profilingProgress;
 
   // Fields related to personal information upload:
   final String? dateOfBirth;
@@ -39,6 +40,7 @@ class UserModel {
     this.dateOfBirth,
     this.gender,
     this.maritalStatus,
+    this.profilingProgress
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -60,6 +62,7 @@ class UserModel {
       dateOfBirth: json['dateOfBirth'],
       gender: json['gender'],
       maritalStatus: json['maritalStatus'],
+      profilingProgress: json['profilingProgress']
     );
   }
 

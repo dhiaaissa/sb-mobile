@@ -130,7 +130,7 @@ class _SoutienFinancierTabState extends State<SoutienFinancierTab> {
                   if (_isLoading)
                     Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: Center(child: CircularProgressIndicator()),
+                      child: Center(child: CircularProgressIndicator(color: Colors.orange,)),
                     ),
                 ],
               );

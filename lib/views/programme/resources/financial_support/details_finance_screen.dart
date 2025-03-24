@@ -57,6 +57,7 @@ class _DetailsFinanceState extends State<DetailsFinance> {
     });
   }
 
+
   @override
   Widget build(BuildContext context) {
     return Directionality(
@@ -124,7 +125,19 @@ class _DetailsFinanceState extends State<DetailsFinance> {
       return ""; // Return empty string if formatting fails
     }
   }
+  String setServiceType(FinancialResource resource){
+    switch(resource.type){
+      case "SCHLOARSHIP":
+        return "منحة دراسية";
+      case "MICROCREDIT":
+        return "الائتمان الصغير";
+      case "DONATION":
+        return  "هبة";
+       default:
+         return "غير محدد";
 
+    }
+  }
   Widget _buildDetailBody(FinancialResource resource) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,6 +150,19 @@ class _DetailsFinanceState extends State<DetailsFinance> {
         formatDate(resource.startDate) == formatDate(resource.endDate)
             ? Container()
             : _buildFramedRow("تاريخ الانتهاء", formatDate(resource.endDate)),
+
+   /*     Text(
+          resource.name,
+          style: AppStyles.label_style_w6_16(neutral900),
+          textAlign: TextAlign.right,
+        ),
+        const SizedBox(height: 16),
+        _buildFramedRow("الخدمات المقدمة",  setServiceType(resource) ?? ''),
+        _buildFramedRowExpanded("رابط", resource.link ?? ''),
+        _buildFramedRow("تاريخ البدء", formatDate(resource.startDate) ?? ''),
+        formatDate(resource.startDate) == formatDate(resource.endDate) ? Container():
+        _buildFramedRow("تاريخ البدء", formatDate(resource.endDate) ?? ''),*/
+
         const SizedBox(height: 16),
         Container(
           margin: const EdgeInsets.only(bottom: 12),
@@ -241,6 +267,7 @@ class _DetailsFinanceState extends State<DetailsFinance> {
               const SizedBox(height: 16),
               // Here you could also translate resource.partner.type if needed.
               _buildFramedRow("فئة المنظمة", getTranslatedCategory(resource.partner.category)?? ""),
+
               _buildFramedRowExpanded(
                   "الموقع",
                   "${resource.partner.location?.city ?? ''} , ${resource.partner.location?.state ?? ''}"),

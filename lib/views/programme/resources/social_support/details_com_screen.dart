@@ -110,6 +110,7 @@ class _DetailsComState extends State<DetailsCom> {
         const SizedBox(height: 16),
         _buildFramedRow(" مدينة", resource.location?.city?? ''),
         _buildFramedRowExpanded(" العنوان", resource.location?.address?? ''),
+
         _buildFramedRow("المنظم", resource.organizer ?? ''),
         const SizedBox(height: 16),
         Container(
@@ -228,7 +229,16 @@ class _DetailsComState extends State<DetailsCom> {
       ],
     );
   }
-
+  String setCategory(Supportsocialmodel resource) {
+    switch (resource.partner.category) {
+      case "PUBLIC":
+     return   resource.partner.category = "قطاع عمومي" ;
+      case "PRIVATE":
+        return    resource.partner.category = "قطاع خاص ";
+      default:
+        return    resource.partner.category = "غير محدد";
+    }
+  }
 
 
   Widget _buildFramedRowExpanded(String label, String value,

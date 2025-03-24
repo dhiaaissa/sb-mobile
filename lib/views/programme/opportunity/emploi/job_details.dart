@@ -199,7 +199,7 @@ class _JobDetailsState extends State<JobDetails> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "وصف",
+                      "المزيد من التفاصيل:",
                       style: AppStyles.label_style_w7_30(neutral900),
                       textAlign: TextAlign.right,
                       softWrap: true,
@@ -252,7 +252,7 @@ class _JobDetailsState extends State<JobDetails> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              "حول المبدع",
+              "حول صانع هذه الفرصة",
               style: AppStyles.label_style_w6_16(neutral900),
               textAlign: TextAlign.center,
             ),

@@ -83,7 +83,7 @@ class _SoutienPsychologiqueTabState extends State<SoutienPsychologiqueTab> {
           case Status.completed:
             final data = apiResponse.data;
             if (data == null || data.content.isEmpty) {
-              return const Center(child: Text('No data available'));
+              return const Center(child: Text('معناش موارد متع دعم نفسي حالياً'));
             } else {
               return Column(
                 children: [

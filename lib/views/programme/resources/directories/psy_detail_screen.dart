@@ -90,6 +90,14 @@ class _IncitationDetailScreenState extends State<IncitationDetailScreen> {
     );
   }
 
+  String setDoctorSpeciality(DirectoryModel resource){
+    switch (resource.type!){
+      case "PSYCHOLOGIST":
+        return  "طبيب نفسي ";
+        default:
+          return "غير محدد";
+    }
+  }
   Widget _buildDetailBody(DirectoryModel resource) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,12 +109,12 @@ class _IncitationDetailScreenState extends State<IncitationDetailScreen> {
           textAlign: TextAlign.right,
         ),
         const SizedBox(height: 16),
-
-
-        _buildFramedRow(" الاختصاص", resource.type!),
+        
+         _buildFramedRow(" الاختصاص", setDoctorSpeciality(resource)),
         _buildFramedRow(" العنوان", resource.location?.address?? ''),
         _buildFramedRow(" رقم الهاتف", resource.phoneNumber?? ''),
         _buildFramedRow(" مدينة", resource.location?.city?? ''),
+
 
 
         const SizedBox(height: 20),
