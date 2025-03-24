@@ -1,3 +1,4 @@
+import 'package:sabeel/models/locationModel.dart';
 import 'package:sabeel/models/partnerModel.dart';
 
 class Supportsocialmodel {
@@ -12,10 +13,13 @@ class Supportsocialmodel {
   final String address;
   final DateTime date;
   final PartnerModel partner;
+  LocationModel? location;
+
 
   Supportsocialmodel({
     required this.id,
     required this.name,
+    this.location,
     required this.description,
     required this.link,
     required this.type,
@@ -32,6 +36,9 @@ class Supportsocialmodel {
       id: json['id'] as String? ?? '',
       name: json['name'] as String? ?? '',
       description: json['description'] as String? ?? '',
+      location: json?['location'] != null
+          ? LocationModel.fromJson(json!['location'])
+          : null,
       link: json['link'] as String? ?? '',
       type: json['type'] as String? ?? '',
       city: json['city'] as String? ?? '',

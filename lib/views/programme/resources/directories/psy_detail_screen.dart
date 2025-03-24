@@ -104,9 +104,9 @@ class _IncitationDetailScreenState extends State<IncitationDetailScreen> {
 
 
         _buildFramedRow(" الاختصاص", resource.type!),
-        _buildFramedRow(" العنوان", resource.address?? ''),
+        _buildFramedRow(" العنوان", resource.location?.address?? ''),
         _buildFramedRow(" رقم الهاتف", resource.phoneNumber?? ''),
-        _buildFramedRow(" مدينة", resource.city?? ''),
+        _buildFramedRow(" مدينة", resource.location?.city?? ''),
 
 
         const SizedBox(height: 20),

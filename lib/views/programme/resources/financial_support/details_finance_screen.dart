@@ -9,8 +9,34 @@ import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/models/financialsupportModel.dart';
 import 'package:sabeel/view_models/financial_support/financial_support_vm.dart';
 
+String getTranslatedCategory(String? category) {
+  switch (category) {
+    case "PUBLIC":
+      return "قطاع عمومي";
+    case "PRIVATE":
+      return "قطاع خاص";
+    default:
+      return "غير محدد";
+  }
+}
+
+
+String getTranslatedType(String? category) {
+  switch (category) {
+    case "MICROCREDIT":
+      return "تمويل متناهي الصغر";
+    case "DONATION":
+      return "تبرع";
+    case "SCHOLARSHIP":
+      return "منحة دراسية";
+    default:
+      return "غير محدد";
+  }
+}
+
+
 class DetailsFinance extends StatefulWidget {
-  final String financialId; // Only the ID is passed
+  final String financialId;
 
   const DetailsFinance({Key? key, required this.financialId}) : super(key: key);
 
@@ -89,32 +115,28 @@ class _DetailsFinanceState extends State<DetailsFinance> {
 
   String formatDate(DateTime parsedDate) {
     try {
-      // Manually format the date as "YYYY-MM-DD"
       String formattedDate = '${parsedDate.year.toString().padLeft(4, '0')}-'
           '${parsedDate.month.toString().padLeft(2, '0')}-'
           '${parsedDate.day.toString().padLeft(2, '0')}';
       return formattedDate;
     } catch (e) {
       print("Error formatting date: $e");
-      return "";  // Return empty string if formatting fails
+      return ""; // Return empty string if formatting fails
     }
   }
+
   Widget _buildDetailBody(FinancialResource resource) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 10.0),
-        Text(
-          resource.name,
-          style: AppStyles.label_style_w6_16(neutral900),
-          textAlign: TextAlign.right,
-        ),
-        const SizedBox(height: 16),
-        _buildFramedRow("الخدمات المقدمة", resource.type ?? ''),
-        _buildFramedRow("هدف", resource.partner.category ?? ''),
-        _buildFramedRow("تاريخ البدء", formatDate(resource.startDate) ?? ''),
-        formatDate(resource.startDate) == formatDate(resource.endDate) ? Container():
-        _buildFramedRow("تاريخ البدء", formatDate(resource.endDate) ?? ''),
+        _buildFramedRow("اسم",resource.name ?? ''),
+        _buildFramedRow("الخدمات المقدمة", getTranslatedType(resource.type)?? ''),
+        _buildFramedRow("هدف", getTranslatedCategory(resource.partner.category)),
+        _buildFramedRow("تاريخ البدء", formatDate(resource.startDate)),
+        formatDate(resource.startDate) == formatDate(resource.endDate)
+            ? Container()
+            : _buildFramedRow("تاريخ الانتهاء", formatDate(resource.endDate)),
         const SizedBox(height: 16),
         Container(
           margin: const EdgeInsets.only(bottom: 12),
@@ -148,11 +170,9 @@ class _DetailsFinanceState extends State<DetailsFinance> {
         ),
         const SizedBox(height: 20),
         aboutTheArtist(resource),
-
       ],
     );
   }
-
 
   Widget aboutTheArtist(FinancialResource resource) {
     return Column(
@@ -166,7 +186,7 @@ class _DetailsFinanceState extends State<DetailsFinance> {
               style: AppStyles.label_style_w6_16(neutral900),
               textAlign: TextAlign.center,
             ),
-            hideArtist ? Icon(Icons.keyboard_arrow_down) : Icon(Icons.keyboard_arrow_up)
+            hideArtist ? const Icon(Icons.keyboard_arrow_down) : const Icon(Icons.keyboard_arrow_up)
           ],
         ).onTap(() {
           setState(() {
@@ -183,7 +203,7 @@ class _DetailsFinanceState extends State<DetailsFinance> {
             color: Colors.transparent,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
-              color: Color(0xFFD5D3FA),
+              color: const Color(0xFFD5D3FA),
               width: 1,
             ),
           ),
@@ -192,7 +212,7 @@ class _DetailsFinanceState extends State<DetailsFinance> {
             children: [
               Row(
                 children: [
-                  Container(
+                  SizedBox(
                     width: 30,
                     height: 30,
                     child: ClipRRect(
@@ -201,13 +221,10 @@ class _DetailsFinanceState extends State<DetailsFinance> {
                         imageUrl:
                         'https://images.ctfassets.net/h6goo9gw1hh6/2sNZtFAWOdP1lmQ33VwRN3/24e953b920a9cd0ff2e1d587742a2472/1-intro-photo-final.jpg',
                         fit: BoxFit.cover,
-                        width: 25,
-                        height: 25,
                       ),
                     ),
                   ),
                   const SizedBox(width: 8),
-                  // Replace 'resource.artistName' with the appropriate property
                   Text(
                     resource.partner.name ?? "اسم المبدع",
                     style: AppStyles.label_style_w6_16(neutral900),
@@ -217,15 +234,16 @@ class _DetailsFinanceState extends State<DetailsFinance> {
               ),
               const SizedBox(height: 6),
               Text(
-                "${resource.partner!.location!.state}",
+                "${resource.partner.location?.state ?? ''}",
                 style: AppStyles.label_style_w4_14(neutral600),
                 textAlign: TextAlign.right,
               ),
               const SizedBox(height: 16),
-              _buildFramedRow("فئة المنظمة", resource.partner.category?? ""),
+              // Here you could also translate resource.partner.type if needed.
+              _buildFramedRow("فئة المنظمة", getTranslatedCategory(resource.partner.category)?? ""),
               _buildFramedRowExpanded(
                   "الموقع",
-                  " ${resource.partner!.location!.city} , ${resource.partner!.location!.state}"),
+                  "${resource.partner.location?.city ?? ''} , ${resource.partner.location?.state ?? ''}"),
             ],
           ),
         ),
@@ -233,10 +251,7 @@ class _DetailsFinanceState extends State<DetailsFinance> {
     );
   }
 
-
-
-  Widget _buildFramedRowExpanded(String label, String value,
-      {bool isPointsRow = false}) {
+  Widget _buildFramedRowExpanded(String label, String value, {bool isPointsRow = false}) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
@@ -251,35 +266,34 @@ class _DetailsFinanceState extends State<DetailsFinance> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Right side: label
           Text(
             label,
             style: AppStyles.label_style_w7_30(neutral900),
             textAlign: TextAlign.right,
           ),
           Expanded(
-            flex: 50
-            ,child: Row(
-            children: [
-              Flexible(
-                flex: 2
-                ,child: Text(
-                value,
-                style: AppStyles.label_style_w5_31(neutral600),
-                textAlign: TextAlign.left,
-              ),
-              ),
-              if (isPointsRow && int.tryParse(value) != null) ...[
-                const SizedBox(width: 8),
-                const Icon(Icons.star, color: Colors.amber, size: 18),
-                const SizedBox(width: 6),
-                Text(
-                  "(- $value) ناقصك",
-                  style: AppStyles.label_style_w7_14(Colors.red),
+            flex: 50,
+            child: Row(
+              children: [
+                Flexible(
+                  flex: 2,
+                  child: Text(
+                    value,
+                    style: AppStyles.label_style_w5_31(neutral600),
+                    textAlign: TextAlign.left,
+                  ),
                 ),
+                if (isPointsRow && int.tryParse(value) != null) ...[
+                  const SizedBox(width: 8),
+                  const Icon(Icons.star, color: Colors.amber, size: 18),
+                  const SizedBox(width: 6),
+                  Text(
+                    "(- $value) ناقصك",
+                    style: AppStyles.label_style_w7_14(Colors.red),
+                  ),
+                ],
               ],
-            ],
-          ),
+            ),
           ),
         ],
       ),

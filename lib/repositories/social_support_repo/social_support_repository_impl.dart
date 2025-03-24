@@ -14,7 +14,9 @@ class SocialSupportRepositoryImpl implements SocialSupportRepository {
     required int size,
     String search = "",
     String sort = "id",
-    String sortDirection = "ASC",}) async {
+    String sortDirection = "ASC",
+    String? type,
+  }) async {
       final url = ApiEndPoints.getSocialSupportResources();
       final queryParams = <String, dynamic>{
         "page": page,
@@ -23,6 +25,9 @@ class SocialSupportRepositoryImpl implements SocialSupportRepository {
         "sort": sort,
         "sortDirection": sortDirection,
       };
+      if (type != null && type.isNotEmpty) {
+        queryParams["type"] = type;
+      }
       final token = await GlobalPreferences().getToken();
       final response = await _apiService.get(
         url,

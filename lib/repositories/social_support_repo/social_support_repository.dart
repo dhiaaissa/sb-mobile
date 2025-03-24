@@ -8,6 +8,8 @@ abstract class SocialSupportRepository {
     String search,
     String sort,
     String sortDirection,
+    String? type,
+
   });
 
   Future<Supportsocialmodel> getSocialSupporttById(String id);
