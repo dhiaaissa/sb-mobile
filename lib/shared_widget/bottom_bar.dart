@@ -21,7 +21,7 @@ class BottomNavBar extends StatelessWidget {
         _buildNavItem(Icons.home, 'استقبال', 0),
         _buildNavItem(Icons.assignment, ' فرص', 1),
         _buildNavItem(FontAwesomeIcons.bullseye, 'الموارد', 2),
-        _buildNavItem(FontAwesomeIcons.bullseye, 'المهام', 3),
+        _buildNavItem(Icons.account_balance_rounded, 'المهام', 3),
       ],
       currentIndex: currentIndex,
       selectedItemColor: light_green,

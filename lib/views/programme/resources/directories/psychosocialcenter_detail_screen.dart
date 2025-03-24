@@ -90,6 +90,14 @@ class _PsycenterDetailScreenState extends State<PsycenterDetailScreen> {
     );
   }
 
+  String setCenterSpeciality(DirectoryModel resource){
+    switch (resource.type!){
+      case "PSYCHOLOGY_CENTER":
+        return  "مركز علاج نفسي";
+      default:
+        return "غير محدد";
+    }
+  }
   Widget _buildDetailBody(DirectoryModel resource) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,9 +109,9 @@ class _PsycenterDetailScreenState extends State<PsycenterDetailScreen> {
           textAlign: TextAlign.right,
         ),
         const SizedBox(height: 16),
-        _buildFramedRow("البريد الإلكتروني", resource.type ?? ''),
-        _buildFramedRow(" مدينة", resource.city?? ''),
-        _buildFramedRow(" العنوان", resource.address?? ''),
+        _buildFramedRow("البريد الإلكتروني", setCenterSpeciality(resource)?? ''),
+        _buildFramedRow(" مدينة", resource.directoryCity?? ''),
+        _buildFramedRow(" العنوان",resource.address!.isEmpty ? "غير محدد ": resource.address!),
         _buildFramedRow(" رقم الهاتف", resource.phoneNumber?? ''),
         const SizedBox(height: 20),
 

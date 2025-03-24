@@ -201,6 +201,7 @@ bool _isLoading = true;
 
   void isLoaded() {
     Future.delayed(Duration(seconds:1),() {
+      if (!mounted) return;
       setState(() {
         _isLoading = false;
       });

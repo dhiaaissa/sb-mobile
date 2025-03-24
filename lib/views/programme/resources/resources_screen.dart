@@ -44,9 +44,9 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                 labelStyle: AppStyles.label_style_w4_14(light_green),
                 unselectedLabelStyle: AppStyles.label_style_w4_14(neutral100),
                 tabs: [
-                  Tab(text: 'الدعم النفسي'),
                   Tab(text: 'الحوافز'),
-                  Tab(text: 'التواصل'),
+                  Tab(text: 'الدعم النفسي'),
+                  Tab(text: 'الفعاليات'),
                   Tab(text: 'الدعم المالي'),
                 ],
               ),

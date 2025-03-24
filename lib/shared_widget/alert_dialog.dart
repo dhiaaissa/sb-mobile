@@ -133,7 +133,7 @@ class AlertDialogWithMultipleButtons extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 enableScaleAnimation: true,
                 elevation: 0,
-                color: isPositiveResponse! ?white: pink,
+                color: isPositiveResponse! ?white: Colors.red,
                 onTap: () {
                   if (onTapLeftButton != null) {
                     onTapLeftButton!();
