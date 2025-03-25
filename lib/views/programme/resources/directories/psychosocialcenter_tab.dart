@@ -102,12 +102,13 @@ class _PsychosocialcenterTabState extends State<PsychosocialcenterTab> {
           children: [
             Expanded(
               child: GridView.builder(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 controller: _scrollController,
                 shrinkWrap: true,
                 physics: const ScrollPhysics(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  mainAxisSpacing: 20.v,
+                  mainAxisSpacing: 10.v,
                   mainAxisExtent: 180.v,
                   crossAxisSpacing: 12,
                   childAspectRatio: 0.48,
