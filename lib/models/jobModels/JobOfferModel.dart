@@ -14,6 +14,7 @@ class JobOfferModel {
   LocationModel? location;
   int? score;
   String? requiredDiploma;
+  String? createdAt;
 
   JobOfferModel(
       {this.description,
@@ -27,7 +28,8 @@ class JobOfferModel {
       this.partner,
       this.requiredDiploma,
       this.score,
-      this.targetAudience});
+      this.targetAudience,
+      this.createdAt});
 
   factory JobOfferModel.fromJson(Map<String, dynamic> json) {
     return JobOfferModel(
@@ -43,6 +45,7 @@ class JobOfferModel {
       location: json['location'] != null ? LocationModel.fromJson(json['location']) : null,
       score: json['score'],
       requiredDiploma: json['requiredDiploma'],
+      createdAt:  json['createdAt']
     );
   }
 }

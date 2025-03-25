@@ -46,7 +46,6 @@ class DirectoryViewModel extends ChangeNotifier {
   }) async {
     final bool isLoadMore = (page != null && page > 0);
 
-    // Capture old content if loading more
     List<DirectoryModel> oldContent = [];
     if (isLoadMore && _response.data != null) {
       oldContent = List.from(_response.data!.content);
@@ -91,6 +90,7 @@ class DirectoryViewModel extends ChangeNotifier {
           sortInfo: newPage.sortInfo,
         );
         _response = ApiResponse.completed(mergedResponse);
+        debugPrint("directories : $mergedResponse");
       } else {
         _response = ApiResponse.completed(newPage);
       }

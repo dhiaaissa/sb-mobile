@@ -3,8 +3,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/data/remote/Status.dart';
+import 'dart:math' as math;
 import 'package:sabeel/models/locationModel.dart';
 import 'package:sabeel/models/place_sugg.dart';
+import 'package:sabeel/shared_widget/app_bar.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/user/user_view_model.dart';
 import 'package:sabeel/views/home_page/home_view.dart';
@@ -61,37 +63,44 @@ class _MultiFormPageState extends State<MultiFormPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () {
-            if (isFirstStep) {
-              HomePage(index: 1,).launch(context,isNewTask: true);
-            } else {
-              setState(() => currentStep -= 1);
-            }
-          },
-        ),
-      ),
-      body: Padding(
+    return SabeelScaffold(
+      showTopBar: false,
+      showDrawer: false,
+      useBackgroundImage: true,
+      headerTitle: isFirstStep ? null : "الملف الشخصي",
+      child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Directionality(
-          textDirection: TextDirection.rtl, // Right-to-left for Arabic
+          textDirection: TextDirection.rtl,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              const SizedBox(height: 16),
+              if (isFirstStep)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: IconButton(
+                    icon: Transform(
+                      alignment: Alignment.center,
+                      transform: Matrix4.rotationY(math.pi),
+                      child: const Icon(Icons.arrow_back, color: Colors.black),
+                    ),
+                    onPressed: () {
+                      HomePage(index: 1).launch(context, isNewTask: true);
+                    },
+                  ),
+                ),
+
+              /// Progress Bar
               _buildProgressBar(),
-              const SizedBox(height: 16.0),
+
+              const SizedBox(height: 16),
               Text(
                 "بدايتك الجديدة تبدأ من هنا.",
                 style: GoogleFonts.roboto(fontSize: 16.0, color: primaryColor),
               ),
               const SizedBox(height: 24.0),
+
               Expanded(
                 child: SingleChildScrollView(
                   child: steps[currentStep],
@@ -107,6 +116,7 @@ class _MultiFormPageState extends State<MultiFormPage> {
       ),
     );
   }
+
 
   Widget _buildProgressBar() {
     final progressValue = (currentStep + 1) / steps.length;

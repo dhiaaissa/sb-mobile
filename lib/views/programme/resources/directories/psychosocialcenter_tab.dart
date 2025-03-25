@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
+import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/models/directoryModel.dart';
 import 'package:sabeel/shared_widget/psychosocialcenterCard.dart';
@@ -101,12 +102,13 @@ class _PsychosocialcenterTabState extends State<PsychosocialcenterTab> {
           children: [
             Expanded(
               child: GridView.builder(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 controller: _scrollController,
                 shrinkWrap: true,
                 physics: const ScrollPhysics(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  mainAxisSpacing: 20.v,
+                  mainAxisSpacing: 10.v,
                   mainAxisExtent: 180.v,
                   crossAxisSpacing: 12,
                   childAspectRatio: 0.48,
@@ -117,9 +119,10 @@ class _PsychosocialcenterTabState extends State<PsychosocialcenterTab> {
                   return PsychosocialcenterCard(
                     id: directory.id!,
                     name: directory.name,
-                    city: directory.city,
+                    city: directory.location?.city,
                     phoneNumber: directory.phoneNumber,
-                    address: directory.address,
+                    address: directory.location?.address
+
                   ).onTap((){
                     Navigator.push(
                       context,
@@ -134,7 +137,7 @@ class _PsychosocialcenterTabState extends State<PsychosocialcenterTab> {
             if (_isLoading)
               const Padding(
                 padding: EdgeInsets.all(8.0),
-                child: CircularProgressIndicator(),
+                child: CircularProgressIndicator(color: light_green,),
               ),
           ],
         );

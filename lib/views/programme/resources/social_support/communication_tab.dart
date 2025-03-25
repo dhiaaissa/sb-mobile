@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
+import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/shared_widget/communicationCard.dart';
 import 'package:sabeel/shared_widget/shimmer_widget.dart';
@@ -20,17 +21,20 @@ class _CommunicationTabState extends State<CommunicationTab> {
   final ScrollController _scrollController = ScrollController();
   bool _isLoading = false;
 
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final vm = Provider.of<SocialSupportViewModel>(context, listen: false);
+      // Pass 'type': 'SOCIAL' (or any type your backend expects)
       vm.getAllSocialSupport({
         "page": 0,
         "size": 10,
         "search": "",
         "sort": "id",
         "sortDirection": "ASC",
+        "type": "SOCIAL",
       });
     });
     _scrollController.addListener(_scrollListener);
@@ -40,13 +44,17 @@ class _CommunicationTabState extends State<CommunicationTab> {
     final vm = Provider.of<SocialSupportViewModel>(context, listen: false);
     if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent &&
         !_isLoading) {
+      // Check if we have more pages to load
       if (vm.response.data != null && !vm.response.data!.isLast) {
         setState(() {
           _isLoading = true;
         });
+        // For loading the next page, you just increment the page,
+        // but still pass the same 'type' so the filtering remains consistent.
         vm.loadSocialSupportResources(
           page: vm.currentPage + 1,
           size: 10,
+          type: vm.currentType,
         ).then((_) {
           setState(() {
             _isLoading = false;
@@ -75,7 +83,7 @@ class _CommunicationTabState extends State<CommunicationTab> {
         final apiResponse = vm.response;
         switch (apiResponse.status) {
           case Status.loading:
-            return ShimmerWidget();
+            return const ShimmerWidget(); // Your loading widget
           case Status.error:
             return Center(child: Text('Error: ${apiResponse.message}'));
           case Status.completed:
@@ -92,8 +100,8 @@ class _CommunicationTabState extends State<CommunicationTab> {
                       physics: const ScrollPhysics(),
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        mainAxisSpacing: 20.v,
-                        mainAxisExtent: 180.v,
+                        mainAxisSpacing: 20,
+                        mainAxisExtent: 180,
                         crossAxisSpacing: 12,
                         childAspectRatio: 0.48,
                       ),
@@ -104,9 +112,9 @@ class _CommunicationTabState extends State<CommunicationTab> {
                           id: resource.id!,
                           type: resource.organizer,
                           name: resource.partner?.name,
-                          city: resource.partner?.location?.city,
+                          city: resource.resourceCity!,
                           description: resource.description,
-                        ).onTap((){
+                        ).onTap(() {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -120,13 +128,12 @@ class _CommunicationTabState extends State<CommunicationTab> {
                   if (_isLoading)
                     const Padding(
                       padding: EdgeInsets.all(8.0),
-                      child: CircularProgressIndicator(),
+                      child: CircularProgressIndicator(color: light_green,),
                     ),
                 ],
               );
             }
           case Status.idle:
-            return const SizedBox();
           default:
             return const SizedBox();
         }

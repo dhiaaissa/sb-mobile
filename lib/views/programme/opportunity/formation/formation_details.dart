@@ -50,7 +50,7 @@ class _JobDetailsState extends State<FormationDetails> {
           surfaceTintColor: Colors.white,
           centerTitle: true,
           title: const Text(
-            "تفاصيل",
+            "التفاصيل",
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -118,13 +118,13 @@ class _JobDetailsState extends State<FormationDetails> {
               // More spacing
               const SizedBox(height: 16),
               // Additional framed rows
-              _buildFramedRow("المجال", widget.trainingDetails.training!.domain!),
-              _buildFramedRow("الهدف", targetAudience!),
-              _buildFramedRow("وضع الوصول", cost!),
-              _buildFramedRow("تاريخ البدء", widget.trainingDetails.training!.startDate!),
-              _buildFramedRow("المدة", " ${widget.trainingDetails.training!.durationInDays!.toString()} يوم"),
-              _buildFramedRowExpanded("الموقع", "${widget.trainingDetails.training!.location!.address!} , ${widget.trainingDetails.training!.location!.city},${widget.trainingDetails.training!.location!.country }"),
-              _buildFramedRow("المعايير المطلوبة", diplomaType!),
+              _buildFramedRow("المجال:", widget.trainingDetails.training!.domain!),
+              _buildFramedRow("الفئة المستهدفة:", targetAudience!),
+              _buildFramedRow("تكاليف:", cost!),
+              _buildFramedRow("تاريخ البدء:", widget.trainingDetails.training!.startDate!),
+              _buildFramedRow("المدة:", " ${widget.trainingDetails.training!.durationInDays!.toString()} يوم"),
+              _buildFramedRowExpanded("المكان:", "${widget.trainingDetails.training!.location!.address!} , ${widget.trainingDetails.training!.location!.city},${widget.trainingDetails.training!.location!.country }"),
+              _buildFramedRow("المعايير المطلوبة:", diplomaType!),
 
               const SizedBox(height: 16),
 
@@ -143,7 +143,7 @@ class _JobDetailsState extends State<FormationDetails> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "وصف",
+                      "التفاصيل:",
                       style: AppStyles.label_style_w7_30(neutral900),
                       textAlign: TextAlign.right,
                       softWrap: true,
@@ -151,8 +151,7 @@ class _JobDetailsState extends State<FormationDetails> {
                     const SizedBox(height: 8),
                     Text(
                      widget.trainingDetails.training!.description!,
-                      style: AppStyles.label_style_w5_14(neutral800)
-                          .copyWith(height: 1.5),
+                      style:AppStyles.label_style_w5_31(neutral600),
                       textAlign: TextAlign.right,
                       softWrap: true,
                     ),
@@ -197,7 +196,7 @@ class _JobDetailsState extends State<FormationDetails> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              "حول المبدع",
+              "المشغل",
               style: AppStyles.label_style_w6_16(neutral900),
               textAlign: TextAlign.center,
             ),
@@ -255,8 +254,8 @@ class _JobDetailsState extends State<FormationDetails> {
                 textAlign: TextAlign.right,
               ),
               const SizedBox(height: 16),
-              _buildFramedRow("فئة المنظمة", category!),
-              _buildFramedRowExpanded("الموقع","${widget.trainingDetails.training!.partner!.location!.address!}, ${widget.trainingDetails.training!.partner!.location!.city } , ${widget.trainingDetails.training!.partner!.location!.state} "),
+              _buildFramedRow("الفئة المنظمة:", category!),
+              _buildFramedRowExpanded("المكان:","${widget.trainingDetails.training!.partner!.location!.address!}, ${widget.trainingDetails.training!.partner!.location!.city } , ${widget.trainingDetails.training!.partner!.location!.state} "),
             ],
           ),
         ),

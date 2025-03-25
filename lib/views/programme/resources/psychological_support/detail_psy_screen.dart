@@ -30,11 +30,19 @@ class DetailPsy extends StatefulWidget {
 class _DetailPsyState extends State<DetailPsy> {
 
   bool hideArtist = true;
-
+  String getTranslatedCategory(String? category) {
+    switch (category) {
+      case "PUBLIC":
+        return "قطاع عمومي";
+      case "PRIVATE":
+        return "قطاع خاص";
+      default:
+        return "غير محدد";
+    }
+  }
   @override
   void initState() {
     super.initState();
-    // Fetch the single financial resource using the financialId
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final vm = Provider.of<PsychologicalSupportViewModel>(context, listen: false);
       vm.fetchSinglePsychologicalSupport(widget.PsyId);
@@ -108,7 +116,7 @@ class _DetailPsyState extends State<DetailPsy> {
           textAlign: TextAlign.right,
         ),
         const SizedBox(height: 16),
-        _buildFramedRow("المكان", resource.city ),
+        _buildFramedRow("المكان", resource.resourceCity ),
         resource.address == null ? Container(): const SizedBox(height: 16),
         resource.address == null ? Container():  _buildFramedRow("العنوان الكامل", resource.address! ),
         resource.address == null ? Container(): const SizedBox(height: 16),
@@ -118,38 +126,6 @@ class _DetailPsyState extends State<DetailPsy> {
         const SizedBox(height: 16),
         _buildFramedRow("المنظم", resource.responsible ?? ''),
         const SizedBox(height: 16),
-        Container(
-          margin: const EdgeInsets.only(bottom: 12),
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: Colors.transparent,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(
-              color: Color(0xFFD5D3FA),
-              width: 1,
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "وصف",
-                style: AppStyles.label_style_w7_30(neutral900),
-                textAlign: TextAlign.right,
-                softWrap: true,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                resource.description,
-                style: AppStyles.label_style_w5_14(neutral800)
-                    .copyWith(height: 1.5),
-                textAlign: TextAlign.right,
-                softWrap: true,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 20),
 
         aboutTheArtist(resource),
 
@@ -225,7 +201,7 @@ class _DetailPsyState extends State<DetailPsy> {
                 textAlign: TextAlign.right,
               ),
               const SizedBox(height: 16),
-              _buildFramedRow("فئة المنظمة", resource.partner.category?? ""),
+              _buildFramedRow("فئة المنظمة", getTranslatedCategory(resource.partner.category)?? ""),
               _buildFramedRowExpanded(
                   "الموقع",
                   " ${resource.partner!.location!.city} , ${resource.partner!.location!.state}"),
