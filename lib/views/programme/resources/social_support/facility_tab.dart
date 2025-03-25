@@ -3,6 +3,7 @@ import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/shared_widget/communicationCard.dart';
+import 'package:sabeel/shared_widget/facilityCard.dart';
 import 'package:sabeel/shared_widget/shimmer_widget.dart';
 import 'package:sabeel/view_models/social_support/social_support_vm.dart';
 import 'package:sabeel/utils/size_utils.dart';
@@ -103,7 +104,7 @@ class _FacilityTabState extends State<FacilityTab> {
                       itemCount: data.content.length,
                       itemBuilder: (context, index) {
                         final resource = data.content[index];
-                        return CommunicationCard(
+                        return FacilitycCard(
                           id: resource.id!,
                           type: resource.organizer,
                           name: resource.partner?.name,

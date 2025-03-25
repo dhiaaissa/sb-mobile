@@ -11,19 +11,38 @@ class CombinedPsyScreen extends StatefulWidget {
 }
 
 class _CombinedPsyScreenState extends State<CombinedPsyScreen> {
-
   int _selectedIndex = 0;
 
-  // Define your pink and green colors here
-  final Color _pinkColor = Color(0xFFFF6B81);
-  final Color _greenColor = light_green ;
+  final Color _pinkColor = const Color(0xFFFF6B81);
+  final Color _greenColor = light_green;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // 1) Add an AppBar with a back button
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        // Leading icon (back arrow)
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () => Navigator.pop(context),
+        ),
+        centerTitle: true,
+        title: const Text(
+          "الدليل",
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
+          ),
+        ),
+      ),
+
+      // 2) Your body with two toggle buttons
       body: Column(
         children: [
-          // Top row of toggle buttons
+          // Toggle buttons
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 14.0),
             child: Row(
@@ -34,20 +53,11 @@ class _CombinedPsyScreenState extends State<CombinedPsyScreen> {
                     height: 40,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        // Selected => pink fill; else => white
-                        backgroundColor: _selectedIndex == 0
-                            ? _pinkColor
-                            : Colors.white,
-                        // Selected => white text; else => pink text
-                        foregroundColor: _selectedIndex == 0
-                            ? Colors.white
-                            : _pinkColor,
+                        backgroundColor: _selectedIndex == 0 ? _pinkColor : Colors.white,
+                        foregroundColor: _selectedIndex == 0 ? Colors.white : _pinkColor,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(9),
-                          side: BorderSide(
-                            color: _pinkColor,
-                            width: 1,
-                          ),
+                          side: BorderSide(color: _pinkColor, width: 1),
                         ),
                         elevation: 0,
                       ),
@@ -65,27 +75,21 @@ class _CombinedPsyScreenState extends State<CombinedPsyScreen> {
                     height: 40,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        // Selected => green fill; else => white
-                        backgroundColor: _selectedIndex == 1
-                            ? _greenColor
-                            : Colors.white,
-                        // Selected => white text; else => green text
-                        foregroundColor: _selectedIndex == 1
-                            ? Colors.white
-                            : _greenColor,
+                        backgroundColor: _selectedIndex == 1 ? _greenColor : Colors.white,
+                        foregroundColor: _selectedIndex == 1 ? Colors.white : _greenColor,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(9),
-                          side: BorderSide(
-                            color: _greenColor,
-                            width: 1,
-                          ),
+                          side: BorderSide(color: _greenColor, width: 1),
                         ),
                         elevation: 0,
                       ),
                       onPressed: () {
                         setState(() => _selectedIndex = 1);
                       },
-                      child: Center(child: const Text('مركز  نفسي اجتماعي',textAlign: TextAlign.center,)),
+                      child: const Text(
+                        'مركز نفسي اجتماعي',
+                        textAlign: TextAlign.center,
+                      ),
                     ),
                   ),
                 ),
@@ -93,7 +97,7 @@ class _CombinedPsyScreenState extends State<CombinedPsyScreen> {
             ),
           ),
 
-          // Content area
+          // 3) Show the selected tab's content
           Expanded(
             child: _selectedIndex == 0
                 ? const PsyTab()

@@ -172,4 +172,56 @@ class _PsycenterDetailScreenState extends State<PsycenterDetailScreen> {
     );
   }
 
+  Widget _buildFramedRowExpanded(String label, String value,
+      {bool isPointsRow = false}) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+      decoration: BoxDecoration(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: const Color(0xFFD5D3FA),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          // Right side: label
+          Text(
+            label,
+            style: AppStyles.label_style_w7_30(neutral900),
+            textAlign: TextAlign.right,
+          ),
+          Expanded(
+            flex: 50
+            ,child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Flexible(
+                flex: 50
+                ,child: Text(
+                value,
+                style: AppStyles.label_style_w5_31(neutral600),
+                textAlign: TextAlign.left,
+              ),
+              ),
+              if (isPointsRow && int.tryParse(value) != null) ...[
+                const SizedBox(width: 8),
+                const Icon(Icons.star, color: Colors.amber, size: 18),
+                const SizedBox(width: 6),
+                Text(
+                  "(- $value) ناقصك",
+                  style: AppStyles.label_style_w7_14(Colors.red),
+                ),
+              ],
+            ],
+          ),
+          ),
+        ],
+      ),
+    );
+  }
+
 }

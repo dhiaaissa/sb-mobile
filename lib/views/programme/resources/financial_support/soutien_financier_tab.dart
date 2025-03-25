@@ -51,7 +51,6 @@ class _SoutienFinancierTabState extends State<SoutienFinancierTab> {
         setState(() {
           _isLoading = true;
         });
-        // Use the view model's currentPage to get the next page
         final nextPage = vm.currentPage + 1;
         vm.loadFinancialSupportResources(
           page: nextPage,

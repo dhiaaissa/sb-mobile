@@ -143,7 +143,14 @@ class _DetailsFinanceState extends State<DetailsFinance> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 10.0),
-        _buildFramedRow("اسم",resource.name ?? ''),
+        Text(
+          resource.name!,
+          style: AppStyles.label_style_w6_16(neutral900),
+          textAlign: TextAlign.right,
+        ),
+        const SizedBox(height: 16.0),
+
+        _buildFramedRowExpanded("رابط",resource.link ?? ''),
         _buildFramedRow("الخدمات المقدمة", getTranslatedType(resource.type)?? ''),
         _buildFramedRow("هدف", getTranslatedCategory(resource.partner.category)),
         _buildFramedRow("تاريخ البدء", formatDate(resource.startDate)),

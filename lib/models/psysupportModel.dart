@@ -11,6 +11,7 @@ class PsychologicalSupport {
   final String target;
   final String? address;
   final String responsible;
+
   final PartnerModel partner;
   LocationModel? location;
 

@@ -54,7 +54,7 @@ class _CommunicationTabState extends State<CommunicationTab> {
         vm.loadSocialSupportResources(
           page: vm.currentPage + 1,
           size: 10,
-          type: vm.currentType, // ensure we pass the same type
+          type: vm.currentType,
         ).then((_) {
           setState(() {
             _isLoading = false;
