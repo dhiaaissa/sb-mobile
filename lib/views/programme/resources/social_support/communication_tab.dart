@@ -27,6 +27,7 @@ class _CommunicationTabState extends State<CommunicationTab> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final vm = Provider.of<SocialSupportViewModel>(context, listen: false);
+      // Pass 'type': 'SOCIAL' (or any type your backend expects)
       vm.getAllSocialSupport({
         "page": 0,
         "size": 10,
@@ -43,10 +44,13 @@ class _CommunicationTabState extends State<CommunicationTab> {
     final vm = Provider.of<SocialSupportViewModel>(context, listen: false);
     if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent &&
         !_isLoading) {
+      // Check if we have more pages to load
       if (vm.response.data != null && !vm.response.data!.isLast) {
         setState(() {
           _isLoading = true;
         });
+        // For loading the next page, you just increment the page,
+        // but still pass the same 'type' so the filtering remains consistent.
         vm.loadSocialSupportResources(
           page: vm.currentPage + 1,
           size: 10,
