@@ -1,3 +1,4 @@
+import 'package:sabeel/models/locationModel.dart';
 import 'package:sabeel/models/partnerModel.dart';
 
 class Supportsocialmodel {
@@ -10,12 +11,16 @@ class Supportsocialmodel {
   final String offeredServices; // Can be processed into a List<String> if needed.
   final String organizer;
   final String address;
+  final String? resourceCity;
   final DateTime date;
   final PartnerModel partner;
+  LocationModel? location;
+
 
   Supportsocialmodel({
     required this.id,
     required this.name,
+    this.location,
     required this.description,
     required this.link,
     required this.type,
@@ -25,6 +30,7 @@ class Supportsocialmodel {
     required this.address,
     required this.date,
     required this.partner,
+    this.resourceCity
   });
 
   factory Supportsocialmodel.fromJson(Map<String, dynamic> json) {
@@ -32,6 +38,9 @@ class Supportsocialmodel {
       id: json['id'] as String? ?? '',
       name: json['name'] as String? ?? '',
       description: json['description'] as String? ?? '',
+      location: json?['location'] != null
+          ? LocationModel.fromJson(json!['location'])
+          : null,
       link: json['link'] as String? ?? '',
       type: json['type'] as String? ?? '',
       city: json['city'] as String? ?? '',
@@ -40,6 +49,7 @@ class Supportsocialmodel {
       address: json['address'] as String? ?? '',
       date: json['date'] != null ? DateTime.parse(json['date'] as String) : DateTime.now(),
       partner: PartnerModel.fromJson(json['partner'] as Map<String, dynamic>),
+      resourceCity: json['resourceCity'] ?? null
     );
   }
 }

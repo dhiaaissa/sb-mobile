@@ -81,7 +81,7 @@ class _QRScannerState extends State<QRScanner> {
             return AlertDialogWithMultipleButtons(
               alertName: "",
               alertDescription: "رمز الاستجابة السريعة غير صالح",
-              leftButton: "حاول مرة أخرى ",
+              leftButton: "حاول مرة اخرة",
               isPositiveResponse: false,
               onTapLeftButton: () {
                 Navigator.pop(context,true);

@@ -39,6 +39,30 @@ class UserViewModel extends ChangeNotifier {
     }
   }
 
+  Future<UserModel?> returnCurrentUserData() async {
+    _response = ApiResponse.loading();
+    notifyListeners();
+    try {
+      currentUser = await userRepository.getCurrentUser();
+
+      if (currentUser?.location?.lat != null &&
+          currentUser?.location?.lng != null) {
+        await GlobalPreferences().saveLat(currentUser!.location!.lat!);
+        await GlobalPreferences().saveLng(currentUser!.location!.lng!);
+      }
+      await GlobalPreferences().saveName(currentUser!.firstName);
+      await GlobalPreferences().saveFullName(currentUser!.fullName! );
+      await GlobalPreferences().saveUserEmail(currentUser!.email!);
+      await GlobalPreferences().saveProfilePicture(currentUser!.profilePicture ?? "null");
+      _response = ApiResponse.completed(currentUser);
+      return currentUser;
+    } catch (e) {
+      _response = ApiResponse.error("WRONG DATA");
+      return null;
+    } finally {
+      notifyListeners();
+    }
+  }
   Future<void> updateProfile({
     required String dateOfBirth,
     required String firstName,

@@ -3,6 +3,7 @@ import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/views/programme/resources/directories/psychosocialcenter_detail_screen.dart';
+import 'package:screenshot/screenshot.dart';
 
 
 class PsychosocialcenterCard extends StatelessWidget {
@@ -32,18 +33,22 @@ class PsychosocialcenterCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Text(
-                  name ?? '',
-                  style: AppStyles.label_style_w4_10(neutral900),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                SizedBox(width: 4,),
-                Icon(Icons.person,size: 20,),
-              ],
+            Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Flexible(
+                    child: Text(
+                      name ?? '',
+                      style: AppStyles.label_style_w4_10(neutral900),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  SizedBox(width: 10,),
+                  Icon(Icons.person,size: 20,),
+                ],
+              ),
             ),
             Text(
               city ?? '',

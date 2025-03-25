@@ -51,7 +51,6 @@ class _SoutienFinancierTabState extends State<SoutienFinancierTab> {
         setState(() {
           _isLoading = true;
         });
-        // Use the view model's currentPage to get the next page
         final nextPage = vm.currentPage + 1;
         vm.loadFinancialSupportResources(
           page: nextPage,
@@ -130,7 +129,7 @@ class _SoutienFinancierTabState extends State<SoutienFinancierTab> {
                   if (_isLoading)
                     Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: Center(child: CircularProgressIndicator()),
+                      child: Center(child: CircularProgressIndicator(color: Colors.orange,)),
                     ),
                 ],
               );

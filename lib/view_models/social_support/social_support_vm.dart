@@ -7,12 +7,11 @@ import 'package:sabeel/repositories/social_support_repo/social_support_repositor
 class SocialSupportViewModel extends ChangeNotifier {
   final SocialSupportRepository _repository;
 
-
   ApiResponse<PaginatedResponse<Supportsocialmodel>> _response = ApiResponse.loading();
   ApiResponse<PaginatedResponse<Supportsocialmodel>> get response => _response;
+
   ApiResponse<Supportsocialmodel> _singleResponse = ApiResponse.idle();
   ApiResponse<Supportsocialmodel> get singleResponse => _singleResponse;
-
 
   int currentPage = 0;
   int pageSize = 10;
@@ -20,10 +19,12 @@ class SocialSupportViewModel extends ChangeNotifier {
   String sortField = "id";
   String sortDirection = "ASC";
 
+  // Keep track of the type parameter.
+  String? currentType;
+
   SocialSupportViewModel(this._repository);
 
-
-  /// This method acts as an entry point (like JobOfferVM's getAllJobOffersWithMatch).
+  /// Entry point: fetch all social supports with the given query parameters.
   Future<void> getAllSocialSupport(Map<String, dynamic> queryParams) async {
     await loadSocialSupportResources(
       page: queryParams["page"],
@@ -31,6 +32,7 @@ class SocialSupportViewModel extends ChangeNotifier {
       search: queryParams["search"],
       sort: queryParams["sort"],
       sortDirection: queryParams["sortDirection"],
+      type: queryParams["type"],   // new
     );
   }
 
@@ -40,45 +42,40 @@ class SocialSupportViewModel extends ChangeNotifier {
     String? search,
     String? sort,
     String? sortDirection,
+    String? type,
   }) async {
-    // Determine if this is a load-more request.
     final bool isLoadMore = (page != null && page > 0);
 
-    // If load-more and previous data exists, capture the old content.
     List<Supportsocialmodel> oldContent = [];
     if (isLoadMore && _response.data != null) {
       oldContent = List.from(_response.data!.content);
     }
 
-    // Update query parameters.
     currentPage = page ?? currentPage;
     pageSize = size ?? pageSize;
     searchQuery = search ?? searchQuery;
     sortField = sort ?? sortField;
     this.sortDirection = sortDirection ?? this.sortDirection;
+    currentType = type ?? currentType;
 
-
-    // For an initial load, set a full-screen loader.
     if (!isLoadMore) {
       _response = ApiResponse.loading();
       notifyListeners();
     }
 
     try {
-      // Fetch the new page from the repository.
       final newPage = await _repository.getSocialSupportResources(
         page: currentPage,
         size: pageSize,
         search: searchQuery,
         sort: sortField,
         sortDirection: this.sortDirection,
+        type: currentType,
       );
 
       if (isLoadMore && _response.data != null) {
-        // Merge the old content with the new page content.
         oldContent.addAll(newPage.content);
 
-        // Manually construct a new PaginatedResponse with the merged content.
         final mergedResponse = PaginatedResponse<Supportsocialmodel>(
           content: oldContent,
           totalElements: newPage.totalElements,
@@ -92,7 +89,6 @@ class SocialSupportViewModel extends ChangeNotifier {
         );
         _response = ApiResponse.completed(mergedResponse);
       } else {
-        // For initial load, simply assign the new page.
         _response = ApiResponse.completed(newPage);
       }
     } catch (e) {

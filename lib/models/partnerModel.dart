@@ -10,6 +10,7 @@ class PartnerModel {
   String? contactEmail;
   String? logo;
   String? category;
+  String? type;
 
 
   PartnerModel(
@@ -21,13 +22,16 @@ class PartnerModel {
       this.contactOccupation,
       this.contactPhone,
       this.logo,
-      this.category});
+      this.category,
+        this.type});
 
   factory PartnerModel.fromJson(Map<String, dynamic>? json) {
     return PartnerModel(
       id: json?['id'] ?? null,
       name: json?['name'] ?? null,
-      location: json?['location'] != null
+        type: json?['type'] ?? null,
+
+        location: json?['location'] != null
           ? LocationModel.fromJson(json!['location'])
           : null,
       contactName: json?['contactName'] ?? null,

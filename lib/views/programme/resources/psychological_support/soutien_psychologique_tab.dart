@@ -6,6 +6,7 @@ import 'package:sabeel/shared_widget/shimmer_widget.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/psychological_support/psychological_support_vm.dart';
 import 'package:sabeel/data/remote/Status.dart';
+import 'package:sabeel/views/home_page/widgets/psy_home_card.dart';
 
 import 'detail_psy_screen.dart';
 
@@ -83,10 +84,12 @@ class _SoutienPsychologiqueTabState extends State<SoutienPsychologiqueTab> {
           case Status.completed:
             final data = apiResponse.data;
             if (data == null || data.content.isEmpty) {
-              return const Center(child: Text('No data available'));
+              return const Center(child: Text('معناش موارد متع دعم نفسي حالياً'));
             } else {
               return Column(
                 children: [
+                  const PsyHomeCard(),
+
                   Expanded(
                     child: GridView.builder(
                       controller: _scrollController,
@@ -105,9 +108,9 @@ class _SoutienPsychologiqueTabState extends State<SoutienPsychologiqueTab> {
                         return Psychologiecard(
                           id: resource.id,
                           name: resource.name,
-                          city: resource.city,
+                          city: resource.resourceCity,
                           type: resource.target,
-                          description: resource.description,
+                          description: resource.responsible,
                         ).onTap((){
                           Navigator.push(
                             context,

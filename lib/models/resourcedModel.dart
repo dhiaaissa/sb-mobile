@@ -1,5 +1,6 @@
 
 
+import 'package:sabeel/models/locationModel.dart';
 import 'package:sabeel/models/partnerModel.dart';
 
 class ResourcesModel {
@@ -13,10 +14,14 @@ class ResourcesModel {
   final String link;
   final DateTime date;
   final PartnerModel partner;
+  LocationModel? location;
+
 
   ResourcesModel({
     required this.id,
     required this.name,
+    this.location,
+
     required this.description,
     required this.city,
     required this.offeredServices,
@@ -36,6 +41,9 @@ class ResourcesModel {
       offeredServices: json['offeredServices'] as String,
       organizer: json['organizer'] as String,
       address: json['address'] as String,
+      location: json?['location'] != null
+          ? LocationModel.fromJson(json!['location'])
+          : null,
       link: json['link'] as String,
       date: DateTime.parse(json['date'] as String),
       partner: PartnerModel.fromJson(json['partner'] as Map<String, dynamic>),

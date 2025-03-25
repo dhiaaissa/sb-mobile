@@ -5,7 +5,9 @@ import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/views/programme/resources/directories/combinedpsy_screen.dart';
 import 'package:sabeel/views/programme/resources/financial_support/soutien_financier_tab.dart';
 import 'package:sabeel/views/programme/resources/psychological_support/soutien_psychologique_tab.dart';
+import 'package:sabeel/views/programme/resources/social_support/combinedcom_screen.dart';
 import 'package:sabeel/views/programme/resources/social_support/communication_tab.dart';
+import 'package:sabeel/views/programme/resources/social_support/facility_tab.dart';
 
 class ResourcesScreen extends StatefulWidget {
   const ResourcesScreen({super.key});
@@ -44,10 +46,10 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                 labelStyle: AppStyles.label_style_w4_14(light_green),
                 unselectedLabelStyle: AppStyles.label_style_w4_14(neutral100),
                 tabs: [
-                  Tab(text: 'الدعم النفسي'),
-                  Tab(text: 'الحوافز'),
-                  Tab(text: 'التواصل'),
-                  Tab(text: 'الدعم المالي'),
+                  Tab(text: 'الفعاليات'),
+                  Tab(text: 'إجتماعية'),
+                  Tab(text: 'مالية'),
+                  Tab(text: 'نفسية'),
                 ],
               ),
               Expanded(
@@ -56,10 +58,10 @@ class _ResourcesScreenState extends State<ResourcesScreen> {
                   EdgeInsets.symmetric(vertical: 32.v, horizontal: 20.h),
                   child: TabBarView(
                     children: [
-                      SoutienPsychologiqueTab(),
-                      CombinedPsyScreen(),
+                      FacilityTab(),
                       CommunicationTab(),
                       SoutienFinancierTab(),
+                      SoutienPsychologiqueTab(),
 
                     ],
                   ),

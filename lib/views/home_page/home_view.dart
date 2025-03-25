@@ -7,11 +7,14 @@ import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
+import 'package:sabeel/models/user_model.dart';
 import 'package:sabeel/shared_widget/bottom_bar.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/views/daily_check_in/daily_check_in_screen.dart';
+import 'package:sabeel/views/home_page/widgets/home_survey_banner.dart';
 import 'package:sabeel/views/home_page/widgets/misson_widget.dart';
 import 'package:sabeel/views/home_page/widgets/circular_progress_widget.dart';
+import 'package:sabeel/views/home_page/widgets/psy_home_card.dart';
 import 'package:sabeel/views/profiling/profiling_page.dart';
 import 'package:sabeel/views/programme/opportunity/emploi/home_job_card.dart';
 import 'package:sabeel/views/programme/opportunity/formation/home_training_card.dart';
@@ -41,7 +44,7 @@ class _HomePageState extends State<HomePage> {
   late final List<Widget> _pages;
   @override
   void initState() {
-    fetchCurrentUser();
+
     if (widget.index != null){
       _currentIndex = widget.index!;
     }
@@ -55,18 +58,7 @@ class _HomePageState extends State<HomePage> {
     ];
     super.initState();
   }
-  Future<void> fetchCurrentUser() async {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final userVM = context.read<UserViewModel>();
-      userVM.fetchCurrentUser().then((_) {
-        setState(() {
 
-        });
-      }).catchError((error) {
-        debugPrint("Error fetching user: $error");
-      });
-    });
-  }
   @override
   Widget build(BuildContext context) {
     SystemChrome.setSystemUIOverlayStyle(
@@ -191,16 +183,33 @@ class HomeContent extends StatefulWidget {
 class _HomeContentState extends State<HomeContent> {
 
 bool _isLoading = true;
+
+ UserModel? user ;
   @override
   void initState() {
     super.initState();
+    fetchCurrentUser();
     isLoaded();
     print(GlobalPreferences().getLat());
     print(GlobalPreferences().getLng());
   }
 
+ Future<void> fetchCurrentUser() async {
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    final userVM = context.read<UserViewModel>();
+    userVM.returnCurrentUserData().then((response) {
+     setState(() {
+       user = response;
+     });
+    }).catchError((error) {
+      debugPrint("Error fetching user: $error");
+    });
+  });
+}
+
   void isLoaded() {
     Future.delayed(Duration(seconds:1),() {
+      if (!mounted) return;
       setState(() {
         _isLoading = false;
       });
@@ -209,27 +218,25 @@ bool _isLoading = true;
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.all(1.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(height: 16.0),
-            _isLoading ? CircularProgressIndicator():
-            CircularProgressWidget(),
-            SizedBox(height: 16.0),
-            DailyCheckInCard(),
-
-            SizedBox(height: 16.0),
-            MissionWidget(),
-            SizedBox(height: 16.0),
-            HomeTrainingCard(label:"الدورة تكوينية" ,),
-            SizedBox(height: 16.0),
-            EmploiCard(label:"الوظايف"),
-            SizedBox(height: 16.0),
-            // Add more cards here
-          ],
-        ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          SizedBox(height: 16.0),
+          _isLoading ? CircularProgressIndicator():
+          CircularProgressWidget(profilingProgress:user?.profilingProgress ?? 0 ,),
+          SizedBox(height: 16.0),
+          DailyCheckInCard(),
+          SizedBox(height: 16.0),
+          PsyHomeCard(),
+          SizedBox(height: 16.0),
+        //  MissionWidget(),
+        //  SizedBox(height: 16.0),
+          HomeTrainingCard(label:"برامج التكوين" ,),
+          SizedBox(height: 16.0),
+          EmploiCard(label:"الوظائف"),
+          SizedBox(height: 16.0),
+          SurveyHomeBanner(),
+        ],
       ),
     );
   }

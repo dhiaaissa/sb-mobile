@@ -36,6 +36,8 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
   bool isLastPageTraining = false;
   bool isLastPage = false;
   bool _isLoading = false;
+  bool _showShimmer = true;
+  bool _neverShowShimmer = true;
   final ScrollController _scrollController = ScrollController();
   final ScrollController _scrollControllerTrainings = ScrollController();
   late TabController _tabController;
@@ -140,7 +142,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
                 padding:
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
                 child: Text(
-                  "فرص",
+                  "الفرص",
                   style: AppStyles.label_style_w6_16(neutral900),
                 ),
               ),
@@ -154,8 +156,8 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
                 labelStyle: AppStyles.label_style_w4_14(light_green),
                 unselectedLabelStyle: AppStyles.label_style_w4_14(neutral100),
                 tabs: [
-                  Tab(text: 'الدورة تكوينية'),
-                  Tab(text: 'الوظايف'),
+                  Tab(text: 'برامج التكوين'),
+                  Tab(text: 'الوظائف'),
                 ],
               ),
               Expanded(
@@ -274,6 +276,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
   }
 
   void getAllTrainings() {
+    _showShimmer = _neverShowShimmer;
     Provider.of<TrainingVM>(context, listen: false)
         .getTrainingOffersWithMatch(queryParamsTraining)
         .then((response) {
@@ -283,8 +286,16 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
         }
         isLastPageTraining = response.isLast ?? true;
         _isLoading = false;
+        Future.delayed(Duration(milliseconds: 400),() {
+          if (!mounted) return;
+          setState(() {
+            _showShimmer = false;
+
+          });
+        },);
 
       });
+      _neverShowShimmer = false;
     }).catchError((error) {
       if (!mounted) return;
       setState(() {
@@ -297,7 +308,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
   Widget jobsTab() {
     return Consumer<JobOfferVM>(builder: (context, jobOfferVM, child) {
       final response = jobOfferVM.jobOfferResponseWithMatch;
-      if (response.status == Status.loading ||_isLoading) {
+      if (response.status == Status.loading ) {
         return ShimmerWidget();
       } else if (response.status == Status.completed ) {
         if (jobs.isEmpty)  {
@@ -361,9 +372,9 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
   Widget trainingTabs() {
     return Consumer<TrainingVM>(builder: (context, trainingVM, child) {
       final response = trainingVM.trainingListWithMatchResponse;
-      if (response.status == Status.loading) {
+      if (response.status == Status.loading || _showShimmer) {
         return ShimmerWidget();
-      } else if (response.status == Status.completed ) {
+      } else if (response.status == Status.completed  ) {
         if (trainingOpps.isEmpty){
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
