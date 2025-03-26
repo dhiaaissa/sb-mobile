@@ -12,6 +12,8 @@ import 'dart:math' as math;
 
 import 'package:sabeel/view_models/psychological_support/psychological_support_vm.dart';
 
+import '../../../../shared_widget/app_bar.dart';
+
 
 class DetailPsy extends StatefulWidget {
   final String PsyId;
@@ -40,6 +42,14 @@ class _DetailPsyState extends State<DetailPsy> {
         return "غير محدد";
     }
   }
+  String handleTargetType(PsychologicalSupport resource) {
+    switch (resource.target) {
+      case "X-DETENU":
+        return "سجين سابق";
+      default:
+        return "غير محدد";
+    }
+  }
   @override
   void initState() {
     super.initState();
@@ -51,35 +61,15 @@ class _DetailPsyState extends State<DetailPsy> {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          automaticallyImplyLeading: false,
-          centerTitle: true,
-          title: const Text(
-            "تفاصيل",
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-          ),
-          actions: [
-            IconButton(
-              icon: Transform(
-                alignment: Alignment.center,
-                transform: Matrix4.rotationY(math.pi),
-                child: const Icon(Icons.arrow_back, color: Colors.black),
-              ),
-              onPressed: () => Navigator.pop(context),
-            ),
-          ],
-        ),
-        body: SingleChildScrollView(
+    return SabeelScaffold(
+      showTopBar: false,
+      showDrawer: false,
+      useBackgroundImage: true,
+      showBackButton: true,
+      headerTitle: "التفاصيل",
+      child: Directionality(
+        textDirection: TextDirection.rtl,
+        child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
           child: Consumer<PsychologicalSupportViewModel>(
             builder: (context, vm, child) {
@@ -116,15 +106,15 @@ class _DetailPsyState extends State<DetailPsy> {
           textAlign: TextAlign.right,
         ),
         const SizedBox(height: 16),
-        _buildFramedRow("المكان", resource.resourceCity ),
+        _buildFramedRow("المكان:", resource.resourceCity ),
         resource.address == null ? Container(): const SizedBox(height: 16),
-        resource.address == null ? Container():  _buildFramedRow("العنوان الكامل", resource.address! ),
+        resource.address == null ? Container():  _buildFramedRow("العنوان الكامل:", resource.address! ),
         resource.address == null ? Container(): const SizedBox(height: 16),
-        resource.link == null ? Container(): _buildFramedRow("رابط", resource.link ?? ''),
+        resource.link == null ? Container(): _buildFramedRow("رابط:", resource.link ?? ''),
         const SizedBox(height: 16),
-        _buildFramedRow("المستهدف", resource.target ?? ''),
+        _buildFramedRow("فئة المستهدفة:", handleTargetType(resource) ?? ''),
         const SizedBox(height: 16),
-        _buildFramedRow("المنظم", resource.responsible ?? ''),
+        _buildFramedRowExpanded("المنظم:", resource.responsible ?? ''),
         const SizedBox(height: 16),
 
         aboutTheArtist(resource),
@@ -141,7 +131,7 @@ class _DetailPsyState extends State<DetailPsy> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              "حول المبدع",
+              "حول الشريك",
               style: AppStyles.label_style_w6_16(neutral900),
               textAlign: TextAlign.center,
             ),
@@ -188,7 +178,7 @@ class _DetailPsyState extends State<DetailPsy> {
                   const SizedBox(width: 8),
                   // Replace 'resource.artistName' with the appropriate property
                   Text(
-                    resource.partner.name ?? "اسم المبدع",
+                    resource.partner.name ?? "اسم المبدع:",
                     style: AppStyles.label_style_w6_16(neutral900),
                     textAlign: TextAlign.right,
                   ),
@@ -201,9 +191,9 @@ class _DetailPsyState extends State<DetailPsy> {
                 textAlign: TextAlign.right,
               ),
               const SizedBox(height: 16),
-              _buildFramedRow("فئة المنظمة", getTranslatedCategory(resource.partner.category)?? ""),
+              _buildFramedRow("فئة المنظمة:", getTranslatedCategory(resource.partner.category)?? ""),
               _buildFramedRowExpanded(
-                  "الموقع",
+                  "الموقع:",
                   " ${resource.partner!.location!.city} , ${resource.partner!.location!.state}"),
             ],
           ),
@@ -239,6 +229,7 @@ class _DetailPsyState extends State<DetailPsy> {
           Expanded(
             flex: 50
             ,child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Flexible(
                 flex: 2

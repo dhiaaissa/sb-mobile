@@ -86,19 +86,19 @@ class _SoutienPsychologiqueTabState extends State<SoutienPsychologiqueTab> {
             if (data == null || data.content.isEmpty) {
               return const Center(child: Text('معناش موارد متع دعم نفسي حالياً'));
             } else {
-              return Column(
-                children: [
-                  const PsyHomeCard(),
-
-                  Expanded(
-                    child: GridView.builder(
+              return SingleChildScrollView(
+                child: Column(
+                  children: [
+                    const PsyHomeCard(),
+                    SizedBox(height: 25 ,),
+                    GridView.builder(
                       controller: _scrollController,
                       shrinkWrap: true,
                       physics: const ScrollPhysics(),
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
                         mainAxisSpacing: 20.v,
-                        mainAxisExtent: 180.v,
+                        mainAxisExtent: 185.v,
                         crossAxisSpacing: 12,
                         childAspectRatio: 0.48,
                       ),
@@ -121,13 +121,13 @@ class _SoutienPsychologiqueTabState extends State<SoutienPsychologiqueTab> {
                         });
                       },
                     ),
-                  ),
-                  if (_isLoading)
-                    const Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: CircularProgressIndicator(),
-                    ),
-                ],
+                    if (_isLoading)
+                      const Padding(
+                        padding: EdgeInsets.all(8.0),
+                        child: CircularProgressIndicator(),
+                      ),
+                  ],
+                ),
               );
             }
           case Status.idle:

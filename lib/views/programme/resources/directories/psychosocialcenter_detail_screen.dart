@@ -11,6 +11,8 @@ import 'dart:math' as math;
 
 import 'package:sabeel/view_models/directories/directories_vm.dart';
 
+import '../../../../shared_widget/app_bar.dart';
+
 class PsycenterDetailScreen extends StatefulWidget {
   final String psycenterId; // Only the ID is passed
 
@@ -36,35 +38,15 @@ class _PsycenterDetailScreenState extends State<PsycenterDetailScreen> {
   }
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          automaticallyImplyLeading: false,
-          centerTitle: true,
-          title: const Text(
-            "تفاصيل",
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-          ),
-          actions: [
-            IconButton(
-              icon: Transform(
-                alignment: Alignment.center,
-                transform: Matrix4.rotationY(math.pi),
-                child: const Icon(Icons.arrow_back, color: Colors.black),
-              ),
-              onPressed: () => Navigator.pop(context),
-            ),
-          ],
-        ),
-        body: SingleChildScrollView(
+    return SabeelScaffold(
+      showTopBar: false,
+      showDrawer: false,
+      useBackgroundImage: true,
+      showBackButton: true,
+      headerTitle: "التفاصيل",
+      child:Directionality(
+       textDirection: TextDirection.rtl,
+        child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
           child: Consumer<DirectoryViewModel>(
             builder: (context, vm, child) {
@@ -110,10 +92,10 @@ class _PsycenterDetailScreenState extends State<PsycenterDetailScreen> {
         ),
         const SizedBox(height: 16),
         
-        _buildFramedRow("البريد الإلكتروني", setCenterSpeciality(resource)?? ''),
-        _buildFramedRow(" مدينة", resource.location?.city?? ''),
-        _buildFramedRow(" العنوان", resource.location?.address?? ''),
-        _buildFramedRow(" رقم الهاتف", resource.phoneNumber?? ''),
+        _buildFramedRow("البريد الإلكتروني", setCenterSpeciality(resource)?? 'غير محدد'),
+        _buildFramedRow(" مدينة", resource.location?.city?? 'غير محدد'),
+        _buildFramedRow(" العنوان", resource.location?.address?? 'غير محدد'),
+        _buildFramedRow(" رقم الهاتف", resource.phoneNumber?? 'غير محدد'),
         const SizedBox(height: 20),
 
       ],

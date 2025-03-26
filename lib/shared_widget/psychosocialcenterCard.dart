@@ -29,7 +29,7 @@ class PsychosocialcenterCard extends StatelessWidget {
           )
       ),
       child: Padding(
-        padding: const EdgeInsets.only(left: 12,right:12,top: 16,bottom: 1),
+        padding: const EdgeInsets.only(left: 12,right:12,top: 5,bottom: 1),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [

@@ -11,6 +11,8 @@ import 'dart:math' as math;
 
 import 'package:sabeel/view_models/directories/directories_vm.dart';
 
+import '../../../../shared_widget/app_bar.dart';
+
 class IncitationDetailScreen extends StatefulWidget {
   final String psyId; // Only the ID is passed
 
@@ -36,35 +38,15 @@ class _IncitationDetailScreenState extends State<IncitationDetailScreen> {
   }
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          automaticallyImplyLeading: false,
-          centerTitle: true,
-          title: const Text(
-            "تفاصيل",
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-          ),
-          actions: [
-            IconButton(
-              icon: Transform(
-                alignment: Alignment.center,
-                transform: Matrix4.rotationY(math.pi),
-                child: const Icon(Icons.arrow_back, color: Colors.black),
-              ),
-              onPressed: () => Navigator.pop(context),
-            ),
-          ],
-        ),
-        body: SingleChildScrollView(
+    return SabeelScaffold(
+      showTopBar: false,
+      showDrawer: false,
+      useBackgroundImage: true,
+      showBackButton: true,
+      headerTitle: "التفاصيل",
+      child: Directionality(
+        textDirection: TextDirection.rtl,
+        child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
           child: Consumer<DirectoryViewModel>(
             builder: (context, vm, child) {
@@ -110,10 +92,10 @@ class _IncitationDetailScreenState extends State<IncitationDetailScreen> {
         ),
         const SizedBox(height: 16),
         
-         _buildFramedRow(" الاختصاص", setDoctorSpeciality(resource)),
-        _buildFramedRow(" العنوان", resource.location?.address?? ''),
-        _buildFramedRow(" رقم الهاتف", resource.phoneNumber?? ''),
-        _buildFramedRow(" مدينة", resource.location?.city?? ''),
+         _buildFramedRow(" الاختصاص:", setDoctorSpeciality(resource)),
+        _buildFramedRow(" العنوان:", resource.location?.address?? ''),
+        _buildFramedRow(" رقم الهاتف:", resource.phoneNumber?? ''),
+        _buildFramedRow(" مدينة:", resource.location?.city?? ''),
 
 
 
