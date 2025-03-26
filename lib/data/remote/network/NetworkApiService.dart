@@ -60,7 +60,7 @@ class NetworkApiService extends BaseApiService {
     final token = await GlobalPreferences().getToken();
     if (token != null) {
       options.headers['Authorization'] = 'Bearer $token';
-     // options.headers['Authorization'] = 'Bearer invalid_token';
+    //  options.headers['Authorization'] = 'Bearer invalid_token';
       debugPrint('Added token to request');
     } else {
       debugPrint('No token found for request.');
@@ -72,7 +72,6 @@ class NetworkApiService extends BaseApiService {
       Dio refreshDio = Dio();
 
       final refreshToken = await GlobalPreferences().getRefreshToken();
-        print("refreshing ????");
       // Make the request to refresh the token
       final response = await refreshDio.post(
         '$keycloakBaseUrl/realms/Sabeel/protocol/openid-connect/token',
@@ -86,10 +85,9 @@ class NetworkApiService extends BaseApiService {
           'scope':"openid"
         },
       );
-
+      print("my response $response");
       final newToken = response.data['access_token'];
       final newRefreshToken = response.data['refresh_token'];
-
       // Store the new tokens in storage
       await GlobalPreferences().saveToken(newToken);
       await GlobalPreferences().saveRefreshToken(newRefreshToken);

@@ -9,6 +9,7 @@ import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/models/financialsupportModel.dart';
 import 'package:sabeel/models/supportSocialModel.dart';
 import 'package:sabeel/view_models/social_support/social_support_vm.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../shared_widget/app_bar.dart';
 
@@ -97,7 +98,9 @@ class _DetailsComState extends State<DetailsCom> {
         ),
         _buildFramedRowExpanded("العنوان :", resource.location?.address?? ''),
         _buildFramedRowExpanded("رابط :",resource.link ?? '').onTap((){
-          print("tapped:");
+          if (resource.link != ""){
+            _launchInWebView(Uri.parse(resource.link!));
+          }
         }),
         _buildFramedRowExpanded("المنظم :", resource.organizer ?? ''),
         const SizedBox(height: 16),
@@ -289,6 +292,12 @@ class _DetailsComState extends State<DetailsCom> {
         ],
       ),
     );
+  }
+
+  Future<void> _launchInWebView(Uri url) async {
+    if (!await launchUrl(url, mode: LaunchMode.inAppWebView)) {
+      throw Exception('Could not launch $url');
+    }
   }
 
   Widget _buildFramedRow(String label, String value, {bool isPointsRow = false}) {

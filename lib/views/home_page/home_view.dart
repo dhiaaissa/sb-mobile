@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
@@ -221,6 +223,83 @@ bool _isLoading = true;
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          AppButton(
+            text: "test",
+            color: Colors.red,
+            width: 100,
+            elevation: 100,
+              onTap: () async {
+                final keycloakBaseUrl = dotenv.env['KEYCLOAK_BASE_URL']!;
+                try {
+                  // Create a fresh Dio instance WITHOUT interceptors
+                  Dio refreshDio = Dio();
+
+                  final refreshToken = await GlobalPreferences().getRefreshToken();
+                  print("🔑 Refresh Token Retrieved: $refreshToken");
+
+                  final requestUrl = '$keycloakBaseUrl/realms/Sabeel/protocol/openid-connect/token';
+                  final requestData = {
+                    'grant_type': 'refresh_token',
+                    'refresh_token': refreshToken,
+                    'client_id': "sabeel-mobile-app",
+                    'scope': "openid"
+                  };
+
+                  print("📡 Sending Refresh Token Request...");
+                  print("🔗 URL: $requestUrl");
+                  print("📝 Request Headers: { 'Content-Type': 'application/x-www-form-urlencoded' }");
+                  print("📦 Request Body: $requestData");
+
+                  // Make the request to refresh the token
+                  final response = await refreshDio.post(
+                    requestUrl,
+                    options: Options(
+                      headers: {'Content-Type': 'application/x-www-form-urlencoded'}, // Keycloak usually needs this
+                    ),
+                    data: requestData,
+                  );
+
+                  print("✅ Response Received!");
+                  print("📜 Status Code: ${response.statusCode}");
+                  print("📨 Response Data: ${response.data}");
+
+                  final newToken = response.data['access_token'];
+                  final newRefreshToken = response.data['refresh_token'];
+
+                  // Store the new tokens in storage
+                  await GlobalPreferences().saveToken(newToken);
+                  await GlobalPreferences().saveRefreshToken(newRefreshToken);
+
+                  print("🔄 New Access Token Saved!");
+                  print("🔑 New Refresh Token Saved!");
+
+                  return newToken;
+                } catch (e) {
+                  if (e is DioException) {
+                    // DioException gives detailed network-related errors
+                    print("❌ DioException occurred!");
+                    print("⚠️ Error Type: ${e.type}");
+                    print("📜 Error Message: ${e.message}");
+                    print("🔗 Request URL: ${e.requestOptions.uri}");
+                    print("📝 Request Method: ${e.requestOptions.method}");
+                    print("📦 Request Headers: ${e.requestOptions.headers}");
+                    print("📨 Request Data: ${e.requestOptions.data}");
+
+                    if (e.response != null) {
+                      print("📥 Response Status Code: ${e.response?.statusCode}");
+                      print("📨 Response Headers: ${e.response?.headers}");
+                      print("📜 Response Data: ${e.response?.data}");
+                    } else {
+                      print("⚠️ No response received!");
+                    }
+                  } else {
+                    print("❌ An unexpected error occurred: $e");
+                  }
+                  return null;
+                }
+              }
+
+          ),
           SizedBox(height: 16.0),
           _isLoading ? CircularProgressIndicator():
           CircularProgressWidget(profilingProgress:user?.profilingProgress ?? 0 ,),

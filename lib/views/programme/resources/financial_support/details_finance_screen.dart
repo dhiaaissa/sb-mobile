@@ -8,6 +8,7 @@ import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/models/financialsupportModel.dart';
 import 'package:sabeel/view_models/financial_support/financial_support_vm.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../shared_widget/app_bar.dart';
 
@@ -132,7 +133,11 @@ class _DetailsFinanceState extends State<DetailsFinance> {
         ),
         const SizedBox(height: 16.0),
 
-        _buildFramedRowExpanded("رابط:",resource.link ?? ''),
+        _buildFramedRowExpanded("رابط:",resource.link ?? '').onTap((){
+          if (resource.link != ""){
+            _launchInWebView(Uri.parse(resource.link));
+          }
+        }),
         _buildFramedRow("الخدمات المقدمة:", getTranslatedType(resource.type)?? ''),
         //_buildFramedRow("هدف", getTranslatedCategory(resource.partner.category)),
         _buildFramedRow("تاريخ البدء:", formatDate(resource.startDate)),
@@ -187,6 +192,11 @@ class _DetailsFinanceState extends State<DetailsFinance> {
         aboutTheArtist(resource),
       ],
     );
+  }
+  Future<void> _launchInWebView(Uri url) async {
+    if (!await launchUrl(url, mode: LaunchMode.inAppWebView)) {
+      throw Exception('Could not launch $url');
+    }
   }
 
   Widget aboutTheArtist(FinancialResource resource) {
