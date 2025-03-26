@@ -31,7 +31,6 @@ class _CombinedPsyScreenState extends State<CombinedPsyScreen> {
       child: Column(
         children: [
           const SizedBox(height: 16),
-
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 14.0),
             child: Row(

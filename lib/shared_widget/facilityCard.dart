@@ -29,6 +29,7 @@ class FacilitycCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
               color: pink50
+
           )
       ),
       child: Padding(
@@ -84,6 +85,7 @@ class FacilitycCard extends StatelessWidget {
               elevation: 0,
               color: pink100,
               textStyle: AppStyles.label_style_w7_14(pink500),
+
               shapeBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(9),
                   borderSide: BorderSide.none
