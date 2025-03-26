@@ -10,6 +10,7 @@ import 'package:sabeel/views/profiling/profiling_page.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../utils/toast_utils.dart';
 import '../views/auth/auth_page.dart';
+import '../views/auth/logout_page.dart';
 import '../views/home_page/home_view.dart';
 import '../views/profiling/profiling_page.dart';
 
@@ -39,7 +40,11 @@ class _DrawerState extends State<DrawerNav> {
             setState(() {
               _isLoading = false;
             });
-            LoginScreen().launch(isNewTask: true,context,pageRouteAnimation: PageRouteAnimation.Slide);
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const LogoutPage()),
+            );
+
           }
           else if (statusCode == 400){
             setState(() {

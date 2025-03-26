@@ -32,7 +32,7 @@ class LoginScreen extends StatelessWidget {
     debugPrint("Auth URL: $authUrl");
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Login')),
+      appBar: AppBar(title: const Text('دخول')),
       body: Stack(
         children: [
           InAppWebView(

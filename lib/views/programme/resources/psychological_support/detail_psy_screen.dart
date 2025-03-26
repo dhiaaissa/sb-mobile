@@ -11,6 +11,7 @@ import 'package:sabeel/models/psysupportModel.dart';
 import 'dart:math' as math;
 
 import 'package:sabeel/view_models/psychological_support/psychological_support_vm.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../shared_widget/app_bar.dart';
 
@@ -57,6 +58,11 @@ class _DetailPsyState extends State<DetailPsy> {
       final vm = Provider.of<PsychologicalSupportViewModel>(context, listen: false);
       vm.fetchSinglePsychologicalSupport(widget.PsyId);
     });
+  }
+  Future<void> _launchInWebView(Uri url) async {
+    if (!await launchUrl(url, mode: LaunchMode.inAppWebView)) {
+      throw Exception('Could not launch $url');
+    }
   }
 
   @override
@@ -110,7 +116,9 @@ class _DetailPsyState extends State<DetailPsy> {
         resource.address == null ? Container(): const SizedBox(height: 16),
         resource.address == null ? Container():  _buildFramedRow("العنوان الكامل:", resource.address! ),
         resource.address == null ? Container(): const SizedBox(height: 16),
-        resource.link == null ? Container(): _buildFramedRow("رابط:", resource.link ?? ''),
+        resource.link == null ? Container(): _buildFramedRow("رابط:", resource.link ?? '').onTap((){
+          _launchInWebView(Uri.parse(resource.link!));
+        }),
         const SizedBox(height: 16),
         _buildFramedRow("فئة المستهدفة:", handleTargetType(resource) ?? ''),
         const SizedBox(height: 16),

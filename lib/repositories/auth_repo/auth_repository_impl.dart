@@ -1,11 +1,15 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/auth_remote_data_source.dart';
 import 'package:sabeel/data/remote/network/NetworkApiService.dart';
+import 'package:sabeel/views/auth/logout_page.dart';
 import '../../data/remote/ApiEndPoints.dart';
 import '../../data/remote/network/BaseApiService.dart';
 import '../../view_models/user/user_view_model.dart';
@@ -26,6 +30,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   Future<void> loginWithCode(String code,BuildContext context) async {
     final tokenData = await remote.exchangeCodeForToken(code);
+    log("Token data: $tokenData");
     String idToken = tokenData['id_token'];
     String accessToken = tokenData['access_token'];
     GlobalPreferences().saveToken(accessToken);
@@ -78,13 +83,10 @@ class AuthRepositoryImpl implements AuthRepository {
 
       Map<String,dynamic> queryParams = {
           "client_id" : dotenv.env['CLIENT_ID'],
-          "id_token_hint" :GlobalPreferences().getIdToken()
+          "id_token_hint" :GlobalPreferences().getIdToken(),
       };
-      final response = await _apiService.post(url,null,queryParams: queryParams);
-      if (response.statusCode == 200){
-        GlobalPreferences().clearPrefs();
-      }
-      return response.statusCode;
+      final response = await _apiService.get(url,queryParams: queryParams);
+      return 200;
     }catch(e) {
       print(e);
       return 500;
