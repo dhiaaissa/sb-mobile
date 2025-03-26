@@ -25,10 +25,11 @@ class FacilitycCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-          color: very_light_green,
+          color: pink50,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-              color: light_green_container
+              color: pink50
+
           )
       ),
       child: Padding(
@@ -82,8 +83,9 @@ class FacilitycCard extends StatelessWidget {
               text: "اقرأ المزيد",
               enableScaleAnimation: true,
               elevation: 0,
-              color: light_green_container,
-              textStyle: AppStyles.label_style_w7_14(light_green),
+              color: pink100,
+              textStyle: AppStyles.label_style_w7_14(pink500),
+
               shapeBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(9),
                   borderSide: BorderSide.none

@@ -6,6 +6,7 @@ import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/models/jobModels/JobOfferModel.dart';
 import 'package:sabeel/models/trainingModels/trainingContentModel.dart';
+import 'package:sabeel/shared_widget/app_bar.dart';
 import 'package:sabeel/shared_widget/jobCard.dart';
 import 'package:sabeel/shared_widget/shimmer_widget.dart';
 import 'package:sabeel/shared_widget/trainingCard.dart';
@@ -129,27 +130,21 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      resizeToAvoidBottomInset: true,
-      body: SafeArea(
+    return SabeelScaffold(
+      showTopBar: false,
+      showDrawer: false,
+      useBackgroundImage: true,
+      headerTitle: "الفرص",
+      child: SafeArea(
         child: DefaultTabController(
           length: 2,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-                child: Text(
-                  "الفرص",
-                  style: AppStyles.label_style_w6_16(neutral900),
-                ),
-              ),
               TabBar(
                 controller: _tabController,
                 indicatorColor: light_green,
-
                 labelColor: light_green,
                 unselectedLabelColor: neutral900,
                 indicatorSize: TabBarIndicatorSize.tab,

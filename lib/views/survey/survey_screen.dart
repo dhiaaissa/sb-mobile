@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/models/surveyModel.dart';
+import 'package:sabeel/shared_widget/app_bar.dart';
 import 'package:sabeel/shared_widget/shimmer_widget.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/survey/survey_vm.dart';
@@ -31,13 +32,12 @@ class _SurveyScreenState extends State<SurveyScreen> {
   }
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      resizeToAvoidBottomInset: true,
-      appBar: AppBar(
-        toolbarHeight: 1,
-      ),
-      body: SafeArea(
+    return SabeelScaffold(
+      showTopBar: false,
+      showDrawer: false,
+      useBackgroundImage: true,
+      headerTitle: "المهام",
+      child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
           child: Directionality(
@@ -49,12 +49,6 @@ class _SurveyScreenState extends State<SurveyScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      Center(
-                        child: Text(
-                          "المهام",
-                          style: AppStyles.label_style_w6_16(neutral900),
-                        ),
-                      ),
                       SizedBox(
                         height: 26,
                       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sabeel/consts/colors.dart';
+import 'package:sabeel/shared_widget/app_bar.dart';
 import 'package:sabeel/views/programme/resources/directories/psy_tab.dart';
 import 'package:sabeel/views/programme/resources/directories/psychosocialcenter_tab.dart';
 
@@ -18,31 +19,18 @@ class _CombinedPsyScreenState extends State<CombinedPsyScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      // 1) Add an AppBar with a back button
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        // Leading icon (back arrow)
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.pop(context),
-        ),
-        centerTitle: true,
-        title: const Text(
-          "الدليل",
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
-          ),
-        ),
-      ),
-
-      // 2) Your body with two toggle buttons
-      body: Column(
+    return SabeelScaffold(
+      showTopBar: false,
+      showDrawer: false,
+      useBackgroundImage: true,
+      headerTitle: "الدليل",
+      showBackButton: true,
+      onBack: () {
+        Navigator.pop(context);
+      },
+      child: Column(
         children: [
-          // Toggle buttons
+          const SizedBox(height: 16),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 14.0),
             child: Row(
