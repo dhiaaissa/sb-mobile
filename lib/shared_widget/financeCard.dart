@@ -21,6 +21,19 @@ class Financecard extends StatelessWidget {
     this.description,
   });
 
+  String setServiceType(String resource){
+    switch(resource){
+      case "SCHLOARSHIP":
+        return "منحة دراسية";
+      case "MICROCREDIT":
+        return "التمويل الصغير";
+      case "DONATION":
+        return  "هبة";
+      default:
+        return "غير محدد";
+
+    }
+  }
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -42,7 +55,7 @@ class Financecard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(24),
               ),
               child: Text(
-                  type ?? '',
+                  setServiceType(type!) ?? '',
                   style: AppStyles.label_style_w4_10(tertiary500)
               ),
             ),

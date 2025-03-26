@@ -9,6 +9,8 @@ import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/models/financialsupportModel.dart';
 import 'package:sabeel/view_models/financial_support/financial_support_vm.dart';
 
+import '../../../../shared_widget/app_bar.dart';
+
 String getTranslatedCategory(String? category) {
   switch (category) {
     case "PUBLIC":
@@ -24,7 +26,7 @@ String getTranslatedCategory(String? category) {
 String getTranslatedType(String? category) {
   switch (category) {
     case "MICROCREDIT":
-      return "تمويل متناهي الصغر";
+      return "التمويل الصغير";
     case "DONATION":
       return "تبرع";
     case "SCHOLARSHIP":
@@ -60,56 +62,36 @@ class _DetailsFinanceState extends State<DetailsFinance> {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          automaticallyImplyLeading: false,
-          centerTitle: true,
-          title: const Text(
-            "تفاصيل",
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
+    return SabeelScaffold(
+      showTopBar: false,
+      showDrawer: false,
+      useBackgroundImage: true,
+      showBackButton: true,
+      headerTitle: "التفاصيل",
+      child: Directionality(
+        textDirection: TextDirection.rtl,
+        child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+            child: Consumer<FinancialSupportViewModel>(
+              builder: (context, vm, child) {
+                final singleResponse = vm.singleResponse;
+                switch (singleResponse.status) {
+                  case Status.loading:
+                    return const Center(child: CircularProgressIndicator());
+                  case Status.error:
+                    return Center(child: Text('Error: ${singleResponse.message}'));
+                  case Status.completed:
+                    final FinancialResource? resource = singleResponse.data;
+                    if (resource == null) {
+                      return const Center(child: Text('No data available'));
+                    }
+                    return _buildDetailBody(resource);
+                  default:
+                    return const SizedBox();
+                }
+              },
             ),
           ),
-          actions: [
-            IconButton(
-              icon: Transform(
-                alignment: Alignment.center,
-                transform: Matrix4.rotationY(math.pi),
-                child: const Icon(Icons.arrow_back, color: Colors.black),
-              ),
-              onPressed: () => Navigator.pop(context),
-            ),
-          ],
-        ),
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-          child: Consumer<FinancialSupportViewModel>(
-            builder: (context, vm, child) {
-              final singleResponse = vm.singleResponse;
-              switch (singleResponse.status) {
-                case Status.loading:
-                  return const Center(child: CircularProgressIndicator());
-                case Status.error:
-                  return Center(child: Text('Error: ${singleResponse.message}'));
-                case Status.completed:
-                  final FinancialResource? resource = singleResponse.data;
-                  if (resource == null) {
-                    return const Center(child: Text('No data available'));
-                  }
-                  return _buildDetailBody(resource);
-                default:
-                  return const SizedBox();
-              }
-            },
-          ),
-        ),
       ),
     );
   }
@@ -130,7 +112,7 @@ class _DetailsFinanceState extends State<DetailsFinance> {
       case "SCHLOARSHIP":
         return "منحة دراسية";
       case "MICROCREDIT":
-        return "الائتمان الصغير";
+        return "التمويل الصغير";
       case "DONATION":
         return  "هبة";
        default:
@@ -150,13 +132,13 @@ class _DetailsFinanceState extends State<DetailsFinance> {
         ),
         const SizedBox(height: 16.0),
 
-        _buildFramedRowExpanded("رابط",resource.link ?? ''),
-        _buildFramedRow("الخدمات المقدمة", getTranslatedType(resource.type)?? ''),
-        _buildFramedRow("هدف", getTranslatedCategory(resource.partner.category)),
-        _buildFramedRow("تاريخ البدء", formatDate(resource.startDate)),
+        _buildFramedRowExpanded("رابط:",resource.link ?? ''),
+        _buildFramedRow("الخدمات المقدمة:", getTranslatedType(resource.type)?? ''),
+        //_buildFramedRow("هدف", getTranslatedCategory(resource.partner.category)),
+        _buildFramedRow("تاريخ البدء:", formatDate(resource.startDate)),
         formatDate(resource.startDate) == formatDate(resource.endDate)
             ? Container()
-            : _buildFramedRow("تاريخ الانتهاء", formatDate(resource.endDate)),
+            : _buildFramedRow("تاريخ الانتهاء:", formatDate(resource.endDate)),
 
    /*     Text(
           resource.name,
@@ -186,7 +168,7 @@ class _DetailsFinanceState extends State<DetailsFinance> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "وصف",
+                "التفاصيل:",
                 style: AppStyles.label_style_w7_30(neutral900),
                 textAlign: TextAlign.right,
                 softWrap: true,
@@ -215,7 +197,7 @@ class _DetailsFinanceState extends State<DetailsFinance> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              "حول المبدع",
+              "حول الشريك:",
               style: AppStyles.label_style_w6_16(neutral900),
               textAlign: TextAlign.center,
             ),
@@ -273,10 +255,10 @@ class _DetailsFinanceState extends State<DetailsFinance> {
               ),
               const SizedBox(height: 16),
               // Here you could also translate resource.partner.type if needed.
-              _buildFramedRow("فئة المنظمة", getTranslatedCategory(resource.partner.category)?? ""),
+              _buildFramedRow("فئة المنظمة:", getTranslatedCategory(resource.partner.category)?? ""),
 
               _buildFramedRowExpanded(
-                  "الموقع",
+                  "الموقع:",
                   "${resource.partner.location?.city ?? ''} , ${resource.partner.location?.state ?? ''}"),
             ],
           ),
@@ -308,6 +290,7 @@ class _DetailsFinanceState extends State<DetailsFinance> {
           Expanded(
             flex: 50,
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Flexible(
                   flex: 2,

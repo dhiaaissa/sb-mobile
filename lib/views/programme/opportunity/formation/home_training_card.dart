@@ -39,7 +39,7 @@ class _HomeTrainingCardState extends State<HomeTrainingCard> {
       matchWithCurrentLocation = false;
       queryParams = {
         "matchWithCurrentLocation" : matchWithCurrentLocation,
-        "distanceInKm" : 50,
+        "distanceInKm" : 5,
         "limit" :5,
         "page" : 0,
       };
@@ -49,7 +49,7 @@ class _HomeTrainingCardState extends State<HomeTrainingCard> {
         "currentLatitude" : GlobalPreferences().getLat(),
         "currentLongitude" : GlobalPreferences().getLng(),
         "matchWithCurrentLocation" : matchWithCurrentLocation,
-        "distanceInKm" : 50,
+        "distanceInKm" : 5,
         "limit" :5,
         "page" : 0,
       };

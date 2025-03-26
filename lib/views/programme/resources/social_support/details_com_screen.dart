@@ -10,6 +10,8 @@ import 'package:sabeel/models/financialsupportModel.dart';
 import 'package:sabeel/models/supportSocialModel.dart';
 import 'package:sabeel/view_models/social_support/social_support_vm.dart';
 
+import '../../../../shared_widget/app_bar.dart';
+
 class DetailsCom extends StatefulWidget {
   final String ComId; // Only the ID is passed
 
@@ -43,35 +45,15 @@ class _DetailsComState extends State<DetailsCom> {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          automaticallyImplyLeading: false,
-          centerTitle: true,
-          title: const Text(
-            "تفاصيل",
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-          ),
-          actions: [
-            IconButton(
-              icon: Transform(
-                alignment: Alignment.center,
-                transform: Matrix4.rotationY(math.pi),
-                child: const Icon(Icons.arrow_back, color: Colors.black),
-              ),
-              onPressed: () => Navigator.pop(context),
-            ),
-          ],
-        ),
-        body: SingleChildScrollView(
+    return SabeelScaffold(
+    showTopBar: false,
+    showDrawer: false,
+    useBackgroundImage: true,
+    showBackButton: true,
+    headerTitle: "التفاصيل",
+      child: Directionality(
+        textDirection: TextDirection.rtl,
+        child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
           child: Consumer<SocialSupportViewModel>(
             builder: (context, vm, child) {
@@ -108,10 +90,16 @@ class _DetailsComState extends State<DetailsCom> {
           textAlign: TextAlign.right,
         ),
         const SizedBox(height: 16),
-        _buildFramedRow(" مدينة", resource.location?.city?? ''),
-        _buildFramedRowExpanded(" العنوان", resource.location?.address?? ''),
-
-        _buildFramedRow("المنظم", resource.organizer ?? ''),
+        _buildFramedRow(" مدينة:", resource.location?.city?? ''),
+        _buildFramedRow(
+          "تاريخ النشر:",
+          _formatDate(DateTime.parse(resource.date.toString()).toLocal()),
+        ),
+        _buildFramedRowExpanded("العنوان :", resource.location?.address?? ''),
+        _buildFramedRowExpanded("رابط :",resource.link ?? '').onTap((){
+          print("tapped:");
+        }),
+        _buildFramedRowExpanded("المنظم :", resource.organizer ?? ''),
         const SizedBox(height: 16),
         Container(
           margin: const EdgeInsets.only(bottom: 12),
@@ -128,7 +116,7 @@ class _DetailsComState extends State<DetailsCom> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "وصف",
+                "التفاصيل :",
                 style: AppStyles.label_style_w7_30(neutral900),
                 textAlign: TextAlign.right,
                 softWrap: true,
@@ -148,7 +136,17 @@ class _DetailsComState extends State<DetailsCom> {
       ],
     );
   }
+  String _formatDate(DateTime date) {
+    String twoDigits(int n) => n.toString().padLeft(2, '0');
 
+    String year = date.year.toString();
+    String month = twoDigits(date.month);
+    String day = twoDigits(date.day);
+    String hour = twoDigits(date.hour);
+    String minute = twoDigits(date.minute);
+
+    return "$year-$month-$day – $hour:$minute";
+  }
 
 
   Widget aboutTheArtist(Supportsocialmodel resource) {
@@ -159,7 +157,7 @@ class _DetailsComState extends State<DetailsCom> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              "حول المبدع",
+              "المشغل",
               style: AppStyles.label_style_w6_16(neutral900),
               textAlign: TextAlign.center,
             ),
@@ -219,9 +217,9 @@ class _DetailsComState extends State<DetailsCom> {
                 textAlign: TextAlign.right,
               ),
               const SizedBox(height: 16),
-              _buildFramedRow("فئة المنظمة", getTranslatedCategory(resource.partner.category)?? ""),
+              _buildFramedRow("فئة المنظمة:", getTranslatedCategory(resource.partner.category)?? ""),
               _buildFramedRowExpanded(
-                  "الموقع",
+                  "الموقع:",
                   " ${resource.partner!.location!.city} , ${resource.partner!.location!.state}"),
             ],
           ),

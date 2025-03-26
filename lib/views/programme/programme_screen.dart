@@ -81,7 +81,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
         matchWithCurrentLocation = false;
         queryParams = {
           "matchWithCurrentLocation" : matchWithCurrentLocation,
-          "distanceInKm" : 50,
+          "distanceInKm" : 5,
           "limit" :6,
           "page" : page,
         };
@@ -93,7 +93,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
           "currentLatitude" : GlobalPreferences().getLat(),
           "currentLongitude" : GlobalPreferences().getLng(),
           "matchWithCurrentLocation" : matchWithCurrentLocation,
-          "distanceInKm" : 50,
+          "distanceInKm" : 5,
           "limit" :6,
           "page" : page,
         };
@@ -107,7 +107,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
         matchWithCurrentLocation = false;
         queryParamsTraining = {
           "matchWithCurrentLocation" : matchWithCurrentLocation,
-          "distanceInKm" : 50,
+          "distanceInKm" : 5,
           "limit" :6,
           "page" : pageTrainings,
         };
@@ -119,7 +119,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
           "currentLatitude" : GlobalPreferences().getLat(),
           "currentLongitude" : GlobalPreferences().getLng(),
           "matchWithCurrentLocation" : matchWithCurrentLocation,
-          "distanceInKm" : 50,
+          "distanceInKm" : 5,
           "limit" :6,
           "page" : pageTrainings,
         };

@@ -44,7 +44,7 @@ class _EmploiCardState extends State<EmploiCard> {
       matchWithCurrentLocation = false;
       queryParams = {
         "matchWithCurrentLocation" : matchWithCurrentLocation,
-        "distanceInKm" : 50,
+        "distanceInKm" : 5,
         "limit" :5,
         "page" : 0,
       };
@@ -54,7 +54,7 @@ class _EmploiCardState extends State<EmploiCard> {
         "currentLatitude" : GlobalPreferences().getLat(),
         "currentLongitude" : GlobalPreferences().getLng(),
         "matchWithCurrentLocation" : matchWithCurrentLocation,
-        "distanceInKm" : 50,
+        "distanceInKm" : 5,
         "limit" :5,
         "page" : 0,
       };
