@@ -146,9 +146,21 @@ class NetworkApiService extends BaseApiService {
           print("Response data is empty.");
           return {};  // Return an empty map or handle as needed
         }
+
         print("Response is a string, decoding...");
-        return jsonDecode(response.data);
+
+        try {
+          // Try parsing the string as JSON
+          return jsonDecode(response.data.toString()) as Map<String, dynamic>;
+        } catch (e) {
+          print("Failed to decode JSON. Response might be HTML or malformed JSON.");
+          print("Raw response: ${response.data}");
+
+          // If it's an error page (HTML), return an empty map instead of crashing
+          return {};
+        }
       }
+
 
       // If response data is not a String, return it as is
       return response.data;
