@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/AppExceptions.dart';
 import 'package:sabeel/data/remote/network/BaseApiService.dart';
@@ -9,7 +12,21 @@ class NetworkApiService extends BaseApiService {
   final Dio _dio = Dio();
   final keycloakBaseUrl = dotenv.env['KEYCLOAK_BASE_URL']!;
 
+  Future<String?> checkIfTokenExpired(int exp) async {
+    // Get the current time in UNIX timestamp format (seconds)
+    int currentTime = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+
+    // Compare the current time with the expiration time (exp)
+    if (currentTime > exp) {
+    final token =  await _refreshToken();
+    return token;
+    } else {
+
+      return null;
+    }
+  }
   NetworkApiService() {
+
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) async {
         // Check for custom flag to skip adding token
@@ -24,36 +41,46 @@ class NetworkApiService extends BaseApiService {
         return handler.next(response);
       },
       onError: (DioException error, handler) async {
-        if (error.response?.statusCode == 401) {
-          debugPrint("401 Error intercepted");
-
+        // Intercept the error response for 401 (Unauthorized) error code
+        if (error.response?.statusCode == 401 ) {
+          Map<String, dynamic> decodedToken = JwtDecoder.decode(GlobalPreferences().getToken()!);
           try {
-            final refreshedToken = await _refreshToken();
-            if (refreshedToken != null) {
-              final requestOptions = error.requestOptions;
+            // If the token has expired, refresh the token
+            final refreshedToken   = checkIfTokenExpired(decodedToken['exp']);
+            final requestOptions = error.requestOptions;
 
-              // Retry with new token
-              requestOptions.headers['Authorization'] = 'Bearer $refreshedToken';
+            // Retry with the new token
+            requestOptions.headers['Authorization'] = 'Bearer $refreshedToken';
 
-              // Use a fresh Dio instance to avoid re-triggering interceptor
-              final freshDio = Dio();
-              final response = await freshDio.fetch(requestOptions);
-              return handler.resolve(response);
-            } else {
-              // Token refresh failed, maybe logout user
-              debugPrint("Token refresh failed. Logging out?");
-              return handler.reject(error);
-            }
-          } catch (e) {
+            // Retry the original request using the same Dio instance to ensure interceptors are applied
+            final response = await _dio.request(
+              requestOptions.path,
+              options: Options(
+                method: requestOptions.method,
+                headers: requestOptions.headers,
+                extra: requestOptions.extra,
+                contentType: requestOptions.contentType,
+              ),
+              data: requestOptions.data,
+            );
+
+            // Return the response with the refreshed token
+            return handler.resolve(response);
+                    } catch (e) {
             debugPrint("Exception during token refresh: $e");
-            return handler.reject(error);
+            return handler.reject(error); // Reject the error if something goes wrong
           }
         }
 
+        // If it's not a 401 error, just pass it through
         return handler.next(error);
       },
     ));
   }
+
+
+
+
 
 
   Future<void> _addTokenToRequest(RequestOptions options) async {
@@ -61,7 +88,6 @@ class NetworkApiService extends BaseApiService {
     if (token != null) {
       options.headers['Authorization'] = 'Bearer $token';
     //  options.headers['Authorization'] = 'Bearer invalid_token';
-      debugPrint('Added token to request');
     } else {
       debugPrint('No token found for request.');
     }
@@ -85,7 +111,6 @@ class NetworkApiService extends BaseApiService {
           'scope':"openid"
         },
       );
-      print("my response $response");
       final newToken = response.data['access_token'];
       final newRefreshToken = response.data['refresh_token'];
       // Store the new tokens in storage
@@ -101,26 +126,37 @@ class NetworkApiService extends BaseApiService {
 
   @override
   Future<dynamic> get(String url,
-      {Map<String, String>? headers, Map<String, dynamic>? queryParams,Options? options}) async {
+      {Map<String, String>? headers, Map<String, dynamic>? queryParams, Options? options}) async {
     try {
       queryParams ??= {};
       Uri finalUri = Uri.parse(url).replace(
           queryParameters: queryParams.map((key, value) =>
               MapEntry(key, value.toString())));
+
       print("Final URL: $finalUri");
+
+      // Send the request using Dio
       Response response = await _dio.get(
         finalUri.toString(),
         options: Options(headers: headers),
       );
-      debugPrint("resp : ${response.data}", wrapWidth: 1024);
+      // If the response data is a String, decode it into a Map<String, dynamic>
+      if (response.data is String) {
+        if (response.data.isEmpty) {
+          print("Response data is empty.");
+          return {};  // Return an empty map or handle as needed
+        }
+        print("Response is a string, decoding...");
+        return jsonDecode(response.data);
+      }
+
+      // If response data is not a String, return it as is
       return response.data;
     } catch (e) {
       print("Error: $e");
-      throw Exception("Failed to fetch data");
+      rethrow;  // Propagate the error further up
     }
   }
-
-
   @override
   Future<dynamic> post(String url, dynamic data,
       {Map<String, String>? headers, Map<String, dynamic>? queryParams,Options? options}) async {

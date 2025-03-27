@@ -69,7 +69,6 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
   }
 
   void setTabBarIndex(){
-    print("caled");
     if (widget.selectedIndex != null){
       print("widget ? ${widget.selectedIndex}");
       _tabController.index = 1;
@@ -359,7 +358,14 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
               });
             });
       } else {
-        return Center(child: Text('No Data Available'));
+        return Center(child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(height: MediaQuery.sizeOf(context).height/4,),
+            Text('مافماش دورات تكوينية قراب بحذيك '),
+          ],
+        ));
       }
     });
   }
