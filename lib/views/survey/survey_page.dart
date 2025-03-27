@@ -28,9 +28,9 @@ class _SurveyPageState extends State<SurveyPage> {
   int? selectedOptionIndexa = 0;
   Map<int, int> selectedAnswers = {}; // questionIndex -> optionIndex
   List<Map<String, dynamic>> selectedAnswersList = [];
-  Map<String, int> selectedOptionIndices =
-  {}; // key: questionId, value: selectedIndex
+  Map<String, int> selectedOptionIndices = {}; // key: questionId, value: selectedIndex
   Map<String, dynamic> requestBodyAnswers={};
+
   @override
   void dispose() {
     super.dispose();
@@ -86,31 +86,36 @@ class _SurveyPageState extends State<SurveyPage> {
     final selectedOptionIndex = selectedAnswers[currentIndex];
     print("current index $currentIndex");
     return Scaffold(
-        backgroundColor: Colors.white,
         appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: Center(
-            child: Text(
-              "المهام",
-              style: AppStyles.label_style_w6_16(neutral900),
-            ),
+          centerTitle: true,
+          title: Text(
+            "المهام",
+            style: AppStyles.label_style_w6_16(Colors.white),
           ),
-          leading:currentIndex == 0 ? Row(
+          leading: currentIndex == 0
+              ? IconButton(
+            icon: const Icon(Icons.arrow_back, color: Colors.white),
+            onPressed: () {
+              if (currentIndex == 0) {
+                Navigator.pop(context);
+              } else {
+                setState(() => currentIndex--);
+              }
+            },
+          )
+              : Container(),
+          flexibleSpace: Stack(
             children: [
-              IconButton(
-                icon: const Icon(Icons.arrow_back, color: Colors.black),
-                onPressed: () {
-                  if (currentIndex == 0) {
-                    Navigator.pop(context);
-                  } else {
-                    setState(() => currentIndex--);
-                  }
-                },
+              Positioned.fill(
+                child: Image.asset(
+                  "assets/svg_icons/header.png",
+                  fit: BoxFit.cover,
+                ),
               ),
             ],
-          ):Container(),
+          ),
         ),
+
         body: Padding(
           padding: const EdgeInsets.all(16),
           child: Directionality(
@@ -168,10 +173,10 @@ class _SurveyPageState extends State<SurveyPage> {
                       setState(() {
                         selectedAnswers[currentIndex] = value!;
                         selectedOptionIndices[currentQuestion.id] = value!;
-                        selectedAnswersList.add({
+                        /*selectedAnswersList.add({
                           "questionId": currentQuestion.id,
-                          "optionId": currentQuestion.options[value!].id,
-                        });
+                          "options": [currentQuestion.options[value!].id],
+                        });*/
                       });
                     },
                     activeColor:  setButtonTextColor(),
@@ -203,15 +208,29 @@ class _SurveyPageState extends State<SurveyPage> {
                     borderRadius: BorderRadius.circular(9),
                     borderSide: BorderSide(color:setButtonTextColor(),)),
                 onTap: () {
-                  if (currentIndex > 0) {
-                    String questionId = currentQuestion.id;
-                    selectedAnswersList.removeWhere(
-                            (answer) => answer["questionId"] == questionId);
+                  setState(() {
+                    currentIndex--;
+                  });
 
+                  if (currentIndex >= 0) {
+                    String questionId = currentQuestion.id;
+//                    print("current question id $questionId");
+
+                    // Remove the answer for the current question from the selected answers list
                     setState(() {
-                      currentIndex--;
+                      // Remove the answer from selectedAnswersList
+                      selectedAnswersList.removeWhere((answer) => answer["questionId"] == questionId);
+
+                      // Also remove any specific tracking information related to this question
+                      selectedOptionIndices.remove(questionId);
+                    //  print("Selected option indices after removal: $selectedOptionIndices");
+
+                      // If there is any specific answer for the current question, remove it
+                      selectedAnswers.remove(questionId);
+                    //  print("Selected answers after removal: $selectedAnswers");
                     });
-                    print("Selected answers list: $selectedAnswersList");
+
+                    print("Selected answers list after removal: $selectedAnswersList");
                   }
                 },
               )
@@ -242,11 +261,11 @@ class _SurveyPageState extends State<SurveyPage> {
                       currentQuestion.options[selectedIndex].id;
 
                   selectedAnswersList.removeWhere(
-                          (answer) => answer["questionId"] == questionId);
+                          (answer) => answer["options"] == questionId);
 
                   selectedAnswersList.add({
                     "questionId": questionId,
-                    "optionId": optionId,
+                    "options": [optionId],
                   });
 
                   if (currentIndex < totalQuestions - 1) {
@@ -293,14 +312,14 @@ class _SurveyPageState extends State<SurveyPage> {
               String questionId = currentQuestion.id;
               String optionId =
                   currentQuestion.options[selectedIndex].id;
-
-              selectedAnswersList.removeWhere(
-                      (answer) => answer["questionId"] == questionId);
+              onAnswerSelected(questionId,currentQuestion.options[selectedIndex].id);
+            /*  selectedAnswersList.removeWhere(
+                      (answer) => answer["options"] == questionId);
 
               selectedAnswersList.add({
                 "questionId": questionId,
-                "optionId": optionId,
-              });
+                "options": [optionId],
+              });*/
 
               if (currentIndex < totalQuestions - 1) {
                 print("Selected answers list: $selectedAnswersList");
@@ -316,6 +335,31 @@ class _SurveyPageState extends State<SurveyPage> {
                 : null,
           ),
         ));
+  }
+  void onAnswerSelected(String questionId, String selectedOptionId) {
+    setState(() {
+      // Check if the answer for this question is already in the list
+      var existingAnswerIndex = selectedAnswersList.indexWhere(
+            (answer) => answer["questionId"] == questionId,
+      );
+
+      // If the answer exists, remove the old one and add the new one
+      if (existingAnswerIndex != -1) {
+        // Remove the old answer for this question
+        selectedAnswersList.removeAt(existingAnswerIndex);
+      }
+
+      // Add the new answer with the selected option
+      selectedAnswersList.add({
+        "questionId": questionId,
+        "options": [selectedOptionId],
+      });
+
+      // Update the tracking lists for selected options and answers
+      //selectedOptionIndices[questionId] = selectedOptionId;
+      //selectedAnswers[questionId] = selectedOptionId;
+    });
+
   }
 
   void submitSurvey() {

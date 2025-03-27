@@ -39,6 +39,7 @@ class _FacilityTabState extends State<FacilityTab> {
   }
 
   void _scrollListener() {
+    print("entred!!");
     final vm = Provider.of<SocialSupportViewModel>(context, listen: false);
     if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent &&
         !_isLoading) {
@@ -46,6 +47,7 @@ class _FacilityTabState extends State<FacilityTab> {
         setState(() {
           _isLoading = true;
         });
+        print("is loading $_isLoading");
 
         vm.loadSocialSupportResources(
           page: vm.currentPage + 1,
@@ -130,8 +132,7 @@ class _FacilityTabState extends State<FacilityTab> {
               );
             }
           case Status.idle:
-          default:
-            return const SizedBox();
+          return const SizedBox();
         }
       },
     );
