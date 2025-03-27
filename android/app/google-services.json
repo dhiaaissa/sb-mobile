@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "44586632599",
+    "project_id": "sabeel-c402a",
+    "storage_bucket": "sabeel-c402a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:44586632599:android:454fe0bfa8c83e6e7370d2",
+        "android_client_info": {
+          "package_name": "com.example.sabeel"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA5K-9k3Xn-9q8gK06g6f3r_Eou5NCS_tg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
