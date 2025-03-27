@@ -33,9 +33,8 @@ class JobOfferIMP implements JobOfferRepo {
     final String url = ApiEndPoints.getAllJobsWithMatch();
     try {
       final response = await _apiService.get(url, queryParams: queryParams);
-      print("Response: $response");
 
-      return JobOfferPaginationModel.fromJson(response);
+        return JobOfferPaginationModel.fromJson(response);
     } catch (e) {
       print("error $e");
       rethrow;

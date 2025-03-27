@@ -40,7 +40,7 @@ class TrainingRepoIMP implements TrainingRepo {
     print("my query params $queryParams");
     try {
       final response = await _apiService.get(url,queryParams: queryParams);
-      return TrainingModelPaginated.fromJson(response);
+        return TrainingModelPaginated.fromJson(response);
     } catch (e) {
       print("error $e");
       rethrow;

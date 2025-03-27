@@ -217,7 +217,7 @@ bool _isLoading = true;
       });
     },);
   }
-Future<String?> _refreshToken() async {
+/*Future<String?> _refreshToken() async {
   final keycloakBaseUrl = dotenv.env['KEYCLOAK_BASE_URL']!;
   try {
     // Create a fresh Dio instance WITHOUT interceptors
@@ -250,22 +250,18 @@ Future<String?> _refreshToken() async {
     debugPrint('Failed to refresh token: $e');
     return null;
   }
-}
+}*/
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          TextButton(
-            onPressed: () => throw Exception(),
-            child: const Text("Throw Test Exception"),
-          ),
-          AppButton(
+         /* AppButton(
             onTap: (){
               _refreshToken();
             },
-          ),
+          ),*/
           SizedBox(height: 16.0),
           _isLoading ? CircularProgressIndicator():
           CircularProgressWidget(profilingProgress:user?.profilingProgress ?? 0 ,),

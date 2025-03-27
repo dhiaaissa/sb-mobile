@@ -62,11 +62,13 @@ class Financecard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Text(
-                  name ?? '',
-                  style: AppStyles.label_style_w4_10(neutral900),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                Flexible(
+                  child: Text(
+                    name ?? '',
+                    style: AppStyles.label_style_w4_10(neutral900),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 const SizedBox(width: 4),
                 const Icon(Icons.person, size: 20),
