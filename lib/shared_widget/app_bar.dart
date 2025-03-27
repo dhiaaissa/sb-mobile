@@ -16,6 +16,7 @@ class SabeelScaffold extends StatelessWidget {
   final String? headerTitle;
   final bool showBackButton;
   final VoidCallback? onBack;
+  final Widget? bottomNavBar;
 
   const SabeelScaffold({
     Key? key,
@@ -26,7 +27,7 @@ class SabeelScaffold extends StatelessWidget {
     this.showHeaderBackground = true,
     this.headerTitle,
     this.showBackButton = false,
-    this.onBack,
+    this.onBack, this.bottomNavBar,
   }) : super(key: key);
 
   @override
@@ -108,6 +109,7 @@ class SabeelScaffold extends StatelessWidget {
           ),
         ],
       ),
+      bottomNavigationBar: bottomNavBar,
     );
   }
 

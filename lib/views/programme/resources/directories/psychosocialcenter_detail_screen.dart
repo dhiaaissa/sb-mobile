@@ -10,6 +10,7 @@ import 'package:sabeel/models/directoryModel.dart';
 import 'dart:math' as math;
 
 import 'package:sabeel/view_models/directories/directories_vm.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../shared_widget/app_bar.dart';
 
@@ -92,15 +93,25 @@ class _PsycenterDetailScreenState extends State<PsycenterDetailScreen> {
         ),
         const SizedBox(height: 16),
         
-        _buildFramedRow("البريد الإلكتروني", setCenterSpeciality(resource)?? 'غير محدد'),
+        _buildFramedRow("نوع المركز", setCenterSpeciality(resource)?? 'غير محدد'),
         _buildFramedRow(" مدينة", resource.location?.city?? 'غير محدد'),
         _buildFramedRow(" العنوان", resource.location?.address?? 'غير محدد'),
-        _buildFramedRow(" رقم الهاتف", resource.phoneNumber?? 'غير محدد'),
+        _buildFramedRow(" رقم الهاتف", resource.phoneNumber?? 'غير محدد').onTap((){
+          _makePhoneCall(resource.phoneNumber!);
+        }),
         const SizedBox(height: 20),
 
       ],
     );
   }
+  Future<void> _makePhoneCall(String phoneNumber) async {
+    final Uri launchUri = Uri(
+      scheme: 'tel',
+      path: phoneNumber,
+    );
+    await launchUrl(launchUri);
+  }
+
   Widget _buildFramedRow(String label, String value, {bool isPointsRow = false}) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),

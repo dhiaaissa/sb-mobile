@@ -28,18 +28,20 @@ class PsyCard extends StatelessWidget {
           )
       ),
       child: Padding(
-        padding: const EdgeInsets.only(left: 12,right:12,top: 16,bottom: 1),
+        padding: const EdgeInsets.only(left: 12,right:12,top: 12,bottom: 1),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Text(
-                name ?? '',
-                  style: AppStyles.label_style_w4_10(neutral900),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                Flexible(
+                  child: Text(
+                  name ?? '',
+                    style: AppStyles.label_style_w4_10(neutral900),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 SizedBox(width: 4,),
                 Icon(Icons.person,size: 20,),

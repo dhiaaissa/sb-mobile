@@ -10,6 +10,7 @@ import 'package:sabeel/models/directoryModel.dart';
 import 'dart:math' as math;
 
 import 'package:sabeel/view_models/directories/directories_vm.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../shared_widget/app_bar.dart';
 
@@ -94,7 +95,9 @@ class _IncitationDetailScreenState extends State<IncitationDetailScreen> {
         
          _buildFramedRow(" الاختصاص:", setDoctorSpeciality(resource)),
         _buildFramedRow(" العنوان:", resource.location?.address?? ''),
-        _buildFramedRow(" رقم الهاتف:", resource.phoneNumber?? ''),
+        _buildFramedRow(" رقم الهاتف:", resource.phoneNumber?? '').onTap((){
+          _makePhoneCall(resource.phoneNumber!);
+        }),
         _buildFramedRow(" مدينة:", resource.location?.city?? ''),
 
 
@@ -103,6 +106,13 @@ class _IncitationDetailScreenState extends State<IncitationDetailScreen> {
 
       ],
     );
+  }
+  Future<void> _makePhoneCall(String phoneNumber) async {
+    final Uri launchUri = Uri(
+      scheme: 'tel',
+      path: phoneNumber,
+    );
+    await launchUrl(launchUri);
   }
   Widget _buildFramedRow(String label, String value, {bool isPointsRow = false}) {
     return Container(
