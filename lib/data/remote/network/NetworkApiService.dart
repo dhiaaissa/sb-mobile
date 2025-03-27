@@ -112,7 +112,7 @@ class NetworkApiService extends BaseApiService {
         finalUri.toString(),
         options: Options(headers: headers),
       );
-
+      debugPrint("resp : ${response.data}", wrapWidth: 1024);
       return response.data;
     } catch (e) {
       print("Error: $e");

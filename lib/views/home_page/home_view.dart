@@ -257,6 +257,10 @@ Future<String?> _refreshToken() async {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          TextButton(
+            onPressed: () => throw Exception(),
+            child: const Text("Throw Test Exception"),
+          ),
           AppButton(
             onTap: (){
               _refreshToken();
