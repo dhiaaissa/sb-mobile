@@ -51,7 +51,6 @@ class UserRepositoryImpl implements UserRepository {
         "Authorization": "Bearer $token",
       };
 
-      // Build payload following the API documentation exactly:
 
       final body = {
         "id": id,
@@ -83,20 +82,24 @@ class UserRepositoryImpl implements UserRepository {
   @override
   Future<String> updateUserProfilePicture({required String filePath}) async {
     try {
-      final url = ApiEndPoints.updateProfilePicture();
-      final headers = <String, String>{};
+      final url = ApiEndPoints.updateProfilePicture(); // should return "/api/v1/users/profile-picture"
+      final token = await GlobalPreferences().getToken();
+      final headers = {
+        "Authorization": "Bearer $token",
+      };
 
       final file = await MultipartFile.fromFile(filePath, filename: "profile.jpg");
       final formData = FormData.fromMap({
         "file": file,
       });
 
-      final response = await _apiService.put(url, formData, headers: headers);
+      final response = await _apiService.patch(url, formData, headers: headers);
       return response["url"] ?? "";
     } on FetchDataException catch (e) {
       rethrow;
     }
   }
+
 
 
   @override

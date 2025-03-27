@@ -2,14 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
-import '../../../consts/colors.dart';
-import '../../../consts/styles.dart';
-import '../../../data/local/shared_preferences.dart';
-import '../../../languages/language.dart';
-import '../../profiling/profiling_page.dart';
-import '../home_view.dart';
-import '../../../languages/language.dart';
-
+import 'package:sabeel/consts/colors.dart';
+import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/data/local/shared_preferences.dart';
+import 'package:sabeel/views/profiling/profiling_page.dart';
+import 'package:sabeel/views/home_page/home_view.dart';
 
 class CircularProgressWidget extends StatefulWidget {
   final double? profilingProgress;
@@ -20,41 +17,40 @@ class CircularProgressWidget extends StatefulWidget {
 }
 
 class _CircularProgressWidgetState extends State<CircularProgressWidget> {
-
+  String? _profileImageUrl;
 
   @override
   void initState() {
     super.initState();
+    _loadProfilePicture();
+  }
+
+  Future<void> _loadProfilePicture() async {
+    final url = await GlobalPreferences().getProfilePicture();
+    setState(() {
+      _profileImageUrl = url;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return  Container(
+    final double progress = (widget.profilingProgress ?? 0) / 100.0;
+    return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: light_grey_color,
         borderRadius: BorderRadius.circular(20),
-         border: Border.all(
-           color: light_purple_color
-         ),
-         /*boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.4),
-            blurRadius: 10,
-            spreadRadius: 3,
-            offset: const Offset(0, 5),
-          ),
-        ],*/
+        border: Border.all(color: light_purple_color),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center, // Align items to center
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           CircularPercentIndicator(
             radius: 60.0,
             lineWidth: 10.0,
-            percent:  widget.profilingProgress! / 100,
-            arcBackgroundColor: Color(0XFFFBD0C6),
+            percent: progress,
+            arcBackgroundColor: const Color(0XFFFBD0C6),
             animationDuration: 1000,
             curve: Curves.easeInOut,
             arcType: ArcType.FULL,
@@ -62,9 +58,14 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text("${widget.profilingProgress!.ceil()}%",style: AppStyles.label_style_w8_22(Color(0XFFF05938)),),
-                Text("مرحباً بك  ${GlobalPreferences().getName()}",style: AppStyles.label_style_w7_14(neutral900),),
-
+                Text(
+                  "${(widget.profilingProgress ?? 0).ceil()}%",
+                  style: AppStyles.label_style_w8_22(const Color(0XFFF05938)),
+                ),
+                Text(
+                  "مرحباً بك  ${GlobalPreferences().getName()}",
+                  style: AppStyles.label_style_w7_14(neutral900),
+                ),
               ],
             ),
             center: Container(
@@ -72,21 +73,15 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
               width: 80,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(55),
-                border: Border.all(color: light_purple_color)
-              )
-              ,child: Center(
+                border: Border.all(color: light_purple_color),
+              ),
+              child: Center(
                 child: ClipOval(
-                  child: Image.asset(
-                    "assets/logo.png",
-                    width: 70,
-                    height: 70,
-                    fit: BoxFit.cover,
-                  ),
+                  child: _buildProfileImage(),
                 ),
               ),
             ),
-            progressColor: Color(0XFFF05938),
-
+            progressColor: const Color(0XFFF05938),
             circularStrokeCap: CircularStrokeCap.round,
             animation: true,
           ),
@@ -95,21 +90,51 @@ class _CircularProgressWidgetState extends State<CircularProgressWidget> {
             width: MediaQuery.sizeOf(context).width,
             height: 40,
             padding: EdgeInsets.zero,
-            text:"أكمل ملفك الشخصي",
+            text: "أكمل ملفك الشخصي",
             enableScaleAnimation: true,
             elevation: 0,
             color: primary500,
             textStyle: AppStyles.label_style_w7_14(primary40),
             shapeBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(9)
+              borderRadius: BorderRadius.circular(9),
             ),
             onTap: () {
               MultiFormPage().launch(context);
             },
           ),
-
         ],
       ),
     );
+  }
+
+
+  Widget _buildProfileImage() {
+    if (_profileImageUrl != null &&
+        _profileImageUrl != "null" &&
+        _profileImageUrl!.isNotEmpty) {
+      return Image.network(
+        _profileImageUrl!,
+        width: 70,
+        height: 70,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) {
+          // Fallback if the network image fails
+          return Image.asset(
+            "assets/logo.png",
+            width: 70,
+            height: 70,
+            fit: BoxFit.cover,
+          );
+        },
+      );
+    } else {
+      // Fallback to default asset if URL is null, "null", or empty
+      return Image.asset(
+        "assets/logo.png",
+        width: 70,
+        height: 70,
+        fit: BoxFit.cover,
+      );
+    }
   }
 }

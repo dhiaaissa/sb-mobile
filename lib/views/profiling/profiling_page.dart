@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:sabeel/data/remote/Status.dart';
@@ -260,7 +263,7 @@ class UpdateProfileStep extends StatefulWidget {
 }
 
 class UpdateProfileStepState extends State<UpdateProfileStep> {
-  // UI controllers (some fields might be used just for display)
+  // UI controllers
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController  = TextEditingController();
   final TextEditingController phoneController     = TextEditingController();
@@ -276,6 +279,9 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
 
   List<PlaceSuggestion> suggestions = [];
   LocationUserModel? selectedLocation;
+
+  // New: Holds the file for the selected profile image
+  File? _profileImageFile;
 
   @override
   void initState() {
@@ -296,10 +302,7 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
           dobController.text       = user.dateOfBirth ?? "2000-01-01";
           gender                   = (user.gender ?? "MALE").toUpperCase();
           locationController.text  = user.location?.city ?? "";
-
-
-          selectedLocation = user.location;
-
+          selectedLocation         = user.location;
         });
       }
     });
@@ -315,6 +318,18 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
     countryController.dispose();
     locationController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickImage() async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+    if (pickedFile != null) {
+      setState(() {
+        _profileImageFile = File(pickedFile.path);
+      });
+      // Call the view model to update the profile picture
+      await context.read<UserViewModel>().updateProfilePicture(pickedFile.path);
+    }
   }
 
   Future<void> submitStep() async {
@@ -340,8 +355,7 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
         ),
       );
       if (proceed != true) return;
-    }
-    else {
+    } else {
       final currentCity = selectedLocation!.city ?? '';
       if (locationController.text.isNotEmpty &&
           locationController.text.trim() != currentCity.trim()) {
@@ -365,14 +379,12 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
           ),
         );
         if (confirmChange != true) {
-
           locationController.text = currentCity;
           return;
         }
       }
     }
 
-    // Now we proceed with the update call
     try {
       await userVM.updateProfile(
         dateOfBirth: dobController.text.trim(),
@@ -388,11 +400,12 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
     final userVM = context.watch<UserViewModel>();
     final response = userVM.response;
+    // Get the current profile picture URL if available.
+    String? profilePictureUrl = userVM.currentUser?.profilePicture;
 
     if (response.status == Status.loading) {
       return const Center(child: CircularProgressIndicator());
@@ -406,21 +419,35 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
       );
     }
 
+    Widget profileImageWidget = GestureDetector(
+      onTap: _pickImage,
+      child: CircleAvatar(
+        radius: 50,
+        backgroundImage: _profileImageFile != null
+            ? FileImage(_profileImageFile!)
+            : (profilePictureUrl != null && profilePictureUrl != "null"
+            ? NetworkImage(profilePictureUrl) as ImageProvider
+            : const AssetImage('assets/logo.png')),
+      ),
+    );
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Display the profile image at the top (centered)
+          Center(child: profileImageWidget),
           const SizedBox(height: 16),
           Text(
             "معلومات شخصية",
             style: GoogleFonts.roboto(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-          _buildTextField("الاسم", firstNameController,""),
-          _buildTextField("اللقب", lastNameController,""),
-          _buildTextField("العمر", dobController,""),
-          _buildTextField("الهاتف", phoneController,""),
+          _buildTextField("الاسم", firstNameController, ""),
+          _buildTextField("اللقب", lastNameController, ""),
+          _buildTextField("العمر", dobController, ""),
+          _buildTextField("الهاتف", phoneController, ""),
           // Gender selection
           Text(
             "الجنس",
@@ -443,7 +470,6 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
             ],
           ),
           const SizedBox(height: 8),
-
           const SizedBox(height: 16),
           Text(
             "الموقع الجغرافي",
@@ -469,7 +495,8 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
                   return ListTile(
                     title: Text(suggestion.description),
                     onTap: () async {
-                      final details = await userVM.getPlaceDetails(suggestion.placeId);
+                      final details =
+                      await userVM.getPlaceDetails(suggestion.placeId);
                       if (details != null) {
                         setState(() {
                           selectedLocation = details;
@@ -487,8 +514,8 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
     );
   }
 
-  // Helper method to build a text field with padding.
-  Widget _buildTextField(String label, TextEditingController controller,String hintText) {
+  Widget _buildTextField(
+      String label, TextEditingController controller, String hintText) {
     return Padding(
       padding: EdgeInsets.only(bottom: 12.v),
       child: TextField(
@@ -498,7 +525,7 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
           hintText: hintText,
           hintStyle: GoogleFonts.roboto(color: Colors.grey),
           filled: true,
-          fillColor: textFieldColor,
+          fillColor: const Color(0xFFF3F3F3),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: BorderSide.none,
@@ -518,7 +545,8 @@ class UpdateProfileStepState extends State<UpdateProfileStep> {
         hintStyle: GoogleFonts.roboto(),
         filled: true,
         fillColor: Colors.grey.shade200,
-        contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+        contentPadding:
+        const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide.none,
