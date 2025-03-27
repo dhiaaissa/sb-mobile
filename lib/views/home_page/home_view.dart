@@ -13,6 +13,7 @@ import 'package:sabeel/models/user_model.dart';
 import 'package:sabeel/shared_widget/bottom_bar.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/views/daily_check_in/daily_check_in_screen.dart';
+import 'package:sabeel/views/home_page/widgets/completed_profile_progress.dart';
 import 'package:sabeel/views/home_page/widgets/home_survey_banner.dart';
 import 'package:sabeel/views/home_page/widgets/misson_widget.dart';
 import 'package:sabeel/views/home_page/widgets/circular_progress_widget.dart';
@@ -262,8 +263,10 @@ bool _isLoading = true;
               _refreshToken();
             },
           ),*/
-          SizedBox(height: 16.0),
+                    SizedBox(height: 16.0),
           _isLoading ? CircularProgressIndicator():
+          user?.profilingProgress == 100 ?
+          CompletedProfileProgress():
           CircularProgressWidget(profilingProgress:user?.profilingProgress ?? 0 ,),
           SizedBox(height: 16.0),
           DailyCheckInCard(),
