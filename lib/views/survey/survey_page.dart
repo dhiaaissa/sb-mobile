@@ -17,7 +17,13 @@ class SurveyPage extends StatefulWidget {
   final List<QuestionModel>? questions;
   final String? surveyId;
   final String? category;
-  const SurveyPage({Key? key, this.questions, this.surveyId, this.category}) : super(key: key);
+
+  const SurveyPage({
+    Key? key,
+    this.questions,
+    this.surveyId,
+    this.category,
+  }) : super(key: key);
 
   @override
   State<SurveyPage> createState() => _SurveyPageState();
@@ -29,81 +35,58 @@ class _SurveyPageState extends State<SurveyPage> {
   Map<int, int> selectedAnswers = {}; // questionIndex -> optionIndex
   List<Map<String, dynamic>> selectedAnswersList = [];
   Map<String, int> selectedOptionIndices = {}; // key: questionId, value: selectedIndex
-  Map<String, dynamic> requestBodyAnswers={};
+  Map<String, dynamic> requestBodyAnswers = {};
 
-  @override
-  void dispose() {
-    super.dispose();
+  // Show a confirmation dialog when user tries to pop (back button or swipe)
+  Future<bool> _onWillPop() async {
+    final shouldLeave = await showAdaptiveDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (BuildContext context) {
+        return AlertDialogWithMultipleButtons(
+          alertName: "",
+          alertDescription: "هل أنت متأكد من مغادرة الصفحة؟ سوف تفقد تقدمك.", // Arabic message
+          leftButton: "لا", // "No"
+          rightButton: "نعم", // "Yes"
+          isPositiveResponse: false,
+          buttonNumber: 2,
+          onTapLeftButton: () {
+            Navigator.pop(context, false);
+          },
+          onTapRightButton: () {
+            Navigator.pop(context, true);
+          },
+        );
+      },
+    );
+    return shouldLeave ?? false;
   }
 
-  Color setContainerColor(){
-    switch (widget.category) {
-      case "Psychology" :
-        return surver_container_color;
-      case "Jail_Experiment":
-        return very_light_green;
-      case "Goals_Aspirations":
-        return light_pink;
-      case "Obstacles_Vulnerabilities":
-        return light_grey_color;
-
-      default :
-        return Colors.grey;
-    }
-  }
-  Color setButtonColor(){
-    switch (widget.category) {
-      case "Psychology" :
-        return light_apricot;
-      case "Jail_Experiment":
-        return light_green_container;
-      case "Goals_Aspirations":
-        return  light_pink_button_color;
-      case  "Obstacles_Vulnerabilities":
-        return primary50;
-      default :
-        return Colors.grey;
-    }
-  }
-  Color setButtonTextColor(){
-    switch (widget.category) {
-      case "Psychology" :
-        return red_color;
-      case "Jail_Experiment":
-        return light_green;
-      case "Goals_Aspirations":
-        return  red_color;
-      case  "Obstacles_Vulnerabilities":
-        return primary500;
-      default :
-        return Colors.grey;
-    }
-  }
   @override
   Widget build(BuildContext context) {
     final totalQuestions = widget.questions!.length;
     final currentQuestion = widget.questions![currentIndex];
     final selectedOptionIndex = selectedAnswers[currentIndex];
-    print("current index $currentIndex");
-    return Scaffold(
+
+    return WillPopScope(
+      onWillPop: _onWillPop, // This handles swipe and system back button
+      child: Scaffold(
         appBar: AppBar(
           centerTitle: true,
           title: Text(
             "المهام",
             style: AppStyles.label_style_w6_16(Colors.white),
           ),
-          leading: currentIndex == 0
-              ? IconButton(
+          leading: IconButton(
             icon: const Icon(Icons.arrow_back, color: Colors.white),
-            onPressed: () {
-              if (currentIndex == 0) {
+            onPressed: () async {
+              // When pressing the back button, ask for confirmation
+              bool shouldPop = await _onWillPop();
+              if (shouldPop) {
                 Navigator.pop(context);
-              } else {
-                setState(() => currentIndex--);
               }
             },
-          )
-              : Container(),
+          ),
           flexibleSpace: Stack(
             children: [
               Positioned.fill(
@@ -116,19 +99,24 @@ class _SurveyPageState extends State<SurveyPage> {
           ),
         ),
 
-        body: Padding(
+        // **************************
+        // The key fix for RenderFlex overflow:
+        // Wrap your main Column with SingleChildScrollView.
+        // **************************
+        body: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: Directionality(
             textDirection: TextDirection.rtl,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Title and Progress
+                // Title / description
                 Text(
                   'أسئلة لتشخيص الوضعية النفسية والصحية قبل وبعد الإيداع بالسجن',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 32),
+
                 // Progress bar
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -147,17 +135,18 @@ class _SurveyPageState extends State<SurveyPage> {
                         color: setButtonTextColor(),
                       ),
                     ),
-                    // Space between progress and text
                   ],
                 ),
                 const SizedBox(height: 16),
-                // Question text
+
+                // Current question text
                 Text(
                   currentQuestion.value,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   textAlign: TextAlign.right,
                 ),
                 const SizedBox(height: 20),
+
                 // Options
                 ...currentQuestion.options.map((option) {
                   int optionIndex = currentQuestion.options.indexOf(option);
@@ -166,232 +155,252 @@ class _SurveyPageState extends State<SurveyPage> {
                     value: optionIndex,
                     groupValue: selectedOptionIndex,
                     onChanged: (value) {
-                      print("value $value");
-                      print("question id : ${currentQuestion.id}");
-                      print(
-                          "option id : ${currentQuestion.options[value!].id}");
                       setState(() {
                         selectedAnswers[currentIndex] = value!;
-                        selectedOptionIndices[currentQuestion.id] = value!;
-                        /*selectedAnswersList.add({
-                          "questionId": currentQuestion.id,
-                          "options": [currentQuestion.options[value!].id],
-                        });*/
+                        selectedOptionIndices[currentQuestion.id] = value;
                       });
                     },
-                    activeColor:  setButtonTextColor(),
+                    activeColor: setButtonTextColor(),
                   );
                 }).toList(),
-                const Spacer(),
+
+                // Remove or replace Spacer to avoid forcing the Column to fill
+                // all remaining space. This helps in making content scrollable
+                // and preventing overflow.
+                // const Spacer(),
               ],
             ),
           ),
         ),
-        bottomNavigationBar: currentIndex != 0
-            ? Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-          child: Row(
-            children: [
-              selectedOptionIndices.containsKey(currentQuestion.id)
-                  ? AppButton(
-                width: MediaQuery
-                    .sizeOf(context)
-                    .width / 2.4,
-                height: 40,
-                padding: EdgeInsets.zero,
-                text: "رجوع",
-                enableScaleAnimation: true,
-                elevation: 0,
-                color: Colors.white,
-                textStyle: AppStyles.label_style_w7_14(setButtonTextColor(),),
-                shapeBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(9),
-                    borderSide: BorderSide(color:setButtonTextColor(),)),
-                onTap: () {
-                  setState(() {
-                    currentIndex--;
-                  });
 
-                  if (currentIndex >= 0) {
-                    String questionId = currentQuestion.id;
-//                    print("current question id $questionId");
-
-                    // Remove the answer for the current question from the selected answers list
-                    setState(() {
-                      // Remove the answer from selectedAnswersList
-                      selectedAnswersList.removeWhere((answer) => answer["questionId"] == questionId);
-
-                      // Also remove any specific tracking information related to this question
-                      selectedOptionIndices.remove(questionId);
-                    //  print("Selected option indices after removal: $selectedOptionIndices");
-
-                      // If there is any specific answer for the current question, remove it
-                      selectedAnswers.remove(questionId);
-                    //  print("Selected answers after removal: $selectedAnswers");
-                    });
-
-                    print("Selected answers list after removal: $selectedAnswersList");
-                  }
-                },
-              )
-                  : SizedBox(),
-              SizedBox(width: 12),
-              AppButton(
-                width: MediaQuery
-                    .sizeOf(context)
-                    .width / 2.4,
-                height: 40,
-                padding: EdgeInsets.zero,
-                text: currentIndex == widget.questions!.length - 1
-                    ? "حفظ"
-                    : "واصل",
-                enableScaleAnimation: true,
-                elevation: 0,
-                color:  setButtonTextColor(),
-                textStyle: AppStyles.label_style_w7_14(Colors.white),
-                shapeBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(9),
-                    borderSide: BorderSide.none),
-                onTap: selectedOptionIndices.containsKey(currentQuestion.id)
-                    ? () {
-                  int selectedIndex =
-                  selectedOptionIndices[currentQuestion.id]!;
-                  String questionId = currentQuestion.id;
-                  String optionId =
-                      currentQuestion.options[selectedIndex].id;
-
-                  selectedAnswersList.removeWhere(
-                          (answer) => answer["options"] == questionId);
-
-                  selectedAnswersList.add({
-                    "questionId": questionId,
-                    "options": [optionId],
-                  });
-
-                  if (currentIndex < totalQuestions - 1) {
-                    setState(() {
-                      currentIndex++;
-                    });
-                  } else {
-                    // If needed immediately
-                    setState(() {
-                      requestBodyAnswers = {
-                        "answers": selectedAnswersList,
-                      };
-                    });
-                    print("survey completed $requestBodyAnswers");
-                    submitSurvey();
-                  }
-                  print("selected anwers list $selectedAnswersList");
-                }
-                    : null,
-              ),
-            ],
-          ),
-        )
-            : Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-          child: AppButton(
-            width: MediaQuery
-                .sizeOf(context)
-                .width,
-            height: 40,
-            padding: EdgeInsets.zero,
-            text: "واصل",
-            enableScaleAnimation: true,
-            elevation: 0,
-            color:  setButtonTextColor(),
-            textStyle: AppStyles.label_style_w7_14(Colors.white),
-            shapeBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(9),
-                borderSide: BorderSide.none),
-            onTap: selectedOptionIndices.containsKey(currentQuestion.id)
-                ? () {
-              int selectedIndex =
-              selectedOptionIndices[currentQuestion.id]!;
-              String questionId = currentQuestion.id;
-              String optionId =
-                  currentQuestion.options[selectedIndex].id;
-              onAnswerSelected(questionId,currentQuestion.options[selectedIndex].id);
-            /*  selectedAnswersList.removeWhere(
-                      (answer) => answer["options"] == questionId);
-
-              selectedAnswersList.add({
-                "questionId": questionId,
-                "options": [optionId],
-              });*/
-
-              if (currentIndex < totalQuestions - 1) {
-                print("Selected answers list: $selectedAnswersList");
-                setState(() {
-                  currentIndex++;
-                });
-              } else {
-                print('Survey Complete: $selectedAnswersList');
-                Navigator.pop(context);
-              }
-
-            }
-                : null,
-          ),
-        ));
+        // Bottom navigation bar
+        bottomNavigationBar: _buildBottomNavigationBar(context, currentQuestion, totalQuestions),
+      ),
+    );
   }
+
+  Widget _buildBottomNavigationBar(BuildContext context, QuestionModel currentQuestion, int totalQuestions) {
+    // If it's not the first question, show 2 buttons (Back + Next/Save).
+    // Otherwise, show only one button (Next).
+    if (currentIndex != 0) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+        child: Row(
+          children: [
+            // Back button
+            selectedOptionIndices.containsKey(currentQuestion.id)
+                ? AppButton(
+              width: MediaQuery.sizeOf(context).width / 2.4,
+              height: 40,
+              padding: EdgeInsets.zero,
+              text: "رجوع",
+              enableScaleAnimation: true,
+              elevation: 0,
+              color: Colors.white,
+              textStyle: AppStyles.label_style_w7_14(
+                setButtonTextColor(),
+              ),
+              shapeBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(9),
+                borderSide: BorderSide(color: setButtonTextColor()),
+              ),
+              onTap: () {
+                setState(() {
+                  currentIndex--;
+                });
+                if (currentIndex >= 0) {
+                  String questionId = currentQuestion.id;
+                  setState(() {
+                    selectedAnswersList.removeWhere(
+                          (answer) => answer["questionId"] == questionId,
+                    );
+                    selectedOptionIndices.remove(questionId);
+                    selectedAnswers.remove(questionId);
+                  });
+                }
+              },
+            )
+                : const SizedBox(),
+
+            const SizedBox(width: 12),
+
+            // Next/Save button
+            AppButton(
+              width: MediaQuery.sizeOf(context).width / 2.4,
+              height: 40,
+              padding: EdgeInsets.zero,
+              text: currentIndex == widget.questions!.length - 1 ? "حفظ" : "واصل",
+              enableScaleAnimation: true,
+              elevation: 0,
+              color: setButtonTextColor(),
+              textStyle: AppStyles.label_style_w7_14(Colors.white),
+              shapeBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(9),
+                borderSide: BorderSide.none,
+              ),
+              onTap: selectedOptionIndices.containsKey(currentQuestion.id)
+                  ? () {
+                int selectedIndex = selectedOptionIndices[currentQuestion.id]!;
+                String questionId = currentQuestion.id;
+                String optionId = currentQuestion.options[selectedIndex].id;
+
+                // Remove any old entry for the current question to avoid duplicates
+                selectedAnswersList.removeWhere(
+                      (answer) => answer["questionId"] == questionId,
+                );
+
+                // Add the new selection
+                selectedAnswersList.add({
+                  "questionId": questionId,
+                  "options": [optionId],
+                });
+
+                // Move to the next question or submit
+                if (currentIndex < totalQuestions - 1) {
+                  setState(() {
+                    currentIndex++;
+                  });
+                } else {
+                  setState(() {
+                    requestBodyAnswers = {
+                      "answers": selectedAnswersList,
+                    };
+                  });
+                  submitSurvey();
+                }
+              }
+                  : null,
+            ),
+          ],
+        ),
+      );
+    } else {
+      // If it is the first question, show a single "واصل" button
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+        child: AppButton(
+          width: MediaQuery.sizeOf(context).width,
+          height: 40,
+          padding: EdgeInsets.zero,
+          text: "واصل",
+          enableScaleAnimation: true,
+          elevation: 0,
+          color: setButtonTextColor(),
+          textStyle: AppStyles.label_style_w7_14(Colors.white),
+          shapeBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(9),
+            borderSide: BorderSide.none,
+          ),
+          onTap: selectedOptionIndices.containsKey(currentQuestion.id)
+              ? () {
+            int selectedIndex = selectedOptionIndices[currentQuestion.id]!;
+            String questionId = currentQuestion.id;
+            String optionId = currentQuestion.options[selectedIndex].id;
+
+            onAnswerSelected(questionId, optionId);
+
+            if (currentIndex < totalQuestions - 1) {
+              setState(() {
+                currentIndex++;
+              });
+            } else {
+              // If there's only 1 question in total, we can handle completion here
+              debugPrint('Survey Complete: $selectedAnswersList');
+              Navigator.pop(context);
+            }
+          }
+              : null,
+        ),
+      );
+    }
+  }
+
   void onAnswerSelected(String questionId, String selectedOptionId) {
     setState(() {
-      // Check if the answer for this question is already in the list
       var existingAnswerIndex = selectedAnswersList.indexWhere(
             (answer) => answer["questionId"] == questionId,
       );
-
-      // If the answer exists, remove the old one and add the new one
       if (existingAnswerIndex != -1) {
-        // Remove the old answer for this question
         selectedAnswersList.removeAt(existingAnswerIndex);
       }
-
-      // Add the new answer with the selected option
       selectedAnswersList.add({
         "questionId": questionId,
         "options": [selectedOptionId],
       });
-
-      // Update the tracking lists for selected options and answers
-      //selectedOptionIndices[questionId] = selectedOptionId;
-      //selectedAnswers[questionId] = selectedOptionId;
     });
-
   }
 
   void submitSurvey() {
     Provider.of<SurveyVM>(context, listen: false)
         .submitSurvey(widget.surveyId!, requestBodyAnswers)
         .then((statusCode) {
-          print("response status code in ui $statusCode");
-
-          if (statusCode == 200) {
-            showAdaptiveDialog(
-              context: context,
-              barrierDismissible: true,
-              builder: (BuildContext context) {
-                return AlertDialogWithMultipleButtons(
-                  alertName: "",
-                  alertDescription: "يعطيك صحة كملتو لكل ",
-                  leftButton: "واصل",
-                  isPositiveResponse: true,
-                  onTapLeftButton: () {
-                    Navigator.pop(context);
-                    Navigator.pop(context);
-                  },
-                  buttonNumber: 1,
-                );
+      if (statusCode == 200) {
+        showAdaptiveDialog(
+          context: context,
+          barrierDismissible: true,
+          builder: (BuildContext context) {
+            return AlertDialogWithMultipleButtons(
+              alertName: "",
+              alertDescription: "يعطيك صحة كملتو لكل",
+              leftButton: "واصل",
+              isPositiveResponse: true,
+              onTapLeftButton: () {
+                Navigator.pop(context);
+                Navigator.pop(context);
               },
+              buttonNumber: 1,
             );
-          }
+          },
+        );
+      }
     }).catchError((error) {
-      setState(() {
-        // _isLoading = false;
-      });
-      print("Error fetching jobs: $error");
+      debugPrint("Error submitting survey: $error");
     });
+  }
+
+  // Example methods for setting colors based on category
+  Color setContainerColor() {
+    switch (widget.category) {
+      case "Psychology":
+        return surver_container_color;
+      case "Jail_Experiment":
+        return very_light_green;
+      case "Goals_Aspirations":
+        return light_pink;
+      case "Obstacles_Vulnerabilities":
+        return light_grey_color;
+      default:
+        return Colors.grey;
+    }
+  }
+
+  Color setButtonColor() {
+    switch (widget.category) {
+      case "Psychology":
+        return light_apricot;
+      case "Jail_Experiment":
+        return light_green_container;
+      case "Goals_Aspirations":
+        return light_pink_button_color;
+      case "Obstacles_Vulnerabilities":
+        return primary50;
+      default:
+        return Colors.grey;
+    }
+  }
+
+  Color setButtonTextColor() {
+    switch (widget.category) {
+      case "Psychology":
+        return red_color;
+      case "Jail_Experiment":
+        return light_green;
+      case "Goals_Aspirations":
+        return red_color;
+      case "Obstacles_Vulnerabilities":
+        return primary500;
+      default:
+        return Colors.grey;
+    }
   }
 }
