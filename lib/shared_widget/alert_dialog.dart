@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:nb_utils/nb_utils.dart';
+import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/utils/size_utils.dart';
 
 import '../consts/styles.dart';
@@ -190,7 +191,9 @@ class AlertDialogWithMultipleButtons extends StatelessWidget {
                                 }
                               },
                               shapeBorder: OutlineInputBorder(
-                                borderSide: BorderSide.none,
+                                borderSide: BorderSide(
+                                  color: neutral900
+                                ),
                                 borderRadius: BorderRadius.circular(14),
                               ),
                             ),

@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:sabeel/models/surveyModel.dart';
+import 'package:sabeel/models/surveyStatusModel.dart';
 import 'package:sabeel/repositories/survey/survey_repo.dart';
 
 import '../../data/remote/ApiResponse.dart';
@@ -10,10 +11,16 @@ class SurveyVM extends ChangeNotifier {
   SurveyVM({required this.surveyRepo});
 
   ApiResponse<List<SurveyModel>> surveyListResponse = ApiResponse.loading();
+  ApiResponse<List<SurveyStatusModel>> surveyStatusListResponse = ApiResponse.loading();
 
   void _setSurveyList(ApiResponse<List<SurveyModel>> response) {
     debugPrint("survey list response : ${response.status}");
     surveyListResponse = response;
+    notifyListeners();
+  }
+  void _setSurveyStatusList(ApiResponse<List<SurveyStatusModel>> response) {
+    debugPrint("survey status list response : ${response.status}");
+    surveyStatusListResponse = response;
     notifyListeners();
   }
 
@@ -25,6 +32,18 @@ class SurveyVM extends ChangeNotifier {
       return surveyList;
     } catch (e) {
       _setSurveyList(ApiResponse.error(e.toString()));
+      notifyListeners();
+      return [];
+    }
+  }
+  Future<List<SurveyStatusModel>> getAllSurveyStatus() async {
+    try {
+      List<SurveyStatusModel> surveyList = await surveyRepo.getSurveysStatus();
+      _setSurveyStatusList(ApiResponse.completed(surveyList));
+      notifyListeners();
+      return surveyList;
+    } catch (e) {
+      _setSurveyStatusList(ApiResponse.error(e.toString()));
       notifyListeners();
       return [];
     }

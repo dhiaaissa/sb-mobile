@@ -24,11 +24,13 @@ class SurveyScreen extends StatefulWidget {
 
 class _SurveyScreenState extends State<SurveyScreen> {
 
+  Map<String,dynamic> surveyStatus = {};
 
   @override
   void initState() {
     super.initState();
     getAllSurveys() ;
+    getAllSurveysStatus();
   }
   @override
   Widget build(BuildContext context) {
@@ -77,10 +79,28 @@ class _SurveyScreenState extends State<SurveyScreen> {
     Provider.of<SurveyVM>(context, listen: false)
         .getAllSurveys()
         .then((response) {
-    print(response.first.title);
     }).catchError((error) {
       setState(() {
        // _isLoading = false;
+      });
+      print("Error fetching surveys: $error");
+    });
+  }
+  void getAllSurveysStatus() {
+    Provider.of<SurveyVM>(context, listen: false)
+        .getAllSurveyStatus()
+        .then((response) {
+
+      for (var item in response) {
+        if (item.status != null && item.survey != null && item.survey!.id != null) {
+          surveyStatus[item.survey!.id!] = item.status!;
+        }
+      }
+
+      print("Survey Status Map: $surveyStatus");
+    }).catchError((error) {
+      setState(() {
+        // _isLoading = false;
       });
       print("Error fetching surveys: $error");
     });
@@ -105,12 +125,15 @@ class _SurveyScreenState extends State<SurveyScreen> {
           ),
           itemCount: surveys.length,
           itemBuilder: (context, index) {
+            String? surveyId = surveys[index].id;
+            bool isCompleted = surveyStatus[surveyId] == "DONE";
             return Surveycard(
              surveyTitle: surveys[index].title,
               category: surveys[index].category,
               numberOfQuestions: surveys[index].questions?.length ?? 0,
               questions: surveys[index].questions,
               surveyId: surveys[index].id,
+              isSurveyCompleted: isCompleted,
             ).onTap((){
               SurveyPage(questions: surveys[index].questions,surveyId: surveys[index].id,category: surveys[index].category,).launch(context);
             });

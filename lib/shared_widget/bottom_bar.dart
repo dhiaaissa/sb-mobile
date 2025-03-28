@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sabeel/consts/colors.dart';
@@ -20,8 +21,8 @@ class BottomNavBar extends StatelessWidget {
       items: <BottomNavigationBarItem>[
         _buildNavItem(Icons.home, 'استقبال', 0),
         _buildNavItem(Icons.assignment, ' فرص', 1),
-        _buildNavItem(FontAwesomeIcons.bullseye, 'الموارد', 2),
-        _buildNavItem(Icons.account_balance_rounded, 'المهام', 3),
+        _buildNavItem(FontAwesomeIcons.bullseye, 'الموارد', 2,svgPicture: "assets/svg_icons/persons_icon.svg"),
+        _buildNavItem(Icons.account_balance_rounded, 'المهام', 3,svgPicture: "assets/svg_icons/mission_icon.svg"),
       ],
       currentIndex: currentIndex,
       selectedItemColor: light_green,
@@ -36,7 +37,7 @@ class BottomNavBar extends StatelessWidget {
   }
 
   /// Helper method to build navigation items with a circular background on selection
-  BottomNavigationBarItem _buildNavItem(IconData icon, String label, int index) {
+  BottomNavigationBarItem _buildNavItem(IconData icon, String label, int index,{String? svgPicture}) {
     return BottomNavigationBarItem(
       icon: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
@@ -57,10 +58,11 @@ class BottomNavBar extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
               ),
+            svgPicture == null ?
             Icon(
               icon,
               color: currentIndex == index ? Colors.white : neutral300,
-            ),
+            ):SvgPicture.asset(svgPicture),
           ],
         ),
       ),

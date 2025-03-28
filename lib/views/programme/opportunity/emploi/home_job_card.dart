@@ -33,9 +33,6 @@ class _EmploiCardState extends State<EmploiCard> {
   @override
   void initState() {
     super.initState();
-    print(GlobalPreferences().getUserEmail());
-    print(GlobalPreferences().getProfilePicture());
-
     setQueryParamsAndGetJobs();
   }
 

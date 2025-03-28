@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
+import 'package:sabeel/views/home_page/home_view.dart';
 import 'package:sabeel/views/programme/programme_screen.dart';
 import 'package:sabeel/views/programme/resources/resources_screen.dart';
 import '../../languages/language.dart';
@@ -58,11 +59,7 @@ class _DailyCheckInCardState extends State<DailyCheckInCard> {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 10),
-                Text(
-                  Languages.of(context)!.getPointsText,
-                  style: AppStyles.label_style_w4_12(neutral900),
-                  textAlign: TextAlign.center,
-                ),
+
               ],
             ),
           ),
@@ -181,10 +178,10 @@ class _DailyCheckInCardState extends State<DailyCheckInCard> {
                     borderSide: BorderSide.none,
                   ),
                   onTap: () {
-                    Navigator.push(
+                    Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => ResourcesScreen(),
+                        builder: (context) => HomePage(index: 2,),
                       ),
                     );
                     // TODO: Show resources or navigate
@@ -260,12 +257,7 @@ class _DailyCheckInCardState extends State<DailyCheckInCard> {
                     borderSide: BorderSide.none,
                   ),
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ProgrammeScreen(),
-                      ),
-                    );
+                    HomePage(index: 1,tabBarIndex: 2,).launch(context,isNewTask: true);
                     // TODO: Show jobs or navigate
                   },
                 ),
@@ -322,7 +314,7 @@ class _DailyCheckInCardState extends State<DailyCheckInCard> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  "يمكنك الاطلاع على وظائفنا المتوفرة من هنا",
+                  "يمكنك الإطلاع على الدورات التكوينية المتوفرة هنا",
                   style: AppStyles.label_style_w4_12(Colors.grey),
                   textAlign: TextAlign.center,
                 ),
@@ -331,7 +323,7 @@ class _DailyCheckInCardState extends State<DailyCheckInCard> {
                   width: MediaQuery.sizeOf(context).width,
                   height: 40,
                   padding: EdgeInsets.zero,
-                  text: "اطلاع على وظائف",
+                  text: "الإطلاع على الدورات التكوينية",
                   color: primary500,
                   textStyle: AppStyles.label_style_w7_14(Colors.white),
                   shapeBorder: OutlineInputBorder(
@@ -339,12 +331,8 @@ class _DailyCheckInCardState extends State<DailyCheckInCard> {
                     borderSide: BorderSide.none,
                   ),
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ProgrammeScreen(),
-                      ),
-                    );
+                    HomePage(index: 1,).launch(context,isNewTask: true);
+
                     // TODO: Show jobs or navigate
                   },
                 ),
