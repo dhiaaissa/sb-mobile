@@ -1,4 +1,5 @@
 import 'package:sabeel/models/surveyModel.dart';
+import 'package:sabeel/models/surveyStatusModel.dart';
 import 'package:sabeel/repositories/survey/survey_repo.dart';
 
 import '../../data/remote/ApiEndPoints.dart';
@@ -43,6 +44,25 @@ class SurveyRepoIMP implements SurveyRepo {
     }catch(e){
       print(e);
       return 500;
+    }
+  }
+
+  @override
+  Future<List<SurveyStatusModel>> getSurveysStatus() async {
+    final String url = ApiEndPoints.getSurveyStatus();
+    try {
+      final response = await _apiService.get(url);
+      print("Response: $response");
+
+      // Parse the list of surveys
+      List<dynamic> surveyList = response; // Ensure this is a List
+      List<SurveyStatusModel> surveys = surveyList
+          .map((surveyJson) => SurveyStatusModel.fromJson(surveyJson as Map<String, dynamic>))
+          .toList();
+      return surveys;
+  } catch (e) {
+      print("error $e");
+      rethrow;
     }
   }
 

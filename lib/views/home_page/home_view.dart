@@ -90,9 +90,9 @@ class _HomePageState extends State<HomePage> {
                           const EdgeInsets.only(top: 50, left: 20, right: 20),
                       color: primary500,
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          Row(
+                          /*Row(
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               Container(
@@ -119,7 +119,7 @@ class _HomePageState extends State<HomePage> {
                                 style: AppStyles.label_style_w6_16(primary40),
                               )
                             ],
-                          ),
+                          ),*/
                           SvgPicture.asset(
                             "assets/svg_icons/menu.svg",
                             height: 30,

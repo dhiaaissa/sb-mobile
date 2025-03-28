@@ -247,6 +247,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
     }
   }
   void getAllJobs() {
+    _showShimmer = _neverShowShimmer;
     Provider.of<JobOfferVM>(context, listen: false)
         .getJobOffersWithMatch(queryParams)
         .then((response) {
@@ -254,6 +255,13 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
         if (response.content != null && response.content!.isNotEmpty) {
           jobs.addAll(response.content!);
           isLastPage = response.isLast ?? true;
+          Future.delayed(Duration(milliseconds: 400),() {
+            if (!mounted) return;
+            setState(() {
+              _showShimmer = false;
+
+            });
+          },);
         }
         else {
           isLastPage = true;
@@ -302,7 +310,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
   Widget jobsTab() {
     return Consumer<JobOfferVM>(builder: (context, jobOfferVM, child) {
       final response = jobOfferVM.jobOfferResponseWithMatch;
-      if (response.status == Status.loading ) {
+      if (response.status == Status.loading || _showShimmer ) {
         return ShimmerWidget();
       } else if (response.status == Status.completed ) {
         if (jobs.isEmpty)  {

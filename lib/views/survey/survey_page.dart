@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/routes/route_manager.dart';
 import 'package:sabeel/utils/size_utils.dart';
+import 'package:sabeel/views/home_page/home_view.dart';
 import 'package:sabeel/views/profiling/profiling_page.dart';
 import 'package:sabeel/views/survey/circle_quiz_screen.dart';
 
@@ -345,8 +346,7 @@ class _SurveyPageState extends State<SurveyPage> {
               leftButton: "واصل",
               isPositiveResponse: true,
               onTapLeftButton: () {
-                Navigator.pop(context);
-                Navigator.pop(context);
+                HomePage(index: 3,).launch(context,isNewTask: true);
               },
               buttonNumber: 1,
             );

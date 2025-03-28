@@ -79,6 +79,7 @@ class ApiEndPoints {
   static String getAllSurveys() => "$baseUrl/surveys/all";
   static String logout() => "/realms/Sabeel/protocol/openid-connect/logout";
   static String answerSurvey(String surveyId) => '$baseUrl/surveys/answer/$surveyId';
+  static String getSurveyStatus() => '$baseUrl/surveys/status';
 
 
 
