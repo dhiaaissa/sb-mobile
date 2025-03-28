@@ -32,7 +32,6 @@ import '../../view_models/user/user_view_model.dart';
 import '../survey/survey_screen.dart';
 
 class HomePage extends StatefulWidget {
-
   final int? index;
   final int? tabBarIndex;
   const HomePage({super.key, this.index, this.tabBarIndex});
@@ -47,13 +46,14 @@ class _HomePageState extends State<HomePage> {
   late final List<Widget> _pages;
   @override
   void initState() {
-
-    if (widget.index != null){
+    if (widget.index != null) {
       _currentIndex = widget.index!;
     }
-  _pages = [
+    _pages = [
       HomeContent(),
-      ProgrammeScreen(selectedIndex: widget.tabBarIndex ?? null,),
+      ProgrammeScreen(
+        selectedIndex: widget.tabBarIndex ?? null,
+      ),
       ResourcesScreen(),
       //CircleQuizScreen()
       SurveyScreen(),
@@ -72,88 +72,94 @@ class _HomePageState extends State<HomePage> {
     );
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor:primary500,
+      backgroundColor: primary500,
       resizeToAvoidBottomInset: true,
       endDrawer: DrawerNav(),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          _currentIndex != 0 ? Container():
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.only(top: 50, left: 20, right: 20),
-                color: primary500,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          _currentIndex != 0
+              ? Container()
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 34,
-                          height: 34,
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
-                              color: orangeColor,
-                              border: Border.all(
-                                  color: yellowColor,
-                                  width: 3
+                    Container(
+                      padding:
+                          const EdgeInsets.only(top: 50, left: 20, right: 20),
+                      color: primary500,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: 34,
+                                height: 34,
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20),
+                                    color: orangeColor,
+                                    border: Border.all(
+                                        color: yellowColor, width: 3)),
+                                child: Center(
+                                  child: SvgPicture.asset(
+                                    "assets/svg_icons/dollar_icon.svg",
+                                    width: 15,
+                                    height: 15,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 12.h,
+                              ),
+                              Text(
+                                Languages.of(context)!.pointsText,
+                                style: AppStyles.label_style_w6_16(primary40),
                               )
-                          )
-                          ,child: Center(
-                          child: SvgPicture.asset(
-                            "assets/svg_icons/dollar_icon.svg",
-                            width: 15,
-                            height: 15,
+                            ],
                           ),
-                        ),
-                        ),
-                        SizedBox(width: 12.h,),
-                        Text(Languages.of(context)!.pointsText,style: AppStyles.label_style_w6_16(primary40),)
-                      ],
+                          SvgPicture.asset(
+                            "assets/svg_icons/menu.svg",
+                            height: 30,
+                            width: 30,
+                          ).onTap(() {
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              _scaffoldKey.currentState?.openEndDrawer();
+                            }); // Opens right-side drawer
+                          })
+                        ],
+                      ),
                     ),
-                    SvgPicture.asset("assets/svg_icons/menu.svg",height: 30,width: 30,).onTap((){
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                        _scaffoldKey.currentState?.openEndDrawer();
-                      }); // Opens right-side drawer
-
-                    })
-
-
+                    Padding(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(
+                                text: Languages.of(context)!.bonjourText,
+                                style: AppStyles.label_style_w5_26(primary40),
+                              ),
+                              TextSpan(
+                                  text: GlobalPreferences().getFullName() ?? "",
+                                  style:
+                                      AppStyles.label_style_w7_26(primary40)),
+                            ],
+                          ),
+                          textAlign: TextAlign.right,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(
-                          text: Languages.of(context)!.bonjourText,
-                          style: AppStyles.label_style_w5_26(primary40),
-                        ),
-                        TextSpan(
-                            text:GlobalPreferences().getFullName() ?? "",
-                            style:AppStyles.label_style_w7_26(primary40)
-                        ),
-                      ],
-                    ),
-                    textAlign: TextAlign.right,
-                  ),
-                ),
-              ),
-
-            ],
-          ),
           Expanded(
             child: ClipRRect(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(30)),
               child: Container(
                 color: primary40,
                 child: _pages[_currentIndex],
@@ -175,7 +181,6 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-
 class HomeContent extends StatefulWidget {
   const HomeContent({super.key});
 
@@ -184,10 +189,9 @@ class HomeContent extends StatefulWidget {
 }
 
 class _HomeContentState extends State<HomeContent> {
+  bool _isLoading = true;
 
-bool _isLoading = true;
-
- UserModel? user ;
+  UserModel? user;
   @override
   void initState() {
     super.initState();
@@ -197,27 +201,31 @@ bool _isLoading = true;
     print(GlobalPreferences().getLng());
   }
 
- Future<void> fetchCurrentUser() async {
-  WidgetsBinding.instance.addPostFrameCallback((_) {
-    final userVM = context.read<UserViewModel>();
-    userVM.returnCurrentUserData().then((response) {
-     setState(() {
-       user = response;
-     });
-    }).catchError((error) {
-      debugPrint("Error fetching user: $error");
+  Future<void> fetchCurrentUser() async {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final userVM = context.read<UserViewModel>();
+      userVM.returnCurrentUserData().then((response) {
+        setState(() {
+          user = response;
+        });
+      }).catchError((error) {
+        debugPrint("Error fetching user: $error");
+      });
     });
-  });
-}
+  }
 
   void isLoaded() {
-    Future.delayed(Duration(seconds:1),() {
-      if (!mounted) return;
-      setState(() {
-        _isLoading = false;
-      });
-    },);
+    Future.delayed(
+      Duration(milliseconds: 1500),
+      () {
+        if (!mounted) return;
+        setState(() {
+          _isLoading = false;
+        });
+      },
+    );
   }
+
 /*Future<String?> _refreshToken() async {
   final keycloakBaseUrl = dotenv.env['KEYCLOAK_BASE_URL']!;
   try {
@@ -258,26 +266,34 @@ bool _isLoading = true;
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-         /* AppButton(
+          /* AppButton(
             onTap: (){
               _refreshToken();
             },
           ),*/
-                    SizedBox(height: 16.0),
-          _isLoading ? CircularProgressIndicator():
-          user?.profilingProgress == 100 ?
-          CompletedProfileProgress():
-          CircularProgressWidget(profilingProgress:user?.profilingProgress ?? 0 ,),
+          SizedBox(height: 16.0),
+          if (_isLoading) ...[
+            CircularProgressIndicator()
+          ] else ...[
+            user?.profilingProgress == 100
+                ? CompletedProfileProgress()
+                : CircularProgressWidget(
+                    profilingProgress: user?.profilingProgress ?? 0,
+                  ),
+          ],
+
           SizedBox(height: 16.0),
           DailyCheckInCard(),
           SizedBox(height: 16.0),
           PsyHomeCard(),
           SizedBox(height: 16.0),
-        //  MissionWidget(),
-        //  SizedBox(height: 16.0),
-          HomeTrainingCard(label:"برامج التكوين" ,),
+          //  MissionWidget(),
+          //  SizedBox(height: 16.0),
+          HomeTrainingCard(
+            label: "برامج التكوين",
+          ),
           SizedBox(height: 16.0),
-          EmploiCard(label:"الوظائف"),
+          EmploiCard(label: "الوظائف"),
           SizedBox(height: 16.0),
           SurveyHomeBanner(),
         ],
@@ -285,4 +301,3 @@ bool _isLoading = true;
     );
   }
 }
-
