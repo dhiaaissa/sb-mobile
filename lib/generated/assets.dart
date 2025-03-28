@@ -5,15 +5,31 @@ class Assets {
   static const String assetsLogo = 'assets/logo.png';
   static const String assetsLogoapp = 'assets/logoapp.png';
   static const String assetsOnboarding = 'assets/Onboarding.png';
+  static const String sbMobile = '.env';
   static const String sbMobileAssetsLogo = 'assets/logo.png';
   static const String sbMobileAssetsLogoapp = 'assets/logoapp.png';
   static const String sbMobileAssetsOnboarding = 'assets/Onboarding.png';
+  static const String svgIconsBgSurveyImage = 'assets/svg_icons/bg_survey_image.png';
   static const String svgIconsCalmIcon = 'assets/svg_icons/calm_icon.svg';
+  static const String svgIconsConfettiIcon = 'assets/svg_icons/confetti_icon.svg';
   static const String svgIconsDollarIcon = 'assets/svg_icons/dollar_icon.svg';
+  static const String svgIconsErrorIcon = 'assets/svg_icons/error_icon.svg';
+  static const String svgIconsGreenSuccessIcon = 'assets/svg_icons/green_success_icon.svg';
   static const String svgIconsHappyIcon = 'assets/svg_icons/happy_icon.svg';
+  static const String svgIconsHeader = 'assets/svg_icons/header.png';
   static const String svgIconsLocationGrey = 'assets/svg_icons/location_grey.svg';
   static const String svgIconsLocationIcon = 'assets/svg_icons/location_icon.svg';
+  static const String svgIconsLock = 'assets/svg_icons/lock.svg';
+  static const String svgIconsLogoutIcon = 'assets/svg_icons/logout_icon.svg';
+  static const String svgIconsMenu = 'assets/svg_icons/menu.svg';
+  static const String svgIconsMessages = 'assets/svg_icons/messages.svg';
+  static const String svgIconsProfile = 'assets/svg_icons/profile.svg';
+  static const String svgIconsRedFlower = 'assets/svg_icons/red_flower.png';
   static const String svgIconsSadIcon = 'assets/svg_icons/sad_icon.svg';
+  static const String svgIconsSettings = 'assets/svg_icons/settings.svg';
+  static const String svgIconsShieldSecurity = 'assets/svg_icons/shield-security.svg';
+  static const String svgIconsTaskIcon = 'assets/svg_icons/task_icon.svg';
   static const String svgIconsTimeIcon = 'assets/svg_icons/time_icon.svg';
+  static const String svgIconsYellowFlower = 'assets/svg_icons/yellow_flower.png';
 
 }
