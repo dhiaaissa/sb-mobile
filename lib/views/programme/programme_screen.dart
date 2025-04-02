@@ -423,7 +423,7 @@ class _ProgrammeScreenState extends State<ProgrammeScreen> with SingleTickerProv
               // Two items per row
               mainAxisSpacing: 20.v,
               // Vertical spacing between rows
-              mainAxisExtent: 179.v,
+              mainAxisExtent: 163,
               crossAxisSpacing: 12,
               // Horizontal spacing between items
               childAspectRatio: 0.48,
