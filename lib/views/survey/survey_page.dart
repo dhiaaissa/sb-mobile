@@ -99,11 +99,6 @@ class _SurveyPageState extends State<SurveyPage> {
             ],
           ),
         ),
-
-        // **************************
-        // The key fix for RenderFlex overflow:
-        // Wrap your main Column with SingleChildScrollView.
-        // **************************
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: Directionality(
@@ -185,7 +180,7 @@ class _SurveyPageState extends State<SurveyPage> {
     // Otherwise, show only one button (Next).
     if (currentIndex != 0) {
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
         child: Row(
           children: [
             // Back button
@@ -215,7 +210,7 @@ class _SurveyPageState extends State<SurveyPage> {
                     selectedAnswersList.removeWhere(
                           (answer) => answer["questionId"] == questionId,
                     );
-                    selectedOptionIndices.remove(questionId);
+                   // selectedOptionIndices.remove(questionId);
                     selectedAnswers.remove(questionId);
                   });
                 }
@@ -278,7 +273,7 @@ class _SurveyPageState extends State<SurveyPage> {
     } else {
       // If it is the first question, show a single "واصل" button
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
         child: AppButton(
           width: MediaQuery.sizeOf(context).width,
           height: 40,

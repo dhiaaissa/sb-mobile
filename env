@@ -1,0 +1,5 @@
+#dev
+BASE_URL=https://backend-sabeel.insparkconnect.com/api/v1
+KEYCLOAK_BASE_URL=https://idm.insparkconnect.com
+CLIENT_ID=sabeel-mobile-app
+REDIRECT_URI=com.sample.flutter:/oauth2redirect
