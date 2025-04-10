@@ -5,7 +5,7 @@ import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:sabeel/consts/colors.dart';
 import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/data/local/shared_preferences.dart';
-import 'package:sabeel/views/profiling/profiling_page.dart';
+import 'package:sabeel/views/profiling/profiling_steps_page.dart';
 import 'package:sabeel/views/home_page/home_view.dart';
 
 class CircularProgressWidget extends StatefulWidget {

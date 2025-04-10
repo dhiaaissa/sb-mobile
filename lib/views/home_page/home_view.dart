@@ -18,7 +18,7 @@ import 'package:sabeel/views/home_page/widgets/home_survey_banner.dart';
 import 'package:sabeel/views/home_page/widgets/misson_widget.dart';
 import 'package:sabeel/views/home_page/widgets/circular_progress_widget.dart';
 import 'package:sabeel/views/home_page/widgets/psy_home_card.dart';
-import 'package:sabeel/views/profiling/profiling_page.dart';
+import 'package:sabeel/views/profiling/profiling_steps_page.dart';
 import 'package:sabeel/views/programme/opportunity/emploi/home_job_card.dart';
 import 'package:sabeel/views/programme/opportunity/formation/home_training_card.dart';
 import 'package:sabeel/views/programme/programme_screen.dart';

@@ -4,7 +4,7 @@ import 'package:sabeel/views/code_pin/forget_code_pin.dart';
 import 'package:sabeel/views/code_pin/pin_screen.dart';
 import 'package:sabeel/views/home_page/home_view.dart';
 import 'package:sabeel/views/onboarding/onboarding_page.dart';
-import 'package:sabeel/views/profiling/profiling_page.dart';
+import 'package:sabeel/views/profiling/profiling_steps_page.dart';
 import 'package:sabeel/views/qr_scanner/qr_scanner_page.dart';
 import 'package:sabeel/views/splash_screen/splash_screen.dart';
 

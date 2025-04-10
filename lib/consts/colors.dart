@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 // KEYS
 ///white color
 const Color primary40 = Color(0xFFFFFFFF);
-
+const Color primary25 = Color(0xFFF4F4FB);
 /// Primary Colors (Purple)
 const Color primary50 = Color(0xFFE6E5FF);
 const Color primary100 = Color(0xFFB3B1EB);
@@ -64,7 +64,9 @@ const Color blue700 = Color(0xFF1976D2);
 const Color blue800 = Color(0xFF1565C0);
 const Color blue900 = Color(0xFF0D47A1);
 
+//
 
+const Color orange500 = Color(0xFFF05938);
 
 
 
