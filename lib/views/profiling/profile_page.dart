@@ -51,7 +51,6 @@ class ProfilePage extends StatelessWidget {
                               child: CollectedPointsCard(points: 200),
                             ),
                             const SizedBox(height: 16),
-
                             Stack(
                               alignment: Alignment.center,
                               children: [
@@ -86,7 +85,6 @@ class ProfilePage extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: 10),
-
                             Text(
                               '${(user.profilingProgress ?? 0.0)}',
                               style: const TextStyle(
@@ -97,7 +95,6 @@ class ProfilePage extends StatelessWidget {
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 6),
-
                             Text(
                               '${user.firstName ?? ''} ${user.lastName ?? ''}',
                               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
@@ -106,19 +103,45 @@ class ProfilePage extends StatelessWidget {
                             Text(user.email ?? '', textAlign: TextAlign.center),
                             const SizedBox(height: 6),
 
-                            // Profile Completion Message
-                            const Text(
-                              'لم تنتهِ من ملفك الشخصي',
-                              style: TextStyle(color: orange500),
-                              textAlign: TextAlign.center,
-                            ),
+                            if ((user.profilingProgress ?? 0.0) < 1.0) ...[
+                              const Text(
+                                'لم تنتهِ من ملفك الشخصي',
+                                style: TextStyle(color: orange500),
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 12),
+                              AppButton(
+                                width: MediaQuery.sizeOf(context).width,
+                                height: 40,
+                                padding: EdgeInsets.zero,
+                                text: "تعديل الملف الشخصي",
+                                enableScaleAnimation: true,
+                                elevation: 0,
+                                color: primary500,
+                                textStyle: AppStyles.label_style_w7_14(primary40),
+                                shapeBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(9),
+                                ),
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => EditProfileScreen(),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+
                           ],
                         ),
                       ),
                     ),
                     const SizedBox(height: 26.0),
 
-                    // User Info
+
+
+                    // User Info rows
                     _buildFramedRow('العمر', user.dateOfBirth ?? 'N/A'),
                     _buildFramedRow('الحالة الاجتماعية', user.maritalStatus ?? 'غير معروف'),
                     _buildFramedRow('رقم التليفون', user.phoneNumber ?? 'غير متوفر'),
@@ -129,28 +152,30 @@ class ProfilePage extends StatelessWidget {
                       textDirection: TextDirection.ltr,
                       child: EmploiCard(label: "أفضل 3 فرص عمل وفقًا لملفك الشخصي"),
                     ),
+
+                    const SizedBox(height: 10.0),
+
                     AppButton(
                       width: MediaQuery.sizeOf(context).width,
                       height: 40,
                       padding: EdgeInsets.zero,
-                      text:"تعديل الملف الشخصي",
+                      text: "تعديل الملف الشخصي",
                       enableScaleAnimation: true,
                       elevation: 0,
                       color: primary500,
                       textStyle: AppStyles.label_style_w7_14(primary40),
                       shapeBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(9)
+                        borderRadius: BorderRadius.circular(9),
                       ),
                       onTap: () {
-    Navigator.push(
-        context,
-      MaterialPageRoute(
-        builder: (context) => EditProfileScreen(),
-      ),);
-
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => EditProfileScreen(),
+                          ),
+                        );
                       },
-                    ),
-                  ],
+                    ),                  ],
                 ),
               ),
             ),

@@ -14,4 +14,14 @@ abstract class SocialSupportRepository {
 
   Future<Supportsocialmodel> getSocialSupporttById(String id);
 
+  Future<PaginatedResponse<Supportsocialmodel>> getRecommendedsocialSupp({
+    required int page,
+    required int size,
+    String search,
+    String sort,
+    String sortDirection,
+    String? type,
+
+  });
+
 }
