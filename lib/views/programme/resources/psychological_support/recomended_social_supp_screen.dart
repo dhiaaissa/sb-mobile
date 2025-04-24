@@ -48,7 +48,7 @@ class _RecomendedSocialSuppScreenState extends State<RecomendedSocialSuppScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 16), // Adjusted padding
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -77,79 +77,62 @@ class _RecomendedSocialSuppScreenState extends State<RecomendedSocialSuppScreen>
   }
 
   Widget SocialSuppList() {
+    const double cardWidth = 168.9;
+    const double cardHeight = 161.0;
+
     return Consumer<SocialSupportViewModel>(
       builder: (context, socialSupportVM, child) {
         final response = socialSupportVM.response;
 
         if (response.status == Status.loading) {
-          return const Center(child: CircularProgressIndicator());
+          return SizedBox(
+            height: cardHeight + 16,
+            child: Center(child: CircularProgressIndicator()),
+          );
         } else if (response.status == Status.completed) {
           final supp = response.data;
-          if (supp == null || supp.content.isEmpty) {
+          if (supp == null || supp.content == null || supp.content!.isEmpty) {
             return Center(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      "لا توجد عناصر الدعم الاجتماعي الموصى بها",
-                      textAlign: TextAlign.center,
-                    ),
-                    AppButton(
-                      width: MediaQuery.sizeOf(context).width,
-                      height: 40,
-                      padding: EdgeInsets.zero,
-                      text: "اكمل المهام النفسية",
-                      enableScaleAnimation: true,
-                      elevation: 0,
-                      color: primary500,
-                      textStyle: AppStyles.label_style_w7_14(primary40),
-                      shapeBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(9),
-                      ),
-                      onTap: () {
-                        // Navigate to the Survey Screen
-                        SurveyScreen().launch(context);
-                      },
-                    ),
-                  ],
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 20), // Added vertical padding
               ),
             );
           }
 
-          return GridView.builder(
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2, // Display items in two columns
-              crossAxisSpacing: 12.0, // Adjust the gap between cards
-              mainAxisSpacing: 12.0, // Adjust the gap between rows
-            ),
-            itemCount: supp.content.length,
+          return HorizontalList(
+            spacing: 12.0,
+            reverse: true,
+            padding: EdgeInsets.symmetric(horizontal: 10), // Consistent padding
+            itemCount: supp.content!.length,
             itemBuilder: (context, index) {
-              final item = supp.content[index];
-              return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              final item = supp.content![index];
+              return SizedBox(
+                width: cardWidth,
+                height: cardHeight,
                 child: Recmondedpsysuppcard(
                   id: item.id,
-                  type: item.organizer,
+                  type: item.resourceCity,
                   name: item.partner?.name,
                   city: item.resourceCity,
-                  description: item.description,
+                  description: item.name ,
                 ).onTap(() {
                   DetailPsy(PsyId: item.id).launch(context);
                 }),
               );
             },
           );
-        } else {
-          return const Center(child: Text('No Data Available'));
+        } else if (response.status == Status.error) { // Handle Error
+          return SizedBox(
+            height: cardHeight + 10,
+            child: Center(child: Text('حدث خطأ: ${response.message}')),
+          );
+        } else { // Fallback
+          return SizedBox(
+            height: cardHeight + 16,
+            child: Center(child: Text('لا توجد بيانات متاحة')),
+          );
         }
       },
     );
-  }
-}
+  }}
 

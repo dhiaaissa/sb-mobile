@@ -38,15 +38,18 @@ class FacilitycCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Container(
-              padding: const EdgeInsets.symmetric(
-                  vertical: 4.0, horizontal: 8.0),
+              padding: const EdgeInsets.symmetric
+                (
+                  vertical: 4.0,
+                  horizontal: 8.0
+                ),
               decoration: BoxDecoration(
                 color: primary40,
                 borderRadius: BorderRadius.circular(24),
               ),
               child: Text(
                   type ?? '',maxLines: 1,
-                  style: AppStyles.label_style_w4_10(light_green)
+                  style: AppStyles.label_style_w4_10(pink500)
               ),
             ),
             Row(

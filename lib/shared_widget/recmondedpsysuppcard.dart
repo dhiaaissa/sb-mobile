@@ -26,67 +26,75 @@ class Recmondedpsysuppcard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-          color: very_light_green,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-              color: light_green_container
-          )
+        color: light_grey_color, // Light background color
+        borderRadius: BorderRadius.circular(20), // More rounded corners
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 10,
+            offset: Offset(0, 4), // Slight shadow to give depth
+          ),
+        ],
       ),
       child: Padding(
-        padding: const EdgeInsets.only(left: 12,right:12,top: 16,bottom: 1),
+        padding: const EdgeInsets.only(left: 12, right: 12, top: 16, bottom: 16), // Adjusted padding
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.end, // Align all children to the right
+          mainAxisAlignment: MainAxisAlignment.spaceBetween, // Push button towards bottom if card has fixed height
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(
-                  vertical: 4.0, horizontal: 8.0),
-              decoration: BoxDecoration(
-                color: primary40,
-                borderRadius: BorderRadius.circular(24),
-              ),
-              child: Text(
-                  type ?? '',maxLines: 1,
-                  style: AppStyles.label_style_w4_10(light_green)
-              ),
-            ),
             Row(
-              mainAxisAlignment: MainAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween, // Distribute space between image and text
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Text(
-                  name ?? '',
-                  style: AppStyles.label_style_w4_10(neutral900),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end, // Align text to the right
+                  children: [
+                    Text(
+                      name ?? '',
+                      style: AppStyles.label_style_w4_11(neutral900), // Larger text
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+
+                    ),
+                    Text(
+                      city ?? "no data",
+                      style: AppStyles.label_style_w4_11(neutral300),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+
+                    ),
+                  ],
                 ),
-                SizedBox(width: 4,),
-                Icon(Icons.person,size: 20,),
+                ClipOval(
+                  child: CachedNetworkImage(
+                    imageUrl: "https://images.ctfassets.net/h6goo9gw1hh6/2sNZtFAWOdP1lmQ33VwRN3/24e953b920a9cd0ff2e1d587742a2472/1-intro-photo-final.jpg",
+                    width: 30,
+                    height: 30,
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ],
             ),
-            Text(
-              city ?? "no data",
-              style: AppStyles.label_style_w4_10(neutral300),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            SizedBox(height: 8,),
+
+            SizedBox(height: 5),
             Text(
               description ?? '',
               style: AppStyles.label_style_w6_12(neutral900),
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
-            SizedBox(height: 8,),
+            SizedBox(height: 12),
             AppButton(
-              width: MediaQuery.sizeOf(context).width,
+              width: MediaQuery.sizeOf(context).width, // Full width for the button
               height: 40,
               padding: EdgeInsets.zero,
               text: "اقرأ المزيد",
               enableScaleAnimation: true,
               elevation: 0,
-              color: light_green_container,
-              textStyle: AppStyles.label_style_w7_14(light_green),
+              color: light_purple_color, // Button background color
+              textStyle: AppStyles.label_style_w7_14(primary500),
               shapeBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(9),
+                  borderRadius: BorderRadius.circular(12), // Rounded button
                   borderSide: BorderSide.none
               ),
               onTap: () {

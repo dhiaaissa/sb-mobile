@@ -116,6 +116,9 @@ class _EmploiCardState extends State<EmploiCard> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text("مفاميش دورة تكوينية قريبة بحذاك تحب تبدل الموقع متاعك؟",textAlign: TextAlign.center,),
+
+                Expanded(
+                    child:
                 AppButton(
                   width: MediaQuery.sizeOf(context).width,
                   height: 40,
@@ -133,6 +136,7 @@ class _EmploiCardState extends State<EmploiCard> {
 
 
                   },
+                )
                 ),
               ],
             ),
