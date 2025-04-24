@@ -13,4 +13,7 @@ abstract class PsychologicalSupportRepository {
   });
   Future<PsychologicalSupport> getPsychologicalSupportById(String id);
 
+
+  Future<PaginatedResponse<PsychologicalSupport>> getPsychologicalSupportNearby(
+      Map<String, dynamic> queryParams);
 }

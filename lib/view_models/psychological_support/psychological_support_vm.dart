@@ -103,4 +103,34 @@ class PsychologicalSupportViewModel extends ChangeNotifier{
     }
     notifyListeners();
   }
+
+
+
+  void _setWithMatch(ApiResponse<PaginatedResponse<PsychologicalSupport>> response) {
+    debugPrint("Psychological support list with match response: ${response.status}");
+    _response = response;
+    notifyListeners();
+  }
+
+
+  Future<PaginatedResponse<PsychologicalSupport>> fetchPsySuppNearby (
+      Map<String, dynamic> queryParams,
+      ) async {
+
+    _response = ApiResponse.loading();
+    notifyListeners();
+
+    try {
+      final page = await _reposotory.getPsychologicalSupportNearby(queryParams);
+      _response =ApiResponse.completed(page);
+      return page;
+    }
+    catch (e){
+      _response = ApiResponse.error(e.toString());
+      rethrow;
+    } finally {
+      notifyListeners();
+    }
+
+  }
 }

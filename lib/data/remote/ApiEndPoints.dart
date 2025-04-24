@@ -104,4 +104,10 @@ class ApiEndPoints {
       "$baseUrl/resources/psychological-support/recommended";
 
 
+  //nearby
+  static String getNearbySocialSupp () =>
+      "$baseUrl/resources/social-support/nearby";
+
+  static String getNearbyPsySupp () =>
+      "$baseUrl/resources/psychological-support/nearby";
 }

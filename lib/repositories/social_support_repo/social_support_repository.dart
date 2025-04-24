@@ -24,4 +24,10 @@ abstract class SocialSupportRepository {
 
   });
 
+
+
+  Future<PaginatedResponse<Supportsocialmodel>> getsocialSupportNearby(
+      Map<String, dynamic> queryParams);
 }
+
+

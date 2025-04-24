@@ -76,9 +76,6 @@ class SocialSupportRepositoryImpl implements SocialSupportRepository {
     final url = ApiEndPoints.getRecommendedsocialSupp();
 
 
-
-
-
     final queryParams = <String, dynamic>{
       "page": page,
       "size": size,
@@ -111,5 +108,31 @@ class SocialSupportRepositoryImpl implements SocialSupportRepository {
       response,
           (item) => Supportsocialmodel.fromJson(item),
     );
+  }
+
+  @override
+  Future<PaginatedResponse<Supportsocialmodel>> getsocialSupportNearby(Map<String, dynamic> queryParams) async {
+    final token = await GlobalPreferences().getToken();
+    final url = ApiEndPoints.getNearbySocialSupp();
+
+    final response = await _apiService.get(
+      url,
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $token"
+      },
+      queryParams:  queryParams,
+    );
+
+
+    debugPrint("resposne repo nearby $response");
+
+
+    return PaginatedResponse<Supportsocialmodel>.fromJson(
+      response,
+          (item) => Supportsocialmodel.fromJson(item),
+    );
+
+
   }
   }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
+import 'package:sabeel/consts/colors.dart';
+import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/shared_widget/communicationCard.dart';
 import 'package:sabeel/shared_widget/facilityCard.dart';
@@ -20,50 +22,83 @@ class FacilityTab extends StatefulWidget {
 class _FacilityTabState extends State<FacilityTab> {
   final ScrollController _scrollController = ScrollController();
   bool _isLoading = false;
+  Map<String, dynamic> queryParams = {};
+  bool matchWithCurrentLocation = true;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final vm = Provider.of<SocialSupportViewModel>(context, listen: false);
-      vm.getAllSocialSupport({
-        "page": 0,
-        "size": 10,
-        "search": "",
-        "sort": "id",
-        "sortDirection": "ASC",
-        "type": "FACILITY",
-      });
+      _buildQueryParams();
+      _fetchNearby();
     });
     _scrollController.addListener(_scrollListener);
   }
 
-  void _scrollListener() {
-    print("entred!!");
-    final vm = Provider.of<SocialSupportViewModel>(context, listen: false);
-    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent &&
-        !_isLoading) {
-      if (vm.response.data != null && !vm.response.data!.isLast) {
-        setState(() {
-          _isLoading = true;
-        });
-        print("is loading $_isLoading");
+  void _buildQueryParams() {
+    final prefs = GlobalPreferences();
+    final lat = prefs.getLat();
+    final lng = prefs.getLng();
 
-        vm.loadSocialSupportResources(
-          page: vm.currentPage + 1,
-          size: 10,
-          type: vm.currentType,
-        ).then((_) {
-          setState(() {
-            _isLoading = false;
-          });
-        }).catchError((error) {
-          setState(() {
-            _isLoading = false;
-          });
-          print("Error loading more social support resources: $error");
+    matchWithCurrentLocation = lat != null && lng != null;
+
+    queryParams = {
+      if (matchWithCurrentLocation) 'currentLatitude': lat,
+      if (matchWithCurrentLocation) 'currentLongitude': lng,
+      'matchWithCurrentLocation': matchWithCurrentLocation,
+      'distanceInKm': 5,
+      'limit': 5,
+      'page': 0,
+      "type": "SOCIAL",
+    };
+  }
+
+  void _fetchNearby() {
+    final vm = Provider.of<SocialSupportViewModel>(context, listen: false);
+
+    if (_isLoading) return;
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    // Reset data for new search, filter, or pagination
+    vm.fetchsocialSuppNearby(queryParams).then((_) {
+      setState(() {
+        _isLoading = false;
+      });
+    }).catchError((error) {
+      setState(() {
+        _isLoading = false;
+      });
+      print("Error fetching nearby data: $error");
+    });
+  }
+
+
+  void _scrollListener() {
+    final vm = Provider.of<SocialSupportViewModel>(context, listen: false);
+
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent &&
+        !_isLoading && !vm.response.data!.isLast) {
+      setState(() {
+        _isLoading = true;
+      });
+
+      final nextPage = vm.currentPage + 1;
+      queryParams['page'] = nextPage;
+
+      vm.fetchsocialSuppNearby(queryParams).then((_) {
+        setState(() {
+          _isLoading = false;
         });
-      }
+      }).catchError((error) {
+        setState(() {
+          _isLoading = false;
+        });
+        print("Error loading more social support resources: $error");
+      });
     }
   }
 
@@ -79,6 +114,7 @@ class _FacilityTabState extends State<FacilityTab> {
     return Consumer<SocialSupportViewModel>(
       builder: (context, vm, child) {
         final apiResponse = vm.response;
+
         switch (apiResponse.status) {
           case Status.loading:
             return const ShimmerWidget();
@@ -86,13 +122,17 @@ class _FacilityTabState extends State<FacilityTab> {
             return Center(child: Text('Error: ${apiResponse.message}'));
           case Status.completed:
             final data = apiResponse.data;
+
             if (data == null || data.content.isEmpty) {
               return const Center(child: Text('No data available'));
             } else {
-              return Column(
-                children: [
-                  Expanded(
-                    child: GridView.builder(
+              print('Data Length: ${data.content.length}');
+
+              return SingleChildScrollView(
+                child: Column(
+                  children: [
+                    SizedBox(height: 20.0),
+                    GridView.builder(
                       controller: _scrollController,
                       shrinkWrap: true,
                       physics: const ScrollPhysics(),
@@ -110,29 +150,30 @@ class _FacilityTabState extends State<FacilityTab> {
                           id: resource.id!,
                           type: resource.organizer,
                           name: resource.partner?.name,
-                          city: resource.partner?.location?.city,
+                          city: resource.resourceCity!,
                           description: resource.description,
                         ).onTap(() {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => DetailsCom(ComId: resource.id),
+                              builder: (context) =>
+                                  DetailsCom(ComId: resource.id),
                             ),
                           );
                         });
                       },
                     ),
-                  ),
-                  if (_isLoading)
-                    const Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: CircularProgressIndicator(),
-                    ),
-                ],
+                    if (_isLoading)
+                      const Padding(
+                        padding: EdgeInsets.all(8.0),
+                        child: CircularProgressIndicator(color: light_green),
+                      ),
+                  ],
+                ),
               );
             }
-          case Status.idle:
-          return const SizedBox();
+          default:
+            return const SizedBox();
         }
       },
     );
