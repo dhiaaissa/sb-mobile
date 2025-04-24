@@ -114,13 +114,13 @@ class _DetailPsyState extends State<DetailPsy> {
         const SizedBox(height: 16),
         _buildFramedRow("المكان:", resource.resourceCity ),
         resource.address == null ? Container(): const SizedBox(height: 16),
-        resource.address == null ? Container():  _buildFramedRow("العنوان الكامل:", resource.address! ),
+        resource.address == null ? Container():  _buildFramedRowExpanded("العنوان الكامل:", resource.address! ),
         resource.address == null ? Container(): const SizedBox(height: 16),
-        resource.link == null ? Container(): _buildFramedRow("رابط:", resource.link ?? '').onTap((){
+        resource.link == null ? Container(): _buildFramedRowExpanded("رابط:", resource.link ?? '').onTap((){
           _launchInWebView(Uri.parse(resource.link!));
         }),
         const SizedBox(height: 16),
-        _buildFramedRow("فئة المستهدفة:", handleTargetType(resource) ?? ''),
+        _buildFramedRowExpanded("فئة المستهدفة:", handleTargetType(resource) ?? ''),
         const SizedBox(height: 16),
         _buildFramedRowExpanded("المنظم:", resource.responsible ?? ''),
         const SizedBox(height: 16),

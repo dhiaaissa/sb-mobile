@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
+import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'dart:math' as math;
 import 'package:sabeel/models/locationModel.dart';
@@ -241,17 +242,18 @@ class _MultiFormPageState extends State<MultiFormPage> {
 
 
 
-  void _finishForm() {
+  void _finishForm() async {
+    await GlobalPreferences().saveIsProfileCompleted(true);
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('تم تحديث الملف الشخصي بنجاح')),
+      const SnackBar(content: Text('تم تحديث الملف الشخصي بنجاح')),
     );
-
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(builder: (context) => HomePage(key: UniqueKey())),
           (Route<dynamic> route) => false,
     );
   }
+
 
 }
 

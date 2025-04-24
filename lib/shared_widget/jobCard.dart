@@ -76,6 +76,8 @@ class Jobcard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
               SizedBox(height: 4,),
+              Expanded(
+                child:
               AppButton(
                 width: MediaQuery.sizeOf(context).width,
                 height: 40,
@@ -94,6 +96,7 @@ class Jobcard extends StatelessWidget {
                     jobDetails: jobDetails!,
                   ).launch(context);
                 },
+              ),
               ),
             ],
           ),

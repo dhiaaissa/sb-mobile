@@ -93,10 +93,10 @@ class _PsycenterDetailScreenState extends State<PsycenterDetailScreen> {
         ),
         const SizedBox(height: 16),
         
-        _buildFramedRow("نوع المركز", setCenterSpeciality(resource)?? 'غير محدد'),
-        _buildFramedRow(" مدينة", resource.location?.city?? 'غير محدد'),
-        _buildFramedRow(" العنوان", resource.location?.address?? 'غير محدد'),
-        _buildFramedRow(" رقم الهاتف", resource.phoneNumber?? 'غير محدد').onTap((){
+        _buildFramedRowExpanded("نوع المركز", setCenterSpeciality(resource)?? 'غير محدد'),
+        _buildFramedRowExpanded(" مدينة", resource.location?.city?? 'غير محدد'),
+        _buildFramedRowExpanded(" العنوان", resource.location?.address?? 'غير محدد'),
+        _buildFramedRowExpanded(" رقم الهاتف", resource.phoneNumber?? 'غير محدد').onTap((){
           _makePhoneCall(resource.phoneNumber!);
         }),
         const SizedBox(height: 20),

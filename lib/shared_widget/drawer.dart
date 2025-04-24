@@ -8,7 +8,8 @@ import 'package:sabeel/data/local/shared_preferences.dart';
 import 'package:sabeel/view_models/auth/auth_view_model.dart';
 import 'package:sabeel/views/auth/logout_page.dart';
 import 'package:sabeel/views/home_page/home_view.dart';
-import 'package:sabeel/views/profiling/profiling_page.dart';
+import 'package:sabeel/views/profiling/profile_page.dart';
+import 'package:sabeel/views/profiling/profiling_steps_page.dart';
 import '../utils/toast_utils.dart';
 
 class DrawerNav extends StatefulWidget {
@@ -122,7 +123,7 @@ class _DrawerState extends State<DrawerNav> {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => MultiFormPage()),
+                      MaterialPageRoute(builder: (context) => ProfilePage()),
                     );
                   },
                 ),

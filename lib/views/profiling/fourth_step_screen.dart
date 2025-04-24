@@ -368,7 +368,6 @@ class FourthStepState extends State<FourthStep> {
                 ),
             ],
             const SizedBox(height: 24),
-            // Removed local "update" button. Parent calls submitStep().
           ],
         ),
       ),

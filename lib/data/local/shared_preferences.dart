@@ -14,6 +14,8 @@ const String _keyEmail = "user_email";
  const String _keyProfilePicture = "profile_picture";
  const String _nameKey = "name_key";
  const String _isQrScannedKey = "is_qr_scanned";
+const String _isProfileCompletedKey = "IS_PROFILE_COMPLETED";
+
 
 
 
@@ -53,6 +55,16 @@ class GlobalPreferences {
   }
   Future<void> saveLng(double lng) async {
     await _prefs?.setDouble(_keyLng, lng);
+  }
+
+
+  Future<void> saveIsProfileCompleted(bool isCompleted) async {
+    await _prefs?.setBool(_isProfileCompletedKey, isCompleted);
+  }
+
+  // Retrieve profile completion flag
+  bool? getIsProfileCompleted() {
+    return _prefs?.getBool(_isProfileCompletedKey);
   }
 
   double? getLat()  {

@@ -50,7 +50,6 @@ class SocialSupportRepositoryImpl implements SocialSupportRepository {
   Future<Supportsocialmodel> getSocialSupporttById(String id)
     async {
       final token = await GlobalPreferences().getToken();
-      // Build the URL for a single item
       final url = ApiEndPoints.getSinglesocialsocialSupport(id);
       debugPrint("Fetching single financial resource: $url");
 
@@ -64,4 +63,76 @@ class SocialSupportRepositoryImpl implements SocialSupportRepository {
 
       return Supportsocialmodel.fromJson(response);
     }
+
+  @override
+  Future<PaginatedResponse<Supportsocialmodel>> getRecommendedsocialSupp({required int page,
+    required int size,
+    String search = "",
+    String sort = "id",
+    String sortDirection = "ASC",
+    String? type,
+  }) async {
+
+    final url = ApiEndPoints.getRecommendedsocialSupp();
+
+
+    final queryParams = <String, dynamic>{
+      "page": page,
+      "size": size,
+      "search": search,
+      "sort": sort,
+      "sortDirection": sortDirection,
+    };
+    if (type != null && type.isNotEmpty) {
+      queryParams["type"] = type;
+    }
+
+    final token = await GlobalPreferences().getToken();
+
+
+    final response = await _apiService.get(
+      url,
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $token",
+      },
+      queryParams: queryParams,
+
+    );
+
+
+    debugPrint("resposne recomended $response");
+
+
+    return PaginatedResponse<Supportsocialmodel>.fromJson(
+      response,
+          (item) => Supportsocialmodel.fromJson(item),
+    );
+  }
+
+  @override
+  Future<PaginatedResponse<Supportsocialmodel>> getsocialSupportNearby(Map<String, dynamic> queryParams) async {
+    final token = await GlobalPreferences().getToken();
+    final url = ApiEndPoints.getNearbySocialSupp();
+
+    final response = await _apiService.get(
+      url,
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $token"
+      },
+      queryParams:  queryParams,
+    );
+
+
+    debugPrint("resposne repo nearby $response");
+
+
+    return PaginatedResponse<Supportsocialmodel>.fromJson(
+      response,
+          (item) => Supportsocialmodel.fromJson(item),
+    );
+
+
+  }
   }

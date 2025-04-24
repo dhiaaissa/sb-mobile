@@ -16,31 +16,111 @@ class ThirdStep extends StatefulWidget {
 }
 
 class ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMixin {
-  // User training info
+  /// Whether the user already has any training
   bool _hasTraining = false;
+
+  /// Whether the user desires future training
   bool _hasDesiredTraining = false;
 
-  // The training the user already has
-  final TextEditingController _trainingNameController = TextEditingController();
+  /// The subcategory for the existing training selected (dropdown value)
+  String? _selectedExistingSubcategory;
 
-  // The training field the user wants (if any)
-  String? _selectedField;
+  /// The subcategory for the desired training selected (dropdown value)
+  String? _selectedFutureSubcategory;
 
-  // Fetched from server to display existing data
+  /// Controller for the training level text field
+  final TextEditingController _obtainedTrainingLevelController = TextEditingController();
+
+  /// Fetched from server to display existing data
   Map<String, dynamic>? _existingTrainingData;
 
-  // Simple animation
+  /// Simple animation variables
   late AnimationController _controller;
   late Animation<double> _animation;
 
-  // Some example fields to pick from
-  final List<String> _fields = [
-    "Informatique",
-    "Éducation",
-    "Santé",
-    "Ingénierie",
-    "Commerce",
+  /// The categories with subcategories (as provided)
+  final List<Map<String, dynamic>> categories = [
+    {
+      'name': 'التعليم والتكوين',
+      'subcategories': [
+        'محو الأمية',
+        'اللغات الأجنبية (الفرنسية، الإنجليزية، إلخ.)',
+        'الإعلامية وإدارة المكاتب',
+        'تكوين المكونين',
+      ],
+    },
+    {
+      'name': 'الحرف والمهن اليدوية',
+      'subcategories': [
+        'النجارة',
+        'صناعة الأثاث',
+        'الخياطة والنسيج',
+        'صناعة المجوهرات والحرف اليدوية',
+        'صناعة الخزف والفخار',
+        'اللحام والأعمال المعدنية',
+        'الطلاء والديكور',
+      ],
+    },
+    {
+      'name': 'البناء والأشغال العامة (BTP)',
+      'subcategories': [
+        'البناء',
+        'كهرباء المباني',
+        'السباكة والصحية',
+        'التبليط والتكسية',
+        'إدارة ورشات البناء',
+      ],
+    },
+    {
+      'name': 'الصناعة والإنتاج',
+      'subcategories': [
+        'الميكانيك العامة',
+        'الكهرباء الصناعية',
+        'الصيانة الصناعية',
+        'الصناعات الغذائية',
+      ],
+    },
+    {
+      'name': 'الخدمات والتجارة',
+      'subcategories': [
+        'الفندقة والمطاعم',
+        'الحلاقة والتجميل',
+        'البيع والتجارة',
+        'النقل واللوجستيك',
+        'التنظيف والصحة العامة',
+      ],
+    },
+    {
+      'name': 'الفلاحة والبيئة',
+      'subcategories': [
+        'الفلاحة البيولوجية',
+        'البستنة وتنسيق الحدائق',
+        'تربية المواشي والصيد',
+        'إدارة النفايات وإعادة التدوير',
+      ],
+    },
+    {
+      'name': 'التكنولوجيا والرقمنة',
+      'subcategories': [
+        'تطوير الويب',
+        'الأمن السيبراني',
+        'التسويق الرقمي',
+        'علوم البيانات والذكاء الاصطناعي',
+      ],
+    },
+    {
+      'name': 'الصحة والرفاهية',
+      'subcategories': [
+        'ممرض مساعد',
+        'التدليك والرفاهية',
+        'التغذية والحمية',
+        'التوعية الصحية',
+      ],
+    },
   ];
+
+  /// Build a flattened list of just subcategories
+  late final List<String> subcategoryOptions;
 
   @override
   void initState() {
@@ -52,13 +132,18 @@ class ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMixi
     _animation = Tween<double>(begin: 0, end: 1).animate(_controller);
     _controller.forward();
 
+    // Flatten the list to include only subcategories
+    subcategoryOptions = categories
+        .expand((cat) => (cat['subcategories'] as List<String>))
+        .toList();
+
     _fetchExistingData();
   }
 
   @override
   void dispose() {
     _controller.dispose();
-    _trainingNameController.dispose();
+    _obtainedTrainingLevelController.dispose();
     super.dispose();
   }
 
@@ -74,20 +159,23 @@ class ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMixi
       setState(() {
         _existingTrainingData = viewModel.response.data;
         _hasTraining = _existingTrainingData?['hasTraining'] ?? false;
-        _trainingNameController.text =
-            _existingTrainingData?['trainingName'] ?? '';
-        _hasDesiredTraining =
-            _existingTrainingData?['hasDesiredTraining'] ?? false;
-        _selectedField = _existingTrainingData?['desiredTrainingName'];
+        _selectedExistingSubcategory = _existingTrainingData?['trainingName'];
+        _obtainedTrainingLevelController.text =
+            _existingTrainingData?['obtainedTrainingLevel'] ?? '';
+
+        _hasDesiredTraining = _existingTrainingData?['hasDesiredTraining'] ?? false;
+        _selectedFutureSubcategory = _existingTrainingData?['desiredTrainingName'];
       });
     }
   }
 
   /// Send data to the server (PUT /api/v1/users/profile/training)
   Future<void> submitStep() async {
-    // If user says they *want* training but never chose a field
-    if (_hasDesiredTraining && _selectedField == null) {
-      throw Exception("الرجاء اختيار مجال التدريب");
+    if (_hasDesiredTraining && _selectedFutureSubcategory == null) {
+      throw Exception("الرجاء اختيار مجال التدريب المستقبلي");
+    }
+    if (_hasTraining && _selectedExistingSubcategory == null) {
+      throw Exception("الرجاء اختيار مجال التدريب الذي حصلت عليه");
     }
 
     final userId = await GlobalPreferences().getUserId();
@@ -95,21 +183,22 @@ class ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMixi
       throw Exception("حدث خطأ في جلب معرف المستخدم");
     }
 
-    // Build request body
+    // Build request body with subcategory values only
     final Map<String, dynamic> trainingData = {
       "hasTraining": _hasTraining,
-      "trainingName": _hasTraining ? _trainingNameController.text : "",
+      "trainingName": _hasTraining ? _selectedExistingSubcategory : "",
+      "obtainedTrainingLevel": _hasTraining ? _obtainedTrainingLevelController.text : "",
       "hasDesiredTraining": _hasDesiredTraining,
-      "desiredTrainingName": _hasDesiredTraining ? _selectedField : "",
+      "desiredTrainingName": _hasDesiredTraining ? _selectedFutureSubcategory : "",
     };
 
-    // Perform PUT request via your ViewModel
     final viewModel = Provider.of<ProfilingViewModel>(context, listen: false);
     await viewModel.uploadUserTraining(userId, trainingData);
   }
 
-  /// Show a bottom sheet to pick a training field
-  void _showFields() {
+  /// Shows a bottom sheet listing the subcategory options.
+  /// [forExistingTraining]: true to select for current training; false for future training.
+  void _showSubcategoryOptions({required bool forExistingTraining}) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.white,
@@ -121,15 +210,21 @@ class ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMixi
           padding: EdgeInsets.all(16.h),
           height: 400.v,
           child: ListView(
-            children: _fields.map((field) {
+            children: subcategoryOptions.map((subcat) {
               return ListTile(
                 title: Text(
-                  field,
+                  subcat,
                   style: GoogleFonts.roboto(fontSize: 16.fSize),
                   overflow: TextOverflow.ellipsis,
                 ),
                 onTap: () {
-                  setState(() => _selectedField = field);
+                  setState(() {
+                    if (forExistingTraining) {
+                      _selectedExistingSubcategory = subcat;
+                    } else {
+                      _selectedFutureSubcategory = subcat;
+                    }
+                  });
                   Navigator.pop(context);
                 },
               );
@@ -150,7 +245,7 @@ class ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMixi
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 1) "Do you already have training?"
+              // 1) "Do you already have training outside of school?"
               Text(
                 Languages.of(context)!.TrainingtitleText1,
                 style: GoogleFonts.roboto(
@@ -193,29 +288,63 @@ class ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMixi
                 ],
               ),
 
-              // If user *does* have training, show a text field
-              if (_hasTraining)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: TextField(
-                    controller: _trainingNameController,
-                    decoration: InputDecoration(
-                      filled: true,
-                      border: OutlineInputBorder(),
-                      hintText: Languages.of(context)!.TraininghintText1,
-                      hintStyle: const TextStyle(color: neutral300),
-                      fillColor: primary40,
-                      contentPadding: const EdgeInsets.symmetric(
-                        vertical: 16,
-                        horizontal: 16,
-                      ),
+              // If user *has* training, show subcategory selection and training level field
+              if (_hasTraining) ...[
+                const SizedBox(height: 8),
+                Text(
+                  "حدد مجال التدريب الذي حصلت عليه:",
+                  style: GoogleFonts.roboto(fontSize: 16),
+                ),
+                const SizedBox(height: 8),
+                GestureDetector(
+                  onTap: () => _showSubcategoryOptions(forExistingTraining: true),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.grey),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _selectedExistingSubcategory ??
+                                "اختر مجال التدريب الذي حصلت عليه",
+                            style: GoogleFonts.roboto(
+                              fontSize: 16,
+                              color: _selectedExistingSubcategory == null ? Colors.grey : Colors.black,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const Icon(Icons.arrow_drop_down, size: 24),
+                      ],
                     ),
                   ),
                 ),
+                const SizedBox(height: 16),
+                Text(
+                  "أضف المستوى الذي حصلت عليه:",
+                  style: GoogleFonts.roboto(fontSize: 16),
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: _obtainedTrainingLevelController,
+                  decoration: InputDecoration(
+                    filled: true,
+                    border: const OutlineInputBorder(),
+                    hintText: "مثلاً: مبتدئ، متوسط، متقدم",
+                    hintStyle: const TextStyle(color: neutral300),
+                    fillColor: primary40,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                  ),
+                ),
+              ],
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 24),
 
-              // 2) "Do you want a future training?"
+              // 2) "Do you want future training?"
               Text(
                 Languages.of(context)!.TrainingtitleText3,
                 style: GoogleFonts.roboto(fontSize: 16),
@@ -250,15 +379,17 @@ class ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMixi
                 ],
               ),
 
-              // If user *does* want future training, show a dropdown
-              if (_hasDesiredTraining)
+              if (_hasDesiredTraining) ...[
+                const SizedBox(height: 8),
+                Text(
+                  "أدخل المجال الذي ترغب في التدريب عليه:",
+                  style: GoogleFonts.roboto(fontSize: 16),
+                ),
+                const SizedBox(height: 8),
                 GestureDetector(
-                  onTap: _showFields,
+                  onTap: () => _showSubcategoryOptions(forExistingTraining: false),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 16,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
                     decoration: BoxDecoration(
                       border: Border.all(color: Colors.grey),
                       borderRadius: BorderRadius.circular(8),
@@ -268,13 +399,11 @@ class ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMixi
                       children: [
                         Expanded(
                           child: Text(
-                            _selectedField ??
-                                Languages.of(context)!.TraininghintText2,
+                            _selectedFutureSubcategory ??
+                                "اختر المجال الذي ترغب في التدريب عليه",
                             style: GoogleFonts.roboto(
                               fontSize: 16,
-                              color: _selectedField == null
-                                  ? Colors.grey
-                                  : Colors.black,
+                              color: _selectedFutureSubcategory == null ? Colors.grey : Colors.black,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -284,36 +413,22 @@ class ThirdStepState extends State<ThirdStep> with SingleTickerProviderStateMixi
                     ),
                   ),
                 ),
+              ],
 
               const SizedBox(height: 24),
-
-              // 3) A "Submit" or "Update" button to call submitStep()
-              Align(
-                alignment: Alignment.centerRight,
-                child: ElevatedButton(
-                  onPressed: () async {
-                    try {
-                      await submitStep();
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text("Training info updated successfully!"),
-                        ),
-                      );
-                    } catch (e) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text("Error: ${e.toString()}"),
-                          backgroundColor: Colors.red,
-                        ),
-                      );
-                    }
-                  },
-                  child: Text(
-                    "حفظ",
-                    style: GoogleFonts.roboto(fontSize: 16),
-                  ),
-                ),
-              ),
+              // Insert your "Save" or "Next" button here to trigger submitStep().
+              // For example:
+              // ElevatedButton(
+              //   onPressed: () async {
+              //     try {
+              //       await submitStep();
+              //       // Navigate to the next page or show a success message.
+              //     } catch (e) {
+              //       // Handle error (display an error message, etc.)
+              //     }
+              //   },
+              //   child: Text("Save"),
+              // )
             ],
           ),
         ),

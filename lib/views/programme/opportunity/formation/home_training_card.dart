@@ -12,7 +12,7 @@ import '../../../../models/trainingModels/trainingModel.dart';
 import '../../../../shared_widget/formationCard.dart';
 import '../../../../view_models/training/training_vm.dart';
 import '../../../home_page/home_view.dart';
-import '../../../profiling/profiling_page.dart';
+import '../../../profiling/profiling_steps_page.dart';
 import 'formation_details.dart';
 class HomeTrainingCard extends StatefulWidget {
 

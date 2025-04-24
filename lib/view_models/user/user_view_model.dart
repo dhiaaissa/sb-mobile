@@ -31,6 +31,7 @@ class UserViewModel extends ChangeNotifier {
       await GlobalPreferences().saveFullName(currentUser!.fullName! );
       await GlobalPreferences().saveUserEmail(currentUser!.email!);
       await GlobalPreferences().saveProfilePicture(currentUser!.profilePicture ?? "null");
+      debugPrint("response current user: $currentUser");
       _response = ApiResponse.completed(currentUser);
     } catch (e) {
       _response = ApiResponse.error("WRONG DATA");

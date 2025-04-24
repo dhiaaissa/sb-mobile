@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:nb_utils/nb_utils.dart';
 import 'package:provider/provider.dart';
+import 'package:sabeel/consts/colors.dart';
+import 'package:sabeel/consts/styles.dart';
 import 'package:sabeel/shared_widget/psychologieCard.dart';
 import 'package:sabeel/shared_widget/shimmer_widget.dart';
 import 'package:sabeel/utils/size_utils.dart';
 import 'package:sabeel/view_models/psychological_support/psychological_support_vm.dart';
 import 'package:sabeel/data/remote/Status.dart';
 import 'package:sabeel/views/home_page/widgets/psy_home_card.dart';
+import 'package:sabeel/views/programme/resources/psychological_support/soutien_psy_nearby.dart';
 
 import 'detail_psy_screen.dart';
 
@@ -41,26 +44,30 @@ class _SoutienPsychologiqueTabState extends State<SoutienPsychologiqueTab> {
 
   void _scrollListener() {
     final vm = Provider.of<PsychologicalSupportViewModel>(context, listen: false);
+
+    // Check if we're not already loading more data and that it's not the last page
     if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent &&
-        !_isLoading) {
-      if (vm.response.data != null && !vm.response.data!.isLast) {
+        !_isLoading && !vm.response.data!.isLast) {
+
+      setState(() {
+        _isLoading = true;
+      });
+
+      // Increment page for next request
+      final nextPage = vm.currentPage + 1;
+      vm.loadPsychologicaltResources(
+        page: nextPage, // Make sure page is incremented
+        size: 10,
+      ).then((_) {
         setState(() {
-          _isLoading = true;
+          _isLoading = false;
         });
-        vm.loadPsychologicaltResources(
-          page: vm.currentPage + 1,
-          size: 10,
-        ).then((_) {
-          setState(() {
-            _isLoading = false;
-          });
-        }).catchError((error) {
-          setState(() {
-            _isLoading = false;
-          });
-          print("Error loading more psychological resources: $error");
+      }).catchError((error) {
+        setState(() {
+          _isLoading = false;
         });
-      }
+        print("Error loading more social support resources: $error");
+      });
     }
   }
 
@@ -90,6 +97,22 @@ class _SoutienPsychologiqueTabState extends State<SoutienPsychologiqueTab> {
                 child: Column(
                   children: [
                     const PsyHomeCard(),
+
+                    SoutienPsyNearby(),
+
+                    SizedBox(height: 25 ,),
+
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.v, vertical: 8.v),
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: Text(
+                          'موارد موصى بها لك لتحسين صحتك النفسية',
+                          textAlign: TextAlign.right,   // force right‑alignment
+                          style: AppStyles.label_style_w6_16(neutral900),
+                        ),
+                      ),
+                    ),
                     SizedBox(height: 25 ,),
                     GridView.builder(
                       controller: _scrollController,

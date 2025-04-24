@@ -41,6 +41,10 @@ class _DetailsComState extends State<DetailsCom> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final vm = Provider.of<SocialSupportViewModel>(context, listen: false);
       vm.fetchSingleFinancialSupport(widget.ComId);
+      print("Fetching details for ComId: ${widget.ComId}");
+      print("Final URL: https://backend-sabeel.insparkconnect.com/api/v1/resources/social-support/${widget.ComId}");
+
+
     });
   }
 
@@ -91,8 +95,8 @@ class _DetailsComState extends State<DetailsCom> {
           textAlign: TextAlign.right,
         ),
         const SizedBox(height: 16),
-        _buildFramedRow(" مدينة:", resource.location?.city?? ''),
-        _buildFramedRow(
+        _buildFramedRowExpanded(" مدينة:", resource.location?.city?? ''),
+        _buildFramedRowExpanded(
           "تاريخ النشر:",
           _formatDate(DateTime.parse(resource.date.toString()).toLocal()),
         ),
@@ -220,7 +224,7 @@ class _DetailsComState extends State<DetailsCom> {
                 textAlign: TextAlign.right,
               ),
               const SizedBox(height: 16),
-              _buildFramedRow("فئة المنظمة:", getTranslatedCategory(resource.partner.category)?? ""),
+              _buildFramedRowExpanded("فئة المنظمة:", getTranslatedCategory(resource.partner.category)?? ""),
               _buildFramedRowExpanded(
                   "الموقع:",
                   " ${resource.partner!.location!.city} , ${resource.partner!.location!.state}"),
@@ -299,6 +303,8 @@ class _DetailsComState extends State<DetailsCom> {
       throw Exception('Could not launch $url');
     }
   }
+
+
 
   Widget _buildFramedRow(String label, String value, {bool isPointsRow = false}) {
     return Container(

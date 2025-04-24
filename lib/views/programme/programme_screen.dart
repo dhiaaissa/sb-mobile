@@ -19,7 +19,7 @@ import '../../models/jobModels/jobOfferContentModel.dart';
 import '../../models/trainingModels/trainingModel.dart';
 import '../../models/trainingModels/trainingModelPaginated.dart';
 import '../../shared_widget/formationCard.dart';
-import '../profiling/profiling_page.dart';
+import '../profiling/profiling_steps_page.dart';
 import 'opportunity/emploi/job_details.dart';
 
 class ProgrammeScreen extends StatefulWidget {

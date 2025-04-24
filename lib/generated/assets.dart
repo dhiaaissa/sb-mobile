@@ -14,6 +14,7 @@ class Assets {
   static const String svgIconsConfettiIcon = 'assets/svg_icons/confetti_icon.svg';
   static const String svgIconsDollarIcon = 'assets/svg_icons/dollar_icon.svg';
   static const String svgIconsErrorIcon = 'assets/svg_icons/error_icon.svg';
+  static const String svgIconsGoldCoinSingaporeDollarIcon1 = 'assets/svg_icons/gold-coin-singapore-dollar-icon 1.svg';
   static const String svgIconsGreenSuccessIcon = 'assets/svg_icons/green_success_icon.svg';
   static const String svgIconsHappyIcon = 'assets/svg_icons/happy_icon.svg';
   static const String svgIconsHeader = 'assets/svg_icons/header.png';
@@ -23,6 +24,8 @@ class Assets {
   static const String svgIconsLogoutIcon = 'assets/svg_icons/logout_icon.svg';
   static const String svgIconsMenu = 'assets/svg_icons/menu.svg';
   static const String svgIconsMessages = 'assets/svg_icons/messages.svg';
+  static const String svgIconsMissionIcon = 'assets/svg_icons/mission_icon.svg';
+  static const String svgIconsPersonsIcon = 'assets/svg_icons/persons_icon.svg';
   static const String svgIconsProfile = 'assets/svg_icons/profile.svg';
   static const String svgIconsRedFlower = 'assets/svg_icons/red_flower.png';
   static const String svgIconsSadIcon = 'assets/svg_icons/sad_icon.svg';

@@ -13,57 +13,62 @@ class SecondStep extends StatefulWidget {
   State<SecondStep> createState() => SecondStepState();
 }
 
-class SecondStepState extends State<SecondStep>
-    with SingleTickerProviderStateMixin {
-  // The *Arabic* label the user chose for the main level.
-  String? _selectedLevelAr;
-
-  // The *Arabic* label the user chose for the diploma (if any).
-  String? _selectedDiplomaAr;
+class SecondStepState extends State<SecondStep> with SingleTickerProviderStateMixin {
+  // Selected keys (matching Angular values)
+  String? _selectedLevel;
+  String? _selectedDiploma;
 
   Map<String, dynamic>? _existingEducationData;
 
   late AnimationController _controller;
   late Animation<double> _animation;
 
-  // -------------------------------------------------------------------------
-  // A) ARABIC LABELS FOR THE USER
-  // -------------------------------------------------------------------------
-  final List<String> _mainLevelsAr = [
-    "بدون دراسة",
-    "تعليم أساسي (مستوى ابتدائي)",
-    "تعليم ثانوي (سنة 7، بكالوريا...)",
-    "تعليم جامعي",
-    "تكوين مهني",
+  // The list of level keys; these are the same as used in your Angular form.
+  final List<String> _mainLevels = [
+    "none",
+    "primary",
+    "secondary",
+    "higher",
+    "formation",
   ];
 
-  /// Diplomas in Arabic for the user. Only for levels that need them.
-  final Map<String, List<String>> _diplomaOptionsAr = {
-    "تعليم جامعي": [
+  // Display names (you can replace these with a translation function if needed)
+  final Map<String, String> _mainLevelsDisplay = {
+    "none": "بدون دراسة",
+    "primary": "تعليم أساسي (مستوى ابتدائي)",
+    "secondary": "تعليم ثانوي (سنة 7، بكالوريا...)",
+    "higher": "تعليم جامعي",
+    "formation": "تكوين مهني",
+  };
+
+  // Diploma options for levels which require them.
+  final Map<String, List<String>> _diplomaOptions = {
+    "higher": [
       "بدون شهادة",
       "تقني سامي",
       "ماستر",
       "مهندس",
       "دكتوراه",
     ],
-    "تكوين مهني": [
+    "formation": [
       "CAP",
       "BTP",
       "BTS",
     ],
   };
 
-
-  /// Arabic → Server
+  // Updated mapping: use the same keys as your web app so that when submitting the education level,
+  // the values are exactly: "none", "primary", "secondary", "higher", "formation".
   final Map<String, String> _levelToServer = {
-    "بدون دراسة": "Aucune scolarisation",
-    "تعليم أساسي (مستوى ابتدائي)": "Éducation de base (niveau primaire)",
-    "تعليم ثانوي (سنة 7، بكالوريا...)":
-    "Éducation secondaire (7ème, baccalauréat...)",
-    "تعليم جامعي": "Éducation universitaire",
-    "تكوين مهني": "Formation professionnelle",
+    "none": "none",
+    "primary": "primary",
+    "secondary": "secondary",
+    "higher": "higher",
+    "formation": "formation",
   };
 
+  // Mapping for diplomas remains the same as your Angular configuration:
+  // “بدون شهادة” -> "NONE", “تقني سامي” -> "BACHELOR", etc.
   final Map<String, String> _diplomaToServer = {
     "بدون شهادة": "NONE",
     "تقني سامي": "BACHELOR",
@@ -75,9 +80,7 @@ class SecondStepState extends State<SecondStep>
     "BTS": "BTS",
   };
 
-
-  /// Server → Arabic
-  /// This is the reverse of the above. We’ll use it when we fetch existing data.
+  // Reverse mapping to convert server data back to your internal key.
   late final Map<String, String> _levelFromServer;
   late final Map<String, String> _diplomaFromServer;
 
@@ -85,13 +88,12 @@ class SecondStepState extends State<SecondStep>
   void initState() {
     super.initState();
 
-    // Build the reverse maps for convenience:
-    // e.g., "Éducation universitaire" => "تعليم جامعي"
+    // Build reverse maps for convenience.
     _levelFromServer = {
-      for (var entry in _levelToServer.entries) entry.value: entry.key
+      for (var entry in _levelToServer.entries) entry.value: entry.key,
     };
     _diplomaFromServer = {
-      for (var entry in _diplomaToServer.entries) entry.value: entry.key
+      for (var entry in _diplomaToServer.entries) entry.value: entry.key,
     };
 
     _controller = AnimationController(
@@ -123,11 +125,10 @@ class SecondStepState extends State<SecondStep>
           final serverDiploma = _existingEducationData?['typeOfEducation'];
 
           if (serverLevel != null && _levelFromServer.containsKey(serverLevel)) {
-            _selectedLevelAr = _levelFromServer[serverLevel];
+            _selectedLevel = _levelFromServer[serverLevel];
           }
-          if (serverDiploma != null &&
-              _diplomaFromServer.containsKey(serverDiploma)) {
-            _selectedDiplomaAr = _diplomaFromServer[serverDiploma];
+          if (serverDiploma != null && _diplomaFromServer.containsKey(serverDiploma)) {
+            _selectedDiploma = _diplomaFromServer[serverDiploma];
           }
         });
       }
@@ -135,13 +136,14 @@ class SecondStepState extends State<SecondStep>
   }
 
   Future<void> submitStep() async {
-    if (_selectedLevelAr == null) {
+    if (_selectedLevel == null) {
       throw Exception("الرجاء اختيار المستوى التعليمي");
     }
-    final serverLevel = _levelToServer[_selectedLevelAr!];
+    // Use the same key values as the web app.
+    final serverLevel = _levelToServer[_selectedLevel!];
     String? serverDiploma;
-    if (_selectedDiplomaAr != null) {
-      serverDiploma = _diplomaToServer[_selectedDiplomaAr!];
+    if (_selectedDiploma != null) {
+      serverDiploma = _diplomaToServer[_selectedDiploma!];
     }
     String? userId = await GlobalPreferences().getUserId();
     if (userId == null) {
@@ -165,25 +167,25 @@ class SecondStepState extends State<SecondStep>
       builder: (context) {
         return Container(
           padding: EdgeInsets.all(16.h),
-          height: 400.v, // or a fixed height if you prefer
+          height: 400.v,
           child: ListView.separated(
             itemCount: options.length,
             separatorBuilder: (context, index) => Divider(color: Colors.grey),
             itemBuilder: (context, index) {
-              final diplomaAr = options[index];
+              final diploma = options[index];
               return ListTile(
                 leading: Icon(
                   Icons.school,
                   color: Colors.indigo[400],
                 ),
                 title: Text(
-                  diplomaAr,
+                  diploma,
                   style: GoogleFonts.roboto(fontSize: 16.fSize),
                   overflow: TextOverflow.ellipsis,
                 ),
                 onTap: () {
                   setState(() {
-                    _selectedDiplomaAr = diplomaAr;
+                    _selectedDiploma = diploma;
                   });
                   Navigator.pop(context);
                 },
@@ -197,7 +199,7 @@ class SecondStepState extends State<SecondStep>
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = Colors.indigo[600];
+    final localPrimaryColor = Colors.indigo[600];
     final accentColor = Colors.indigo[300];
 
     return FadeTransition(
@@ -208,18 +210,16 @@ class SecondStepState extends State<SecondStep>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // ---- Title (Arabic) ----
+              // Title
               Text(
                 "الرجاء تحديد مستواك الدراسي",
                 style: GoogleFonts.roboto(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: primaryColor,
+                  color: localPrimaryColor,
                 ),
               ),
               const SizedBox(height: 24),
-
-              // ---- Radio buttons in Arabic for the main levels ----
               Text(
                 "المستوى الدراسي",
                 style: GoogleFonts.roboto(
@@ -229,7 +229,6 @@ class SecondStepState extends State<SecondStep>
                 ),
               ),
               const SizedBox(height: 8),
-
               Card(
                 elevation: 1,
                 color: Colors.white,
@@ -237,22 +236,22 @@ class SecondStepState extends State<SecondStep>
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Column(
-                  children: _mainLevelsAr.map((levelAr) {
+                  children: _mainLevels.map((levelKey) {
                     return RadioListTile<String>(
                       title: Text(
-                        levelAr,
+                        _mainLevelsDisplay[levelKey]!,
                         style: GoogleFonts.roboto(fontSize: 15),
                       ),
-                      value: levelAr,
-                      groupValue: _selectedLevelAr,
-                      activeColor: primaryColor,
+                      value: levelKey,
+                      groupValue: _selectedLevel,
+                      activeColor: localPrimaryColor,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
                       ),
                       onChanged: (value) {
                         setState(() {
-                          _selectedLevelAr = value;
-                          _selectedDiplomaAr = null; // reset sub‐option
+                          _selectedLevel = value;
+                          _selectedDiploma = null; // Reset diploma on level change
                         });
                       },
                     );
@@ -260,10 +259,8 @@ class SecondStepState extends State<SecondStep>
                 ),
               ),
               const SizedBox(height: 24),
-
-              // If the user selected a level that has diplomas, show the second field in Arabic
-              if (_selectedLevelAr != null &&
-                  _diplomaOptionsAr.containsKey(_selectedLevelAr)) ...[
+              // If level requires a diploma, show the diploma picker.
+              if (_selectedLevel != null && _diplomaOptions.containsKey(_selectedLevel)) ...[
                 Text(
                   "إضافة الشهادة الحاصل عليها",
                   style: GoogleFonts.roboto(
@@ -273,16 +270,13 @@ class SecondStepState extends State<SecondStep>
                   ),
                 ),
                 const SizedBox(height: 8),
-
-                // Diplomas dropdown (Arabic)
                 GestureDetector(
                   onTap: () {
-                    final diplomasAr = _diplomaOptionsAr[_selectedLevelAr]!;
-                    _showEducationPicker(diplomasAr);
+                    final diplomas = _diplomaOptions[_selectedLevel]!;
+                    _showEducationPicker(diplomas);
                   },
                   child: Container(
-                    padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
                     decoration: BoxDecoration(
                       border: Border.all(color: Colors.black),
                       borderRadius: BorderRadius.circular(8),
@@ -292,12 +286,10 @@ class SecondStepState extends State<SecondStep>
                       children: [
                         Expanded(
                           child: Text(
-                            _selectedDiplomaAr ?? "اختر الشهادة",
+                            _selectedDiploma ?? "اختر الشهادة",
                             style: GoogleFonts.roboto(
                               fontSize: 15,
-                              color: _selectedDiplomaAr == null
-                                  ? Colors.grey
-                                  : Colors.black87,
+                              color: _selectedDiploma == null ? Colors.grey : Colors.black87,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -313,8 +305,6 @@ class SecondStepState extends State<SecondStep>
                 ),
                 const SizedBox(height: 24),
               ],
-
-
             ],
           ),
         ),

@@ -56,4 +56,26 @@ class PsychologicalSupportRepositoryImp implements PsychologicalSupportRepositor
     return PsychologicalSupport.fromJson(response);
   }
 
+  @override
+  Future<PaginatedResponse<PsychologicalSupport>> getPsychologicalSupportNearby(Map<String, dynamic> queryParams) async {
+    final token = await GlobalPreferences().getToken();
+    final url = ApiEndPoints.getNearbyPsySupp();
+
+    final response = await _networkApiService.get(
+      url,
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer $token"
+      },
+      queryParams:  queryParams,
+    );
+
+    return PaginatedResponse<PsychologicalSupport>.fromJson(
+      response,
+          (item) => PsychologicalSupport.fromJson(item),
+    );
+
+
+  }
+
 }

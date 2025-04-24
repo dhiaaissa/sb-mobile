@@ -138,12 +138,12 @@ class _DetailsFinanceState extends State<DetailsFinance> {
             _launchInWebView(Uri.parse(resource.link));
           }
         }),
-        _buildFramedRow("الخدمات المقدمة:", getTranslatedType(resource.type)?? ''),
-        //_buildFramedRow("هدف", getTranslatedCategory(resource.partner.category)),
-        _buildFramedRow("تاريخ البدء:", formatDate(resource.startDate)),
+        _buildFramedRowExpanded("الخدمات المقدمة:", getTranslatedType(resource.type)?? ''),
+        //_buildFramedRowExpanded("هدف", getTranslatedCategory(resource.partner.category)),
+        _buildFramedRowExpanded("تاريخ البدء:", formatDate(resource.startDate)),
         formatDate(resource.startDate) == formatDate(resource.endDate)
             ? Container()
-            : _buildFramedRow("تاريخ الانتهاء:", formatDate(resource.endDate)),
+            : _buildFramedRowExpanded("تاريخ الانتهاء:", formatDate(resource.endDate)),
 
    /*     Text(
           resource.name,
@@ -151,11 +151,11 @@ class _DetailsFinanceState extends State<DetailsFinance> {
           textAlign: TextAlign.right,
         ),
         const SizedBox(height: 16),
-        _buildFramedRow("الخدمات المقدمة",  setServiceType(resource) ?? ''),
-        _buildFramedRowExpanded("رابط", resource.link ?? ''),
-        _buildFramedRow("تاريخ البدء", formatDate(resource.startDate) ?? ''),
+        _buildFramedRowExpanded("الخدمات المقدمة",  setServiceType(resource) ?? ''),
+        _buildFramedRowExpandedExpanded("رابط", resource.link ?? ''),
+        _buildFramedRowExpanded("تاريخ البدء", formatDate(resource.startDate) ?? ''),
         formatDate(resource.startDate) == formatDate(resource.endDate) ? Container():
-        _buildFramedRow("تاريخ البدء", formatDate(resource.endDate) ?? ''),*/
+        _buildFramedRowExpanded("تاريخ البدء", formatDate(resource.endDate) ?? ''),*/
 
         const SizedBox(height: 16),
         Container(
@@ -265,7 +265,7 @@ class _DetailsFinanceState extends State<DetailsFinance> {
               ),
               const SizedBox(height: 16),
               // Here you could also translate resource.partner.type if needed.
-              _buildFramedRow("فئة المنظمة:", getTranslatedCategory(resource.partner.category)?? ""),
+              _buildFramedRowExpanded("فئة المنظمة:", getTranslatedCategory(resource.partner.category)?? ""),
 
               _buildFramedRowExpanded(
                   "الموقع:",
@@ -277,7 +277,7 @@ class _DetailsFinanceState extends State<DetailsFinance> {
     );
   }
 
-  Widget _buildFramedRowExpanded(String label, String value, {bool isPointsRow = false}) {
+  Widget _buildFramedRow(String label, String value, {bool isPointsRow = false}) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
@@ -327,7 +327,8 @@ class _DetailsFinanceState extends State<DetailsFinance> {
     );
   }
 
-  Widget _buildFramedRow(String label, String value, {bool isPointsRow = false}) {
+  Widget _buildFramedRowExpanded(String label, String value,
+      {bool isPointsRow = false}) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
@@ -342,17 +343,24 @@ class _DetailsFinanceState extends State<DetailsFinance> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
+          // Right side: label
           Text(
             label,
             style: AppStyles.label_style_w7_30(neutral900),
             textAlign: TextAlign.right,
           ),
-          Row(
+          Expanded(
+            flex: 50
+            ,child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Text(
+              Flexible(
+                flex: 50
+                ,child: Text(
                 value,
                 style: AppStyles.label_style_w5_31(neutral600),
                 textAlign: TextAlign.left,
+              ),
               ),
               if (isPointsRow && int.tryParse(value) != null) ...[
                 const SizedBox(width: 8),
@@ -364,6 +372,7 @@ class _DetailsFinanceState extends State<DetailsFinance> {
                 ),
               ],
             ],
+          ),
           ),
         ],
       ),

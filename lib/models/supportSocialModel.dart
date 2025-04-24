@@ -52,4 +52,10 @@ class Supportsocialmodel {
       resourceCity: json['resourceCity'] ?? null
     );
   }
+
+  // Override toString to provide a meaningful output
+  @override
+  String toString() {
+    return 'Supportsocialmodel{id: $id, name: $name, description: $description, link: $link, type: $type, city: $city, offeredServices: $offeredServices, organizer: $organizer, address: $address, date: $date, resourceCity: $resourceCity, partner: $partner}';
+  }
 }

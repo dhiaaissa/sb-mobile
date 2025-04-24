@@ -18,11 +18,12 @@ import 'package:sabeel/views/home_page/widgets/home_survey_banner.dart';
 import 'package:sabeel/views/home_page/widgets/misson_widget.dart';
 import 'package:sabeel/views/home_page/widgets/circular_progress_widget.dart';
 import 'package:sabeel/views/home_page/widgets/psy_home_card.dart';
-import 'package:sabeel/views/profiling/profiling_page.dart';
+import 'package:sabeel/views/profiling/profiling_steps_page.dart';
 import 'package:sabeel/views/programme/opportunity/emploi/home_job_card.dart';
 import 'package:sabeel/views/programme/opportunity/formation/home_training_card.dart';
 import 'package:sabeel/views/programme/programme_screen.dart';
 import 'package:sabeel/views/programme/resources/resources_screen.dart';
+import 'package:sabeel/views/programme/resources/psychological_support/recomended_social_supp_screen.dart';
 import 'package:sabeel/views/survey/circle_quiz_screen.dart';
 import 'package:sabeel/views/survey/survey_page.dart';
 import '../../languages/language.dart';
@@ -294,6 +295,8 @@ class _HomeContentState extends State<HomeContent> {
           ),
           SizedBox(height: 16.0),
           EmploiCard(label: "الوظائف"),
+          SizedBox(height: 16.0),
+          RecomendedSocialSuppScreen(label: "الموارد الموصى بها لتحسين صحتك النفسية",),
           SizedBox(height: 16.0),
           SurveyHomeBanner(),
         ],

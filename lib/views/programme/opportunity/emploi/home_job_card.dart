@@ -13,7 +13,7 @@ import '../../../../models/jobModels/jobOfferModelPaginated.dart';
 import '../../../../shared_widget/formationCard.dart';
 import '../../../../view_models/training/training_vm.dart';
 import '../../../home_page/home_view.dart';
-import '../../../profiling/profiling_page.dart';
+import '../../../profiling/profiling_steps_page.dart';
 import '../formation/formation_details.dart';
 import 'job_details.dart';
 class EmploiCard extends StatefulWidget {
@@ -116,6 +116,9 @@ class _EmploiCardState extends State<EmploiCard> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text("مفاميش دورة تكوينية قريبة بحذاك تحب تبدل الموقع متاعك؟",textAlign: TextAlign.center,),
+
+                Expanded(
+                    child:
                 AppButton(
                   width: MediaQuery.sizeOf(context).width,
                   height: 40,
@@ -133,6 +136,7 @@ class _EmploiCardState extends State<EmploiCard> {
 
 
                   },
+                )
                 ),
               ],
             ),
